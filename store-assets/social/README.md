@@ -186,3 +186,6 @@ Spielton + Musik bei −13 bis −15 LUFS):
   12:30, X 12:06; Links mit `utm_campaign=viral_<name>`. Die YouTube-CTA-Reels
   dieser Tage rücken auf 04.–08.12. (ein Upload am Tag); auf Instagram und X
   bleiben sie abends.
+- Seit 28.11. lehnt Buffer YouTube-Posts ohne `metadata.youtube.type` ab
+  („short“ oder „regularVideo“). Alle YouTube-Einträge tragen `"type":
+  "short"` (hochkant, unter 3 min); `test/social_plan_test.dart` prüft das.

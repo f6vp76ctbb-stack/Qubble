@@ -93,6 +93,9 @@ void main() {
         case 'youtube':
           final yt = meta['youtube'] as Map<String, dynamic>;
           expect(assets.single.containsKey('video'), isTrue, reason: '$id');
+          // Buffer refuses a YouTube post without a type (seen 28.11.2026);
+          // our clips are vertical and under three minutes: Shorts.
+          expect(yt['type'], 'short', reason: '$id');
           expect((yt['title'] as String).length, lessThanOrEqualTo(100));
           expect(yt['categoryId'], '20');
           expect(yt['madeForKids'], isFalse);

@@ -114,7 +114,8 @@ sagen „link in bio" bzw. „link on the channel page" — das muss also stimme
    neu verbinden, danach Bescheid geben.
 5. **Messen:** Die Play Console zeigt Store-Besucher nach UTM-Quelle
    (`instagram`, `youtube`, `x`) und Kampagne (`cta_reels`; für den Videotest
-   22.–26.11. `videotest_01` … `videotest_05`, je Clip eine). Suchbegriff
+   22.–26.11. `videotest_01` … `videotest_05`, je Clip eine; ab 29.11.
+   `new_quiz`, `new_dontdo`, `new_catvsdog`, `new_dotpov`, `new_worst3`). Suchbegriff
    dort: „UTM". Nach 7 Tagen die Zahlen schicken, dann wird der Plan
    angepasst; für den Videotest ab 29.11.
 

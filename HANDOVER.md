@@ -507,6 +507,11 @@ in `docs/WACHSTUM.md` §1a, Schritte des Nutzers in `ANLEITUNG.md` 14.
   keine Store-Besuche.
 - **Level Up ist gestrichen** (Google: erst ab 1 Mio. USD Umsatz in 12
   Monaten). **Play Shorts** ist neu und noch ungeprüft für Spiele.
+- **28.11. abends: neue Formate statt der viralen Serie.** Nutzer: die
+  Clips sähen aus wie die alten. Ersetzt durch fünf Layouts, die es noch nicht
+  gab (Quiz, ❌/✅-Split, Duell, Meme, Ranking; `tool/social_formats.py`,
+  Quellen in `store-assets/social/README.md` „Neue Formate“). Buffer verlangt
+  seit 28.11. `metadata.youtube.type` (alle Plan-Einträge: `short`).
 - **28.11.: Auswertung + virale Serie.** Kennzahlen aller Posts seit 16.11. und
   der Markt 2026 in `store-assets/social/README.md` („Auswertung 28.11.“); fünf
   neue Clips (`qubble-viral-*`, `tool/social_viral_reels.py`) laufen 29.11.–03.12.

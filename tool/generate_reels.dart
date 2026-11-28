@@ -27,6 +27,12 @@
 /// * `rescue` — a board built up to over 70 % full, then cleared down by the
 ///   same player.
 /// * `allclear2` — the all-clear position again, in wood with Bit.
+/// * `quiz`, `dontdo`, `catvsdog`, `dotpov`, `worst3` — the scenes of the
+///   formats of 28.11. evening (tool/social_formats.py): a quiz board with
+///   three candidate spots, a run-ending move and the right one from the
+///   same board, two players from the same start, the 1×1 that empties the
+///   board, and three run-ending moves. They also write `layout.json`: where
+///   the board and the tray sit in the frame, and the spots involved.
 ///
 /// The run reels also write `story.json` next to the frames: frame, lines,
 /// combo, fill and score after every move, so the captions
@@ -126,6 +132,29 @@ enum _Kind {
 
   /// A board over 70 % full, cleared down by the same player.
   rescue,
+
+  /// "A, B or C?": a still board while the composer shows three placements
+  /// of one piece, then the one that clears.
+  quiz,
+
+  /// The move that ends the run on the spot (none of the other pieces fits
+  /// any more, even turned), and the game-over screen.
+  failWrong,
+
+  /// The same board as [failWrong]: the same piece where it clears, and the
+  /// rest of the tray after it.
+  failRight,
+
+  /// One side of the battle reel: the combo-keeping player.
+  battleSmart,
+
+  /// The other side, from the same start: a player who takes whatever
+  /// clears now and otherwise the first spot that fits, until the run ends.
+  battleGreedy,
+
+  /// A saved run in which the 1×1 closes a row and a column at once and
+  /// empties the board.
+  dotCross,
 }
 
 /// [seed] is where the search for the scene's game starts: scenes that share
@@ -185,10 +214,23 @@ final Map<String, List<_Scene>> _reels = {
     _look('ocean', 'ripple', 'bubbles', 'frosti'),
     _look('fade', 'stardust', 'stars', 'funki', accessory: 'sparkle'),
     _look('forest', 'circuit', 'pixels', 'optik'),
-    _look('candy', 'fizz', 'confetti', 'kiki',
-        clearEffect: 'blaze', accessory: 'flower', stage: 2),
-    _look('glacier', 'shimmer', 'bubbles', 'glim',
-        clearEffect: 'lightning', accessory: 'snowCap'),
+    _look(
+      'candy',
+      'fizz',
+      'confetti',
+      'kiki',
+      clearEffect: 'blaze',
+      accessory: 'flower',
+      stage: 2,
+    ),
+    _look(
+      'glacier',
+      'shimmer',
+      'bubbles',
+      'glim',
+      clearEffect: 'lightning',
+      accessory: 'snowCap',
+    ),
   ]),
   'turbo2': _chainScenes(10001, [
     _look('wood', 'liquid', 'fire', 'funki'),
@@ -198,8 +240,14 @@ final Map<String, List<_Scene>> _reels = {
     _look('volcano', 'stardust', 'stars', 'pyra'),
     _look('sunset', 'wave', 'bubbles', 'zapp', accessory: 'crown'),
     _look('classic', 'fizz', 'confetti', 'bit', clearEffect: 'frost'),
-    _look('fade', 'ripple', 'stars', 'kiki',
-        clearEffect: 'laser', accessory: 'sparkle'),
+    _look(
+      'fade',
+      'ripple',
+      'stars',
+      'kiki',
+      clearEffect: 'laser',
+      accessory: 'sparkle',
+    ),
   ]),
   'allclear': [
     (
@@ -211,19 +259,35 @@ final Map<String, List<_Scene>> _reels = {
   'clutch': [
     (
       kind: _Kind.clutch,
-      look: _look('candy', 'jelly', 'confetti', 'bit',
-          accessory: 'flower', stage: 2),
+      look: _look(
+        'candy',
+        'jelly',
+        'confetti',
+        'bit',
+        accessory: 'flower',
+        stage: 2,
+      ),
       seed: 20001,
     ),
   ],
   'clutch2': [
-    (kind: _Kind.clutch, look: _look('neon', 'glow', 'stars', 'zapp'), seed: 30001),
+    (
+      kind: _Kind.clutch,
+      look: _look('neon', 'glow', 'stars', 'zapp'),
+      seed: 30001,
+    ),
   ],
   'clutch3': [
     (
       kind: _Kind.clutch,
-      look: _look('wood', 'bevel', 'pixels', 'glim',
-          clearEffect: 'laser', accessory: 'dewdrop'),
+      look: _look(
+        'wood',
+        'bevel',
+        'pixels',
+        'glim',
+        clearEffect: 'laser',
+        accessory: 'dewdrop',
+      ),
       seed: 40001,
     ),
   ],
@@ -239,37 +303,125 @@ final Map<String, List<_Scene>> _reels = {
   'clutch5': [
     (
       kind: _Kind.clutch,
-      look: _look('glacier', 'marble', 'bubbles', 'frosti',
-          accessory: 'snowCap'),
+      look: _look(
+        'glacier',
+        'marble',
+        'bubbles',
+        'frosti',
+        accessory: 'snowCap',
+      ),
       seed: 60001,
     ),
   ],
   // The viral series of 28.11.2026: one look per reel, all of them a player
   // can have.
   'chase': [
-    (kind: _Kind.chase, look: _look('volcano', 'ember', 'fire', 'pyra'), seed: 70001),
+    (
+      kind: _Kind.chase,
+      look: _look('volcano', 'ember', 'fire', 'pyra'),
+      seed: 70001,
+    ),
   ],
   'rescue': [
     (
       kind: _Kind.rescue,
-      look: _look('glacier', 'shimmer', 'bubbles', 'frosti',
-          accessory: 'snowCap'),
+      look: _look(
+        'glacier',
+        'shimmer',
+        'bubbles',
+        'frosti',
+        accessory: 'snowCap',
+      ),
       seed: 80001,
     ),
   ],
   'allclear2': [
     (
       kind: _Kind.allClear,
-      look: _look('wood', 'bevel', 'pixels', 'bit',
-          clearEffect: 'laser', accessory: 'dewdrop'),
+      look: _look(
+        'wood',
+        'bevel',
+        'pixels',
+        'bit',
+        clearEffect: 'laser',
+        accessory: 'dewdrop',
+      ),
       seed: 0,
     ),
   ],
   'catmeme': [
-    (kind: _Kind.chase, look: _look('classic', 'glossy', 'stars', 'kiki'), seed: 90001),
+    (
+      kind: _Kind.chase,
+      look: _look('classic', 'glossy', 'stars', 'kiki'),
+      seed: 90001,
+    ),
+  ],
+  // The formats of 28.11. evening (owner: "Die videos sehen aus wie die die
+  // wir schon haben … Schau dir den markt an"): store-assets/social/README.md
+  // "Neue Formate 29.11.–03.12." has the sources for each.
+  'quiz': [
+    (
+      kind: _Kind.quiz,
+      look: _look('ocean', 'ripple', 'bubbles', 'glim'),
+      seed: 110001,
+    ),
+  ],
+  'dontdo': [
+    for (final kind in const [_Kind.failWrong, _Kind.failRight])
+      (
+        kind: kind,
+        look: _look('sunset', 'prism', 'confetti', 'funki', accessory: 'crown'),
+        seed: 120001,
+      ),
+  ],
+  'catvsdog': [
+    (
+      kind: _Kind.battleSmart,
+      look: _look('candy', 'jelly', 'confetti', 'kiki', accessory: 'flower'),
+      seed: 130001,
+    ),
+    (
+      kind: _Kind.battleGreedy,
+      look: _look('forest', 'pixel', 'stars', 'bit'),
+      seed: 130001,
+    ),
+  ],
+  'dotpov': [
+    (
+      kind: _Kind.dotCross,
+      look: _look('fade', 'stardust', 'stars', 'prisma', accessory: 'sparkle'),
+      seed: 0,
+    ),
+  ],
+  'worst3': [
+    (
+      kind: _Kind.failWrong,
+      look: _look('neon', 'glow', 'stars', 'zapp'),
+      seed: 140001,
+    ),
+    (
+      kind: _Kind.failWrong,
+      look: _look('volcano', 'ember', 'fire', 'pyra'),
+      seed: 150001,
+    ),
+    (
+      kind: _Kind.failWrong,
+      look: _look(
+        'glacier',
+        'marble',
+        'bubbles',
+        'frosti',
+        accessory: 'snowCap',
+      ),
+      seed: 160001,
+    ),
   ],
   'soundon': [
-    (kind: _Kind.chase, look: _look('neon', 'plasma', 'stars', 'zapp'), seed: 100001),
+    (
+      kind: _Kind.chase,
+      look: _look('neon', 'plasma', 'stars', 'zapp'),
+      seed: 100001,
+    ),
   ],
   'looks': _sameBoard(7001, [
     _look('classic', 'glossy', 'fire', 'funki', accessory: 'sparkle'),
@@ -277,8 +429,15 @@ final Map<String, List<_Scene>> _reels = {
     _look('candy', 'jelly', 'confetti', 'kiki', accessory: 'flower', stage: 2),
     _look('volcano', 'ember', 'fire', 'pyra'),
     _look('glacier', 'marble', 'bubbles', 'frosti', accessory: 'snowCap'),
-    _look('wood', 'bevel', 'pixels', 'bit',
-        clearEffect: 'laser', accessory: 'dewdrop', stage: 2),
+    _look(
+      'wood',
+      'bevel',
+      'pixels',
+      'bit',
+      clearEffect: 'laser',
+      accessory: 'dewdrop',
+      stage: 2,
+    ),
     _look('ocean', 'wave', 'bubbles', 'glim', clearEffect: 'frost'),
     _look('sunset', 'prism', 'stars', 'prisma', accessory: 'crown'),
     _look('forest', 'pixel', 'confetti', 'optik'),
@@ -295,8 +454,17 @@ final Map<String, List<_Scene>> _reels = {
   ]),
   'skins': _sameBoard(11001, [
     for (final skin in const [
-      'liquid', 'fizz', 'plasma', 'pulse', 'shimmer', 'wave',
-      'ember', 'prism', 'stardust', 'circuit', 'ripple',
+      'liquid',
+      'fizz',
+      'plasma',
+      'pulse',
+      'shimmer',
+      'wave',
+      'ember',
+      'prism',
+      'stardust',
+      'circuit',
+      'ripple',
     ])
       _look('classic', skin, 'stars', 'funki'),
   ], last: _Kind.stillThenClear),
@@ -314,8 +482,11 @@ class _Event {
   final int frame;
   final Sfx sfx;
   final double pitch;
-  Map<String, Object> toJson() =>
-      {'frame': frame, 'sfx': sfx.name, 'pitch': pitch};
+  Map<String, Object> toJson() => {
+    'frame': frame,
+    'sfx': sfx.name,
+    'pitch': pitch,
+  };
 }
 
 /// Stands in for the game's audio: remembers what was played, and when.
@@ -579,8 +750,10 @@ List<_Step>? _armClutch(GameController c, int firstSeed) {
             final lines = board.place(piece, cell).clearedLines;
             if (lines >= need) {
               // ignore: avoid_print
-              print('  clutch: seed $seed, ${piece.id} clears $lines lines, '
-                  'board ${(_fill(board) * 100).round()} % full');
+              print(
+                '  clutch: seed $seed, ${piece.id} clears $lines lines, '
+                'board ${(_fill(board) * 100).round()} % full',
+              );
               return [(slot: slot, cell: cell, lines: lines)];
             }
           }
@@ -629,15 +802,29 @@ int _boardValue(Board board) {
 /// every clear counts, a move that lets a running combo lapse costs, and the
 /// board left behind is worth [_boardValue]. [since] is the non-clearing
 /// moves made since the last clear. Null if the tray cannot be played out.
-List<_Step>? _planTray(Board board, List<Piece?> tray, int since, bool comboOn) {
+List<_Step>? _planTray(
+  Board board,
+  List<Piece?> tray,
+  int since,
+  bool comboOn,
+) {
   const window = ScoreKeeper.defaultComboWindowMoves;
   const keep = 6;
   List<_Step>? best;
   var bestScore = -1 << 40;
 
-  void search(Board b, List<Piece?> t, List<_Step> path, int since, bool on,
-      int score) {
-    final open = [for (var s = 0; s < 3; s++) if (t[s] != null) s];
+  void search(
+    Board b,
+    List<Piece?> t,
+    List<_Step> path,
+    int since,
+    bool on,
+    int score,
+  ) {
+    final open = [
+      for (var s = 0; s < 3; s++)
+        if (t[s] != null) s,
+    ];
     if (open.isEmpty) {
       final total = score + _boardValue(b);
       if (total > bestScore) {
@@ -675,10 +862,14 @@ List<_Step>? _planTray(Board board, List<Piece?> tray, int since, bool comboOn) 
           nextSince = since + 1;
           if (on && nextSince > window) s -= 4000;
         }
-        search(o.result.board, List.of(t)..[slot] = null, [
-          ...path,
-          (slot: slot, cell: o.cell, lines: lines),
-        ], nextSince, nextOn, s);
+        search(
+          o.result.board,
+          List.of(t)..[slot] = null,
+          [...path, (slot: slot, cell: o.cell, lines: lines)],
+          nextSince,
+          nextOn,
+          s,
+        );
       }
     }
   }
@@ -749,8 +940,10 @@ List<_Step>? _armChase(GameController c, int firstSeed) {
     c.place(step.slot, step.cell);
   }
   // ignore: avoid_print
-  print('  chase: seed ${best.seed}, moves ${best.start}..${best.end}, '
-      'combo x${c.state.combo} -> x${best.peak}');
+  print(
+    '  chase: seed ${best.seed}, moves ${best.start}..${best.end}, '
+    'combo x${c.state.combo} -> x${best.peak}',
+  );
   return [for (var i = best.start; i <= best.end; i++) best.run[i].step];
 }
 
@@ -775,15 +968,345 @@ List<_Step>? _armRescue(GameController c, int firstSeed) {
   if (best == null) return null;
   _stage(c, best.seed, 0.72);
   // ignore: avoid_print
-  print('  rescue: seed ${best.seed}, '
-      '${(best.from * 100).round()} % -> ${(best.to * 100).round()} % '
-      'in ${best.end + 1} moves');
+  print(
+    '  rescue: seed ${best.seed}, '
+    '${(best.from * 100).round()} % -> ${(best.to * 100).round()} % '
+    'in ${best.end + 1} moves',
+  );
   return [for (var i = 0; i <= best.end; i++) best.run[i].step];
 }
 
 /// Frames after a clear before the next piece is picked up in a run reel.
 /// The cat reel waits out the Qubbie's whole 600 ms flight.
 int get _afterClear => _reel == 'catmeme' ? 20 : 8;
+
+// --- The formats of 28.11. evening ------------------------------------------
+
+/// What a scene's composer needs beyond the frames — where a quiz's decoys
+/// or a fail's right spot lie — written to layout.json. Set by the arm.
+Map<String, Object?> _sceneFacts = {};
+
+/// The board cells [piece] covers at [origin], as [row, col] pairs.
+List<List<int>> _cellsOf(Piece piece, Cell origin) => [
+  for (final c in piece.cells) [origin.row + c.row, origin.col + c.col],
+];
+
+/// Whether [piece] fits anywhere on [board], as it is or turned: stricter
+/// than the game's own check, which only counts turns a player can pay for.
+bool _fitsAnywhere(Board board, Piece piece) {
+  var p = piece;
+  for (var turn = 0; turn < 4; turn++) {
+    for (var row = 0; row <= Board.size - p.height; row++) {
+      for (var col = 0; col <= Board.size - p.width; col++) {
+        if (board.canPlace(p, Cell(row, col))) return true;
+      }
+    }
+    p = p.rotatedCw();
+  }
+  return false;
+}
+
+/// [cells] and the cells next to them, as "row,col" keys.
+Set<String> _withRing(List<List<int>> cells) => {
+  for (final c in cells)
+    for (final d in const [
+      [0, 0],
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ])
+      '${c[0] + d[0]},${c[1] + d[1]}',
+};
+
+/// Stages a busy board with a piece that has exactly one placement clearing
+/// two lines or more; two placements of it that clear nothing — snug against
+/// the blocks, so they look as if they could work — are the decoys.
+List<_Step>? _armQuiz(GameController c, int firstSeed) {
+  for (var seed = firstSeed; seed < firstSeed + 800; seed++) {
+    if (!_stage(c, seed, 0.6)) continue;
+    final board = c.state.board;
+    final lines = _Lines(board);
+    for (var slot = 0; slot < 3; slot++) {
+      final piece = c.state.tray[slot]!;
+      if (piece.cells.length < 3) continue;
+      final right = <_Step>[];
+      final wrong = <({Cell cell, int shape})>[];
+      for (var row = 0; row <= Board.size - piece.height; row++) {
+        for (var col = 0; col <= Board.size - piece.width; col++) {
+          final cell = Cell(row, col);
+          if (!board.canPlace(piece, cell)) continue;
+          final n = board.place(piece, cell).clearedLines;
+          if (n >= 2) right.add((slot: slot, cell: cell, lines: n));
+          if (n == 0) wrong.add((cell: cell, shape: lines.shape(piece, cell)));
+        }
+      }
+      if (right.length != 1) continue;
+      wrong.sort((a, z) => z.shape.compareTo(a.shape));
+      final answer = _cellsOf(piece, right.single.cell);
+      final taken = _withRing(answer);
+      final decoys = <List<List<int>>>[];
+      for (final w in wrong) {
+        final cells = _cellsOf(piece, w.cell);
+        if (cells.any((e) => taken.contains('${e[0]},${e[1]}'))) continue;
+        decoys.add(cells);
+        taken.addAll(_withRing(cells));
+        if (decoys.length == 2) break;
+      }
+      if (decoys.length < 2) continue;
+      _sceneFacts = {
+        'piece': piece.id,
+        'slot': slot,
+        'answer': answer,
+        'answerLines': right.single.lines,
+        'decoys': decoys,
+      };
+      // ignore: avoid_print
+      print(
+        '  quiz: seed $seed, ${piece.id} clears ${right.single.lines} '
+        'lines at ${right.single.cell.row},${right.single.cell.col}',
+      );
+      return right;
+    }
+  }
+  return null;
+}
+
+typedef _Fail = ({int seed, _Step wrong, List<_Step> right});
+
+/// A busy board on which one placement of a piece ends the run on the spot
+/// — neither of the other two pieces fits any more, even turned — while the
+/// same piece elsewhere clears two lines or more and the rest of the tray
+/// still goes down. A wrong move that clears a line itself is preferred: it
+/// looks like the right one.
+_Fail? _findFail(GameController c, int firstSeed) {
+  _Fail? best;
+  var bestScore = -1;
+  for (var seed = firstSeed; seed < firstSeed + 400; seed++) {
+    if (!_stage(c, seed, 0.64)) continue;
+    final board = c.state.board;
+    final tray = c.state.tray;
+    for (var slot = 0; slot < 3; slot++) {
+      final piece = tray[slot]!;
+      final rest = [
+        for (var s = 0; s < 3; s++)
+          if (s != slot) tray[s]!,
+      ];
+      _Step? wrong;
+      _Step? right;
+      List<_Step>? follow;
+      for (var row = 0; row <= Board.size - piece.height; row++) {
+        for (var col = 0; col <= Board.size - piece.width; col++) {
+          final cell = Cell(row, col);
+          if (!board.canPlace(piece, cell)) continue;
+          final result = board.place(piece, cell);
+          final n = result.clearedLines;
+          if (!rest.any((p) => _fitsAnywhere(result.board, p))) {
+            if (wrong == null || n > wrong.lines) {
+              wrong = (slot: slot, cell: cell, lines: n);
+            }
+          } else if (n >= 2 && (right == null || n > right.lines)) {
+            final plan = _planTray(
+              result.board,
+              List<Piece?>.of(tray)..[slot] = null,
+              0,
+              true,
+            );
+            if (plan != null && plan.length == 2) {
+              right = (slot: slot, cell: cell, lines: n);
+              follow = plan;
+            }
+          }
+        }
+      }
+      if (wrong == null || right == null) continue;
+      final score = wrong.lines * 10 + right.lines;
+      if (score > bestScore) {
+        bestScore = score;
+        best = (seed: seed, wrong: wrong, right: [right, ...follow!]);
+      }
+    }
+    if (bestScore >= 12) break;
+  }
+  return best;
+}
+
+/// Stages [_findFail]'s board; the wrong move, or the right one and the
+/// rest of the tray.
+List<_Step>? _armFail(GameController c, int firstSeed, {required bool wrong}) {
+  final fail = _findFail(c, firstSeed);
+  if (fail == null) return null;
+  _stage(c, fail.seed, 0.64);
+  final piece = c.state.tray[fail.wrong.slot]!;
+  _sceneFacts = {
+    'piece': piece.id,
+    'slot': fail.wrong.slot,
+    'wrong': _cellsOf(piece, fail.wrong.cell),
+    'wrongLines': fail.wrong.lines,
+    'right': _cellsOf(piece, fail.right.first.cell),
+    'rightLines': fail.right.first.lines,
+    'fill': (_fill(c.state.board) * 100).round(),
+  };
+  // ignore: avoid_print
+  print(
+    '  fail: seed ${fail.seed}, ${piece.id}: wrong clears '
+    '${fail.wrong.lines} and ends the run, right clears '
+    '${fail.right.first.lines}',
+  );
+  return wrong ? [fail.wrong] : fail.right;
+}
+
+/// Moves both sides of the battle play off camera first, the same moves.
+const int _battleLead = 6;
+
+/// Frames a battle move takes on both sides, so move n lands on the same
+/// frame left and right.
+const int _battleBeat = 14;
+
+/// The greedy player: whatever clears the most lines now, else the first
+/// spot that fits, top left first — no thought for the next piece.
+_Step? _greedyMove(Board board, List<Piece?> tray) {
+  _Step? best;
+  for (var slot = 0; slot < 3; slot++) {
+    final piece = tray[slot];
+    if (piece == null) continue;
+    for (var row = 0; row <= Board.size - piece.height; row++) {
+      for (var col = 0; col <= Board.size - piece.width; col++) {
+        final cell = Cell(row, col);
+        if (!board.canPlace(piece, cell)) continue;
+        final n = board.place(piece, cell).clearedLines;
+        if (best == null || n > best.lines) {
+          best = (slot: slot, cell: cell, lines: n);
+        }
+      }
+    }
+  }
+  return best;
+}
+
+typedef _Battle = ({
+  int seed,
+  List<_Step> lead,
+  List<_Step> smart,
+  List<_Step> greedy,
+});
+
+/// A game whose start the greedy player loses within 6–14 moves while the
+/// combo player is still going three moves later, with more points.
+_Battle? _findBattle(GameController c, int firstSeed) {
+  for (var seed = firstSeed; seed < firstSeed + 300; seed++) {
+    c.newGame(seed: seed);
+    final leadRun = _playOut(c, _battleLead);
+    if (leadRun.length < _battleLead || c.state.gameOver) continue;
+    final lead = [for (final p in leadRun) p.step];
+    final greedy = <_Step>[];
+    while (!c.state.gameOver && greedy.length < 15) {
+      final move = _greedyMove(c.state.board, c.state.tray);
+      if (move == null) break;
+      c.place(move.slot, move.cell);
+      greedy.add(move);
+    }
+    if (!c.state.gameOver || greedy.length < 6 || greedy.length > 14) continue;
+    final greedyScore = c.state.score;
+    c.newGame(seed: seed);
+    for (final s in lead) {
+      c.place(s.slot, s.cell);
+    }
+    final smartRun = _playOut(c, greedy.length + 3);
+    if (smartRun.length < greedy.length + 3) continue;
+    final smart = [for (final p in smartRun.take(greedy.length + 3)) p.step];
+    // The score the combo player has after its shown moves.
+    c.newGame(seed: seed);
+    for (final s in [...lead, ...smart]) {
+      c.place(s.slot, s.cell);
+    }
+    if (c.state.gameOver || c.state.score <= greedyScore) continue;
+    // ignore: avoid_print
+    print(
+      '  battle: seed $seed, greedy out after ${greedy.length} moves '
+      'with $greedyScore, combo player ${c.state.score} after ${smart.length}',
+    );
+    return (seed: seed, lead: lead, smart: smart, greedy: greedy);
+  }
+  return null;
+}
+
+/// Stages the battle's start; one side's moves.
+List<_Step>? _armBattle(
+  GameController c,
+  int firstSeed, {
+  required bool smart,
+}) {
+  final battle = _findBattle(c, firstSeed);
+  if (battle == null) return null;
+  c.newGame(seed: battle.seed);
+  for (final s in battle.lead) {
+    c.place(s.slot, s.cell);
+  }
+  _sceneFacts = {
+    'side': smart ? 'smart' : 'greedy',
+    'greedyMoves': battle.greedy.length,
+    'smartMoves': battle.smart.length,
+  };
+  return smart ? battle.smart : battle.greedy;
+}
+
+/// A run in progress, as the app saves it: column two filled but for row
+/// six, row six filled but for column two. The 1×1 closes both at once and
+/// takes every block on the board with them.
+Map<String, Object?> _dotCheckpoint() {
+  const board = [
+    '..#.....',
+    '..#.....',
+    '..#.....',
+    '..#.....',
+    '..#.....',
+    '..#.....',
+    '##.#####',
+    '..#.....',
+  ];
+  const colors = [
+    [0, 0, 1, 0, 0, 0, 0, 0],
+    [0, 0, 2, 0, 0, 0, 0, 0],
+    [0, 0, 2, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 0, 0, 0],
+    [2, 2, 0, 0, 1, 1, 2, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+  ];
+  return {
+    'version': 1,
+    'seed': 515151,
+    'earlyPhaseMoves': 0,
+    'freeRotation': false,
+    'board': board,
+    'boardColors': colors,
+    'tray': [_pieceJson('square3'), _pieceJson('dot'), _pieceJson('line5_h')],
+    'placements': 26,
+    'generatedTrays': 9,
+    'rotationCharges': 3,
+    'rotationPaid': [false, false, false],
+    'linesCleared': 11,
+    'maxCombo': 2,
+    'score': {'total': 1860, 'combo': 0, 'fever': 0.3, 'movesSinceClear': 2},
+  };
+}
+
+/// The 1×1 at row six, column two — worked out on the board itself.
+List<_Step> _dotMoves(GameController c) {
+  final tray = c.state.tray;
+  final dot = tray.indexWhere((p) => p?.id == 'dot');
+  const cell = Cell(6, 2);
+  final result = c.state.board.place(tray[dot]!, cell);
+  expect(result.isAllClear, isTrue, reason: 'the dot must empty the board');
+  _sceneFacts = {
+    'slot': dot,
+    'cell': [6, 2],
+    'lines': result.clearedLines,
+  };
+  return [(slot: dot, cell: cell, lines: result.clearedLines)];
+}
 
 // --- The all-clear position --------------------------------------------------
 
@@ -893,7 +1416,11 @@ void main() {
 
       final storage = await _seededStorage(
         look,
-        checkpoint: scene.kind == _Kind.allClear ? _allClearCheckpoint() : null,
+        checkpoint: switch (scene.kind) {
+          _Kind.allClear => _allClearCheckpoint(),
+          _Kind.dotCross => _dotCheckpoint(),
+          _ => null,
+        },
       );
       final audio = _RecordingAudio();
       final container = ProviderContainer(
@@ -905,7 +1432,14 @@ void main() {
       );
       addTearDown(container.dispose);
       final controller = container.read(gameControllerProvider.notifier);
+      _sceneFacts = {};
       final moves = switch (scene.kind) {
+        _Kind.quiz => _armQuiz(controller, scene.seed),
+        _Kind.failWrong => _armFail(controller, scene.seed, wrong: true),
+        _Kind.failRight => _armFail(controller, scene.seed, wrong: false),
+        _Kind.battleSmart => _armBattle(controller, scene.seed, smart: true),
+        _Kind.battleGreedy => _armBattle(controller, scene.seed, smart: false),
+        _Kind.dotCross => _dotMoves(controller),
         _Kind.chain => _armChain(controller, scene.seed),
         _Kind.allClear => _allClearMoves(controller),
         _Kind.clutch => _armClutch(controller, scene.seed),
@@ -942,6 +1476,22 @@ void main() {
         ),
       );
       await tester.pump(const Duration(milliseconds: 500));
+
+      // The tray pieces where the scene opens, in pixels.
+      final trayRects = <String, List<double>>{};
+      for (var slot = 0; slot < 3; slot++) {
+        final piece = find.descendant(
+          of: find.byWidgetPredicate(
+            (w) => w is Draggable<int> && w.data == slot,
+          ),
+          matching: find.byType(PieceView),
+        );
+        if (piece.evaluate().isEmpty) continue;
+        final r = tester.getRect(piece.first);
+        trayRects['$slot'] = [
+          for (final v in [r.left, r.top, r.width, r.height]) v * _pixelRatio,
+        ];
+      }
 
       final outDir = '$_root/scene-$number';
       final dir = Directory(outDir);
@@ -995,7 +1545,9 @@ void main() {
           (w) => w is Draggable<int> && w.data == move.slot,
         );
         final start = tester.getCenter(
-          find.descendant(of: draggable, matching: find.byType(PieceView)).first,
+          find
+              .descendant(of: draggable, matching: find.byType(PieceView))
+              .first,
         );
         // Where the finger has to be for the piece to land on the target
         // cell: the tray holds the piece kFingerLiftCells above it.
@@ -1010,7 +1562,11 @@ void main() {
         final gesture = await tester.startGesture(start);
         for (var i = 1; i <= steps; i++) {
           await gesture.moveTo(
-            Offset.lerp(start, end, Curves.easeInOutCubic.transform(i / steps))!,
+            Offset.lerp(
+              start,
+              end,
+              Curves.easeInOutCubic.transform(i / steps),
+            )!,
           );
           await tick();
         }
@@ -1086,12 +1642,95 @@ void main() {
             final last = i == moves.length - 1;
             await tick(last ? 40 : (moves[i].lines > 0 ? _afterClear : 4));
           }
+        case _Kind.quiz:
+          // Four seconds on the board for the question, the three options
+          // and the countdown the composer lays over it; then the answer.
+          note(0, 0);
+          await snap();
+          await tick(119);
+          await drop(moves.single, steps: 9);
+          await tick(42);
+        case _Kind.failWrong:
+          note(0, 0);
+          await snap();
+          await tick(15);
+          await drop(moves.single, steps: 9);
+          expect(
+            controller.state.gameOver,
+            isTrue,
+            reason: 'scene $number: the wrong move must end the run',
+          );
+          await tick(66);
+        case _Kind.failRight:
+          // In step with failWrong: the piece lands on the same frame, and
+          // the scene is as long.
+          note(0, 0);
+          await snap();
+          await tick(15);
+          await drop(moves[0], steps: 9);
+          await tick(12);
+          await drop(moves[1], steps: 6);
+          await tick(8);
+          await drop(moves[2], steps: 6);
+          await tick(32);
+        case _Kind.battleSmart || _Kind.battleGreedy:
+          // One move every _battleBeat frames on both sides; the side that
+          // is out holds its game-over screen while the other plays on.
+          note(0, 0);
+          await snap();
+          await tick(2);
+          for (final move in moves) {
+            await drop(move, steps: 5);
+            await tick(_battleBeat - 6);
+          }
+          final greedyMoves = _sceneFacts['greedyMoves']! as int;
+          final smartMoves = _sceneFacts['smartMoves']! as int;
+          await tick(
+            30 +
+                (scene.kind == _Kind.battleGreedy
+                    ? (smartMoves - greedyMoves) * _battleBeat
+                    : 0),
+          );
+        case _Kind.dotCross:
+          note(0, 0);
+          await snap();
+          await tick(36);
+          await drop(moves.single, steps: 16);
+          await tick(60);
       }
-      expect(controller.state.gameOver, isFalse);
-
-      File('$outDir/story.json').writeAsStringSync(
-        const JsonEncoder.withIndent('  ').convert(story),
+      expect(
+        controller.state.gameOver,
+        scene.kind == _Kind.failWrong || scene.kind == _Kind.battleGreedy,
       );
+
+      // Where the board and the tray pieces sit in the frame (pixels), for
+      // overlays drawn by the composer.
+      final boardRect = tester.getRect(
+        find
+            .descendant(
+              of: find.byType(BoardView),
+              matching: find.byWidgetPredicate((w) => w.key is GlobalKey),
+            )
+            .first,
+      );
+      List<double> px(Rect r) => [
+        r.left * _pixelRatio,
+        r.top * _pixelRatio,
+        r.width * _pixelRatio,
+        r.height * _pixelRatio,
+      ];
+      File('$outDir/layout.json').writeAsStringSync(
+        const JsonEncoder.withIndent('  ').convert({
+          'board': px(boardRect),
+          'boardSize': Board.size,
+          'facts': _sceneFacts,
+          'trayRects': trayRects,
+        }),
+      );
+
+      File(
+        '$outDir/story.json',
+      ).writeAsStringSync(const JsonEncoder.withIndent('  ').convert(story));
       File('$outDir/events.json').writeAsStringSync(
         const JsonEncoder.withIndent('  ').convert({
           'fps': _fps,

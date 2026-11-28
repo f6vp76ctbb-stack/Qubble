@@ -160,7 +160,11 @@ Markt (abgerufen 28.11.2026, Richtungsangaben, keine Benchmarks):
   ab als echt verschiedene Ansätze (FoxData). Das sind bezahlte Anzeigen,
   keine organischen Posts.
 
-## Virale Serie 29.11.–03.12.
+## Virale Serie 29.11.–03.12. (ersetzt, nicht gepostet)
+
+Am 28.11. abends ersetzt, bevor ein Clip lief (Nutzer: „Die videos sehen aus
+wie die die wir schon haben???“): gleiches Bild wie die alten Clips, Spiel mit
+Textband. Die Dateien bleiben im Repo; die Slots gehören jetzt „Neue Formate“.
 
 Fünf neue Clips nach diesen Regeln, jeder mit eigenem Ansatz, alle aus
 `tool/generate_reels.dart` (echte Spielszenen) und
@@ -189,3 +193,65 @@ Spielton + Musik bei −13 bis −15 LUFS):
 - Seit 28.11. lehnt Buffer YouTube-Posts ohne `metadata.youtube.type` ab
   („short“ oder „regularVideo“). Alle YouTube-Einträge tragen `"type":
   "short"` (hochkant, unter 3 min); `test/social_plan_test.dart` prüft das.
+
+## Neue Formate 29.11.–03.12.
+
+Fünf Clips mit Layouts, die es bei uns noch nicht gab, je ein Format, das der
+Markt gerade trägt. Gebaut mit `tool/generate_reels.dart` (echte Spielszenen:
+`quiz`, `dontdo`, `catvsdog`, `dotpov`, `worst3`) und
+`tool/social_formats.py` (Overlays, Splits, Ton bei ca. −16 LUFS).
+
+| Tag | Datei | Format | Länge |
+|---|---|---|---|
+| So 29.11. | `qubble-new-quiz.mp4` | Quiz „A, B or C?“: drei Platzierungen eines Teils, 3‑s‑Countdown, Auflösung (B, 2 Linien) | 5,7 s |
+| Mo 30.11. | `qubble-new-dontdo.mp4` | Split ❌/✅: gleiches Brett, gleiches Teil – oben Game Over, unten 2 Linien | 4,1 s |
+| Di 01.12. | `qubble-new-catvsdog.mp4` | Duell nebeneinander: gleicher Start, Kiki spielt auf Combos, Bit nimmt, was sofort abräumt; Bit ist nach 14 Zügen raus | 9,0 s |
+| Mi 02.12. | `qubble-new-dotpov.mp4` | Meme-Layout (weißes Textfeld): „everyone: the 1×1 is useless / the 1×1:“ – der 1×1 räumt Reihe + Spalte, All Clear +1.500 | 3,8 s |
+| Do 03.12. | `qubble-new-worst3.mp4` | Ranking #3 → #1: drei Züge, die den Lauf sofort beenden; danach rot der Fehler, grün die 2‑Linien-Stelle | 6,9 s |
+
+Warum diese Formate (Websuche 28.11.; die Seiten selbst ließen sich aus der
+Sitzung nicht öffnen, daher nur die Angaben der Suchergebnisse; Anbieter-Blogs
+sind Richtungsangaben, keine Benchmarks):
+
+- **Fehler zuerst, dann die Lösung.** Puzzle-Creatives öffnen oft mit einem
+  Verlust in den ersten zwei Sekunden und schneiden dann auf die Lösung; im
+  Test eines Analysten schlugen zwei von drei solchen Varianten die
+  Kontrolle bei CPI und Hook-Rate ([AdMapix](https://www.admapix.com/blog/ad-intelligence/puzzle-game-ad-examples)).
+  „Fail Run“ und ASMR als Hook der ersten drei Sekunden
+  ([Mega Digital](https://megadigital.ai/en/blog/tiktok-ads-for-puzzle-games/)).
+  Rot „falsch“ → grün „richtig“ als Split lief Anfang November in einer
+  anderen Nische stark ([Volume, 08.11.](https://tryvolume.app/working/beauty)).
+  → `dontdo`, `worst3`.
+- **Frage an die Zuschauer.** „Think you can solve it?“ als Challenge-Hook
+  (Royal Match, [Sprites, Nov 2026](https://www.sprites.ai/match-puzzle-ads));
+  Shorts belohnten am 10.11. „eine Frage, in unter einer Minute beantwortet“,
+  am 17.11. Formate zum Wiederholen
+  ([Mellow, Trends dieser Woche](https://www.mellow.world/hub/blog/trends-this-week)).
+  → `quiz` (kurz, endet auf der Auflösung, lädt zum Kommentieren ein).
+- **Duell / High-Score-Battle.** Bei Block Blast, im Oktober Nr. 3 der
+  Downloads weltweit ([ASO World](https://marketingtrending.asoworld.com/en/news/top-10-mobile-games-worldwide-in-october-2026-by-downloads/)),
+  laufen organisch Score-Battles und Herausforderungen
+  ([TikTok „Block Blaster“](https://www.tiktok.com/discover/block-blaster-trend),
+  [Challenge, ca. 165.000 Likes](https://www.tiktok.com/@guntherdagreat/video/7485187759334755626)).
+  → `catvsdog`, dazu die Katze-oder-Hund-Frage.
+- **Memes und Ranglisten.** Der offizielle Block-Blast-Account postet
+  Memes/Sketche ([TikTok](https://www.tiktok.com/@blockblastofficial)); in
+  der Woche vom 24.11. liefen nummerierte Zusammenstellungen und
+  Ranglisten-Countdowns ([Mellow](https://www.mellow.world/hub/blog/trends-this-week)).
+  → `dotpov`, `worst3`.
+- **Ehrliches Gameplay.** Die britische ASA hat am 04.11.2026 Anzeigen von
+  King, Scopely u. a. verboten, die Spielszenen zeigten, die es im Spiel nicht
+  gibt; ein Hinweis „Not actual gameplay“ half nicht
+  ([PocketGamer.biz](https://www.pocketgamer.biz/uk-regulator-bans-mobile-game-ads-from-king-scopely-and-others/)).
+  Alle fünf Clips zeigen nur die App; jede Zahl im Bild kommt aus
+  `story.json`/`layout.json` des Renders.
+
+Ehrlichkeit im Einzelnen: Quiz-Köder räumen nichts ab, die Antwort genau 2
+Linien; der Fehlzug in `dontdo`/`worst3` beendet den Lauf wirklich (keins der
+übrigen Teile passt, auch gedreht nicht; der Render prüft das Game Over); im
+Duell starten beide aus demselben Spielstand, und die Texte sagen, dass der
+Spielstil entscheidet, nicht der Qubbie (Qubbies sind reine Optik). Die
+1×1-Stellung ist wie `allclear` eine gespeicherte Partie.
+
+Zeiten wie die Serie davor: YouTube 11:57, Instagram 12:00 + Story 12:30, X
+12:06; Links mit `utm_campaign=new_<name>`.

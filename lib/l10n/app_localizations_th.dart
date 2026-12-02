@@ -1428,6 +1428,9 @@ class L10nTh extends L10n {
   String get themePumpkin => 'ฟักทอง';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'ผี';
 
   @override

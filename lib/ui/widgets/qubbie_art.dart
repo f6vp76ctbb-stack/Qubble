@@ -189,6 +189,7 @@ class QubbiePose {
     this.zzz = false,
     this.squash = 0,
     this.shadow = true,
+    this.hat = false,
   });
 
   final QubbieEyes eyes;
@@ -215,6 +216,10 @@ class QubbiePose {
   /// Positive is wider and flatter.
   final double squash;
   final bool shadow;
+
+  /// Wears the winter event's hat (lib/game/winter_event.dart). The golden
+  /// Qubbie takes its crown off for it.
+  final bool hat;
 }
 
 /// A species' colours.
@@ -731,10 +736,50 @@ void _top(Canvas c, _G g) {
     case QubbieKind.unicorn:
       _bangs(c, g);
     case QubbieKind.golden:
-      _crown(c, g);
+      if (!g.pose.hat) _crown(c, g);
     default:
       break;
   }
+  if (g.pose.hat) _winterHat(c, g);
+}
+
+/// The winter event's hat (owner, 02.12.2026): red, a fluffy white brim and
+/// a pompom, flopped over to the side the Qubbie faces. It sits on the top
+/// edge of the body, above the eyes of every species and stage.
+void _winterHat(Canvas c, _G g) {
+  final k = 0.8 + 0.2 * g.grow;
+  final bw = g.w * 0.8 * k;
+  final bh = g.w * 0.17 * k;
+  final tall = g.w * 0.62 * k;
+  c
+    ..save()
+    ..translate(g.fx + g.w * 0.02, -g.h * 0.965)
+    ..rotate(0.1);
+  final cone = Path()
+    ..moveTo(-bw * 0.42, -bh * 0.25)
+    ..cubicTo(-bw * 0.34, -tall * 0.8, bw * 0.02, -tall * 1.08, bw * 0.4, -tall * 0.86)
+    ..cubicTo(bw * 0.26, -tall * 0.74, bw * 0.34, -tall * 0.42, bw * 0.42, -bh * 0.25)
+    ..close();
+  c
+    ..drawPath(cone, _grad(cone.getBounds(), const [Color(0xFFFF6B6B), Color(0xFFE63946), Color(0xFFA4161A)], begin: Alignment.topLeft, end: Alignment.bottomRight, stops: const [0, 0.5, 1]))
+    ..drawPath(cone, _stroke(const Color(0xFF7A0F14), g.lw * 0.9));
+  final shine = Path()
+    ..moveTo(-bw * 0.3, -bh * 0.45)
+    ..cubicTo(-bw * 0.24, -tall * 0.62, -bw * 0.06, -tall * 0.86, bw * 0.14, -tall * 0.92);
+  c.drawPath(shine, _stroke(_white.withValues(alpha: 0.28), g.lw * 1.6));
+  final brim = RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: bw, height: bh), Radius.circular(bh / 2));
+  c
+    ..drawRRect(brim, _grad(brim.outerRect, const [_white, Color(0xFFE3EAF3)]))
+    ..drawRRect(brim, _stroke(const Color(0xFFB8C4D3), g.lw * 0.8));
+  for (var i = 0; i < 5; i++) {
+    c.drawCircle(Offset(-bw * 0.34 + i * bw * 0.17, -bh * 0.05), bh * 0.16, _fill(_white.withValues(alpha: 0.75)));
+  }
+  final tip = Offset(bw * 0.42, -tall * 0.86);
+  final r = g.w * 0.085 * k;
+  c
+    ..drawCircle(tip, r, _grad(Rect.fromCircle(center: tip, radius: r), const [_white, Color(0xFFDDE5EF)]))
+    ..drawCircle(tip, r, _stroke(const Color(0xFFB8C4D3), g.lw * 0.8))
+    ..restore();
 }
 
 void _extras(Canvas c, _G g) {

@@ -1442,6 +1442,9 @@ class L10nFil extends L10n {
   String get themePumpkin => 'Kalabasa';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'Multo';
 
   @override

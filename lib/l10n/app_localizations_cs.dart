@@ -1544,6 +1544,9 @@ class L10nCs extends L10n {
   String get themePumpkin => 'Dýně';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'Duch';
 
   @override

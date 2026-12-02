@@ -1444,6 +1444,9 @@ class L10nUz extends L10n {
   String get themePumpkin => 'Qovoq';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'Arvoh';
 
   @override

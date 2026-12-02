@@ -1521,6 +1521,9 @@ class L10nAf extends L10n {
   String get themePumpkin => 'Pampoen';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'Spook';
 
   @override

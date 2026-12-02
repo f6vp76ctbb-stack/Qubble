@@ -51,23 +51,18 @@ In dieser Reihenfolge:
 3. **Schritt 9 (Upload-Schlüssel).** Der wöchentliche Workflow meldet seit
    16.11. bei jedem Lauf: kein Schlüssel. Mit ihm lade ich das
    Weihnachts-Update, die Weihnachts-Bilder und -Texte selbst hoch.
-4. **Entscheidungen** (Antwort im Chat genügt):
-   - **a. Weihnachts-Event 18.12.–14.01. mit Featuring-Antrag?** Dann muss die
-     Event-Karte bis **Freitag, 04.12.** eingereicht sein (Featuring: 14 Tage
-     vorher, Schritt 14.4). Ohne Featuring reicht der 14.12. Vier Wochen sind
-     die Obergrenze für ein Event; über Neujahr, weil dort die meisten
-     Installationen anfallen (`docs/WACHSTUM.md` §1b).
-   - **b. Inhalt des Weihnachts-Updates.** Vorschlag „Winter mit den
-     Qubbies": Winter-Look fürs Brett, eine Mütze für jedes Qubbie, ein
-     Geschenk-Kalender (an jedem Event-Tag mit einer Runde ein Geschenk:
-     Münzen, Diamanten, am Ende Look und Mütze für immer). Alles gratis, kein
-     Video nötig. Dazu Teilen als Bild und „Freunde einladen" (§1b, Nr. 4–5).
-   - **c. Bezahlter Test** 26.12.–08.01., Google-App-Kampagne, Android,
-     Brasilien und Mexiko, etwa 280 €: ja oder nein, welcher Betrag.
-   - **d. CrazyGames** (Web-Version) im Januar: ja oder nein.
-   - **e. iOS** im Januar (Apple-Konto 99 $ im Jahr): ja oder nein.
-5. **Event einreichen,** sobald ich Bilder, Animation und Texte geliefert
-   habe (Typen und Fristen: Schritt 14.4).
+4. **Entschieden (02.12.):** a) Weihnachts-Event mit Featuring: ja.
+   b) Inhalt wie vorgeschlagen: ja. c) bezahlter Test: nein, zu teuer.
+   d) CrazyGames: ja, im Januar. e) iOS: nein, zu teuer.
+5. **Event einreichen, spätestens Freitag, 04.12.** (Featuring braucht 14
+   Tage Vorlauf, Start 18.12.). Alle Werte, beide Bilder und die Texte in
+   en/de/es/pt liegen in **`store-assets/event-winter/`** — die Tabelle in
+   `TEXTE.md` sagt, was in welches Feld gehört (Typ „Major update → New
+   content", 28 Tage fest, Zielgruppe „Everyone", Featuring anfragen,
+   Vorschau 7 Tage). Die Typen und Fristen stehen so in Googles Hilfe
+   (12929029, 12932541, gelesen 02.12.). Sieht ein Feld anders aus:
+   Screenshot an mich. Das Update selbst muss bis 18.12. live sein; es kommt
+   als Entwurf über den Upload-Schlüssel (Schritt 9 ist erledigt).
 6. **TikTok in Buffer wieder verbinden** und X dafür abwählen. Buffer erlaubt
    drei Kanäle; X hatte bei jedem Post 0 Impressionen, TikTok ist die
    Plattform der Block-Puzzles.

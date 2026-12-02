@@ -392,7 +392,11 @@ class _DesignsScreenState extends ConsumerState<DesignsScreen>
               children: [
                 _Grid(
                   children: [
-                    for (final entry in kThemeCatalog)
+                    // An event's reward theme shows once it is the
+                    // player's; it is never for sale.
+                    for (final entry in kThemeCatalog.where(
+                      (e) => !e.eventReward || themeState.isUnlocked(e.id),
+                    ))
                       _DesignCard(
                         key: ValueKey('theme-${entry.id}'),
                         preview: MiniBoardPreview(

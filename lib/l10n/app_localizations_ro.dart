@@ -1545,6 +1545,9 @@ class L10nRo extends L10n {
   String get themePumpkin => 'Dovleac';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'Fantomă';
 
   @override

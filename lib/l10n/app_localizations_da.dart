@@ -1517,6 +1517,9 @@ class L10nDa extends L10n {
   String get themePumpkin => 'Græskar';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'Spøgelse';
 
   @override

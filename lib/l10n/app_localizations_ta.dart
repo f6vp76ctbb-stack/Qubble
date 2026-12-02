@@ -1493,6 +1493,9 @@ class L10nTa extends L10n {
   String get themePumpkin => 'பூசணி';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'பேய்';
 
   @override

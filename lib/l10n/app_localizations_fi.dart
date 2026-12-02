@@ -1510,6 +1510,9 @@ class L10nFi extends L10n {
   String get themePumpkin => 'Kurpitsa';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'Kummitus';
 
   @override

@@ -1470,6 +1470,9 @@ class L10nPl extends L10n {
   String get themePumpkin => 'Dynia';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'Duch';
 
   @override

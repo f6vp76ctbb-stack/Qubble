@@ -1543,6 +1543,9 @@ class L10nSk extends L10n {
   String get themePumpkin => 'Tekvica';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'Duch';
 
   @override

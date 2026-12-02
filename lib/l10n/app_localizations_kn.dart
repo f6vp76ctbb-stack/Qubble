@@ -1514,6 +1514,9 @@ class L10nKn extends L10n {
   String get themePumpkin => 'ಕುಂಬಳಕಾಯಿ';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'ಭೂತ';
 
   @override

@@ -1459,6 +1459,9 @@ class L10nGu extends L10n {
   String get themePumpkin => 'કોળું';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'ભૂત';
 
   @override

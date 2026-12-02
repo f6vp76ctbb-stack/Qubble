@@ -1473,6 +1473,9 @@ class L10nPa extends L10n {
   String get themePumpkin => 'ਕੱਦੂ';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'ਭੂਤ';
 
   @override

@@ -1465,6 +1465,9 @@ class L10nUr extends L10n {
   String get themePumpkin => 'کدو';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'بھوت';
 
   @override

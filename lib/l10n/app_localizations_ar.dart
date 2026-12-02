@@ -1573,6 +1573,9 @@ class L10nAr extends L10n {
   String get themePumpkin => 'اليقطين';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'الشبح';
 
   @override

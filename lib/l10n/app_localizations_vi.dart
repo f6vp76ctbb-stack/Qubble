@@ -1435,6 +1435,9 @@ class L10nVi extends L10n {
   String get themePumpkin => 'Bí ngô';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'Bóng ma';
 
   @override

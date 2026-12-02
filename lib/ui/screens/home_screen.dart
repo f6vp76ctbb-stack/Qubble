@@ -41,6 +41,7 @@ import 'quests_screen.dart';
 import 'settings_screen.dart';
 import 'shop_screen.dart';
 import 'stats_screen.dart';
+import 'winter_calendar_screen.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -225,6 +226,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     };
 
     final theme = ref.watch(activeThemeProvider);
+    final winterSnow =
+        ref.watch(themeControllerProvider.select((s) => s.activeId)) ==
+        kWinterThemeId;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
@@ -248,6 +252,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               child: MenuParticles(
                 colors: ref.watch(activeThemeProvider).traySlots,
                 reduced: ref.watch(reducedEffectsProvider),
+                // The winter look brings snow (lib/game/winter_event.dart).
+                snow: winterSnow,
+                count: winterSnow ? 36 : 16,
               ),
             ),
             SafeArea(
@@ -570,6 +577,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             if (snap.weekendActive) ...[
                               const SizedBox(height: 12),
                               const _WeekendBanner(),
+                            ],
+                            if (winterEventActive(
+                              ref.watch(gameCalendarProvider)(),
+                            )) ...[
+                              const SizedBox(height: 12),
+                              WinterBanner(
+                                calendar: ref
+                                    .watch(storageProvider)
+                                    .winterCalendar,
+                                now: ref.watch(gameCalendarProvider)(),
+                                onTap: () => Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) =>
+                                        const WinterCalendarScreen(),
+                                  ),
+                                ),
+                              ),
                             ],
                             if (halloweenActive(
                               ref.watch(gameCalendarProvider)(),

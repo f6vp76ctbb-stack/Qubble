@@ -17,13 +17,13 @@ in der es sich lohnt. Unten steht kurz, was schon erledigt ist.
 | # | Was | Warum jetzt | Wer |
 |---|---|---|---|
 | 15 | [Dezember: Spieler holen, Weihnachts-Event](#15--dezember-spieler-holen-weihnachts-event) | 02.12.: beide Apps weiter bei „10+“. Für ein Weihnachts-Event mit Featuring muss die Event-Karte bis **Fr 04.12.** eingereicht sein | du → ich |
+| 1 | [1.8.0 veröffentlichen: Weihnachts-Update](#1--180-veröffentlichen-weihnachts-update) | Muss vor dem Event-Start 18.12. bei allen sein; **ausrollen bis 11.12.** Enthält den Banner-Fix, 1.7.1 entfällt | ich lade hoch, du rollst aus |
 | 14 | [Mehr Nutzer: Kategorie, Tags, KI-Label, Event, Play Shorts, Zahlen](#14--mehr-nutzer-kategorie-tags-ki-label-event-play-shorts-zahlen) | 20.11.: Play zeigt „10+ Downloads"; seit 09.10. hat sich kein neuer Spieler einen Namen gegeben. Qubble steht in „Casual" ohne Tags, jedes Store-Bild trägt das Label „AI" | du (15 Min.) → ich |
 | 13 | [Social: Link in Bio, YouTube neu verbinden](#13--social-link-in-bio-youtube-neu-verbinden) | 18.11.: ~14.000 Aufrufe, 0 Store-Besuche. Ohne klickbaren Link führt kein Reel in den Store | du |
 | 11 | [Zahlen festhalten](#11--zahlen-festhalten) | **Vor** dem neuen Store-Eintrag, sonst gibt es kein Vorher | du → ich |
-| 9 | [Schlüssel für den automatischen Upload](#9--schlüssel-für-den-automatischen-upload) | Einmal einrichten; danach lädt ein Workflow Texte, Bilder und Versionen hoch | du |
+| 9 | [Schlüssel für den automatischen Upload](#9--schlüssel-für-den-automatischen-upload) | Das Dienstkonto funktioniert (02.12. geprüft). Fehlt: das GitHub-Geheimnis mit einem **neuen** Schlüssel — der jetzige lag im Chat | du |
 | 10 | [Neuen Store-Eintrag veröffentlichen](#10--neuen-store-eintrag-veröffentlichen) | Bilder hast du am 16.11. ersetzt; Texte, Feature-Grafik und Alt-Texte, falls noch nicht drin | du / Workflow |
 | 3 | [Videos](#3--videos) | 1.7.0 ist bei allen: jetzt die vier Store-Video-Links eintragen | du |
-| 1 | [1.7.1 veröffentlichen](#1--171-veröffentlichen) | Nur ein Fix: Das Banner fürs leere Brett war für alle Deutsch und zeigte +300 statt 1.500. Eilt nicht | du |
 | 12 | [Entscheidungen](#12--entscheidungen) | Symbol-Experiment, Haustier-Namen und -Preise, KI-Angabe für die Bilder | du |
 | 5 | [AdMob: Testgerät und Einnahmen prüfen](#5--admob-testgerät-und-einnahmen-prüfen) | 16.11.: Werbung gesehen, aber keine Einnahmen in beiden Apps; eigene Live-Anzeigen zählen als ungültig | du → ich |
 | 6 | [Händlerstatus (DSA): Telefonnummer eintragen](#6--händlerstatus-dsa-telefonnummer-eintragen) | Google hat gemailt: ohne Telefonnummer kein Händlerstatus. Nummer ist da, Impressum hat sie schon | du |
@@ -167,28 +167,40 @@ sagen „link in bio" bzw. „link on the channel page" — das muss also stimme
 
 ---
 
-## 1 · 1.7.1 veröffentlichen
+## 1 · 1.8.0 veröffentlichen: Weihnachts-Update
 
-1.7.0 (Code 19) ist seit 16.11. bei 100 %. **1.7.1 (Code 20)** ändert für
-Spieler nur eins: Das Banner beim leer geräumten Brett stand fest auf Deutsch
-(„BLITZBLANK!", in allen Sprachen) und zeigte den alten Bonus (+300 statt
-1.500). Eilt nicht. Sobald 1.7.1 bei allen ist, kommt auch der All-Clear-Clip
-auf Social Media — er zeigt schon das neue Banner.
+Stand 02.12. Live ist **1.7.0 (Code 19)**. **1.7.1 wurde nie hochgeladen und
+entfällt:** 1.8.0 enthält seinen Fix (das Banner fürs leer geräumte Brett war
+für alle Deutsch und zeigte +300 statt 1.500).
 
-- **Das Bundle ist gebaut:** Artefakt `qubble-release-aab-PRODUCTION-ads` aus
-  **Lauf #43** (Actions → „Build Android Release (.aab)", 17.11.). Geprüft vom
-  Workflow: Version 1.7.1, Code 20, targetSdk 36, echte Anzeigen, Play Games
-  aus, mit dem Upload-Schlüssel signiert (nicht dem Debug-Schlüssel). Der
-  Download ist ein Zip; darin liegt `app-release.aab`. Das Artefakt bleibt bis
-  14.02.2027 abrufbar.
-- **Hochladen:** von Hand wie bisher — oder, sobald Schritt 9 erledigt ist,
-  mit dem Workflow „Play Store": Aktion `draft-release`, bei „build_run_id"
-  die Nummer `43982965173` (sie steht in der Adresse von Lauf #43).
-- **„Was ist neu":** `docs/release-notes/1.7.1-en.txt`, `-de.txt`, `-es.txt`,
-  `-pt.txt`.
-- **Datensicherheit:** 1.7.1 sendet nichts Neues.
-- **Rollout:** wie bei 1.7.0 mit 20 % starten, nach einem Tag Android Vitals
-  und Crashlytics ansehen, dann 100 %.
+**1.8.0 (Code 21)** bringt das Event „Winter mit den Qubbies“, 18.12.–14.01.
+(`MASTERPLAN.md` Phase 10). Vor dem 18.12. sieht man davon nichts, nur den
+Banner-Fix:
+
+- **Geschenk-Kalender:** 12 Türchen, die erste beendete Runde eines Tages
+  öffnet das nächste; verpasste Tage gehen nicht verloren. Darin zusammen
+  1.900 Münzen und 80 Diamanten; das 12. behält Look und Mütze für immer.
+- **Look „Weihnachtsnacht“** mit Schnee auf dem Startbildschirm und hinter dem
+  Brett. Er geht beim ersten Start im Event an; danach wählt jeder frei. Nach
+  dem Event kommt der vorherige Look zurück, außer bei Türchen 12.
+- **Wintermütze** für jedes Qubbie, abschaltbar im Nest und im Kalender.
+- Alles gratis, kein Video, nichts zu kaufen.
+
+Was zu tun ist:
+
+1. **Bundle und Entwurf mache ich,** sobald der Code gemergt ist: Workflow
+   „Build Android Release (.aab)" mit echten Anzeigen, dann als **Entwurf**
+   in die Produktion über den Upload-Schlüssel, mit „Was ist neu" aus
+   `docs/release-notes/1.8.0-*.txt`. Geht der Upload von hier aus nicht,
+   steht hier die Laufnummer für den Workflow „Play Store", Aktion
+   `draft-release`.
+2. **Du: den Entwurf ausrollen, spätestens Freitag, 11.12.** Wie lange
+   Googles Prüfung dauert, legt Google nicht fest; deshalb eine Woche Puffer
+   vor dem 18.12.
+3. **Rollout:** 20 %, nach einem Tag Android Vitals und Crashlytics ansehen,
+   dann 100 % — spätestens 15.12.
+4. **Datensicherheit:** nichts Neues. Ein weiteres Spiel-Ereignis in der
+   Statistik (`winter_door_opened`), wie alle nur mit Zustimmung.
 
 ---
 
@@ -682,6 +694,13 @@ Zugriff auf Qubble gibt.
   prüft die Änderung, und sie wird verworfen.
 
 Ohne den Schlüssel geht alles weiter von Hand; nichts hängt daran fest.
+
+**Stand 02.12.:** Das Dienstkonto ist eingeladen und funktioniert — ich habe
+damit von hier aus die Tracks und Bewertungen gelesen. Offen: Die
+Schlüsseldatei lag im Chat. Deshalb einen **neuen** Schlüssel für dasselbe
+Konto erzeugen, seinen Inhalt direkt als `PLAY_SERVICE_ACCOUNT_JSON` in
+GitHub eintragen (oben), dann den alten Schlüssel (ID beginnt mit `851f9455`)
+beim Dienstkonto löschen. Danach `check-listing` als Probe.
 
 ---
 

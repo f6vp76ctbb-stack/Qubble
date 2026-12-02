@@ -2696,6 +2696,90 @@ abstract class L10n {
   /// **'Christmas Night'**
   String get themeXmas;
 
+  /// Banner on the home screen during the winter event (18 Dec to 14 Jan): its name, as in the Play Store event card
+  ///
+  /// In en, this message translates to:
+  /// **'Winter with the Qubbies'**
+  String get winterTitle;
+
+  /// Home banner, winter event: finishing a run today opens the gift calendar's next door; door is its number (1 to 12)
+  ///
+  /// In en, this message translates to:
+  /// **'Finish a run today to open door {door} of 12.'**
+  String winterBannerNext(int door);
+
+  /// Home banner, winter event: today's calendar door is already open; the next opens after the next run on another day
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s door is open. The next one opens tomorrow.'**
+  String get winterBannerTomorrow;
+
+  /// Home banner, winter event: all twelve calendar doors are open, so the winter look and the Qubbies' winter hat stay for good
+  ///
+  /// In en, this message translates to:
+  /// **'All 12 doors are open: the look and the hat are yours.'**
+  String get winterBannerDone;
+
+  /// Title of the winter event's gift calendar screen (12 doors, like an advent calendar)
+  ///
+  /// In en, this message translates to:
+  /// **'Gift calendar'**
+  String get winterCalendarTitle;
+
+  /// Gift calendar screen, top: how it works. The date is the event's last day (kWinterEventLastDay); no video is ever needed
+  ///
+  /// In en, this message translates to:
+  /// **'Every day you finish a run opens the next door, and none is lost on a day you don\'t play. Open all 12 and the look and the winter hat are yours for good. Until January 14, all free, no video.'**
+  String get winterCalendarIntro;
+
+  /// Gift calendar: label on the door the next finished run opens today
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get winterDoorToday;
+
+  /// Gift calendar: label on the next door when today's is already open
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get winterDoorTomorrow;
+
+  /// Gift calendar, last door: besides diamonds it keeps the winter look and the Qubbies' winter hat for good
+  ///
+  /// In en, this message translates to:
+  /// **'Look + hat'**
+  String get winterGiftKeep;
+
+  /// Gift calendar: button that puts the winter board look on
+  ///
+  /// In en, this message translates to:
+  /// **'Wear the winter look'**
+  String get winterWearLook;
+
+  /// Gift calendar: in place of the button while the winter look is on
+  ///
+  /// In en, this message translates to:
+  /// **'Winter look on'**
+  String get winterLookOn;
+
+  /// Qubbies screen: switch for the winter hat every Qubbie wears during the winter event (and after it, for whoever opened all 12 doors)
+  ///
+  /// In en, this message translates to:
+  /// **'Winter hat'**
+  String get winterHat;
+
+  /// Game over: this run opened a door of the winter gift calendar; the coins or diamonds inside follow
+  ///
+  /// In en, this message translates to:
+  /// **'Door {door} opened!'**
+  String winterDoorOpened(int door);
+
+  /// Game over: the run opened the twelfth and last door, so the winter look and the winter hat stay for good
+  ///
+  /// In en, this message translates to:
+  /// **'The look and the hat are yours for good!'**
+  String get winterKeptForGood;
+
   /// Name of an animated Halloween block skin: each block is a little floating ghost with blinking eyes
   ///
   /// In en, this message translates to:

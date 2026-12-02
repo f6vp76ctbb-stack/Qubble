@@ -24,6 +24,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gridpop/game/board.dart';
 import 'package:gridpop/game/pet.dart';
 import 'package:gridpop/game/piece.dart';
+import 'package:gridpop/game/winter_event.dart';
 import 'package:gridpop/l10n/app_localizations.dart';
 import 'package:gridpop/services/storage.dart';
 import 'package:gridpop/ui/format.dart';
@@ -41,8 +42,12 @@ import 'package:gridpop/ui/screens/quests_screen.dart';
 import 'package:gridpop/ui/screens/settings_screen.dart';
 import 'package:gridpop/ui/screens/shop_screen.dart';
 import 'package:gridpop/ui/screens/stats_screen.dart';
+import 'package:gridpop/ui/screens/winter_calendar_screen.dart';
 import 'package:gridpop/ui/state/game_controller.dart';
+import 'package:gridpop/ui/state/theme_controller.dart';
+import 'package:gridpop/ui/state/winter_controller.dart';
 import 'package:gridpop/ui/theme.dart';
+import 'package:gridpop/ui/widgets/qubbie_wardrobe.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final String _locale = Platform.environment['QUBBLE_REVIEW_LOCALE'] ?? 'en';
@@ -134,12 +139,16 @@ bool _playToClear(GameController c) {
   return false;
 }
 
-ProviderContainer _container(Storage storage) => ProviderContainer(
-  overrides: [
-    storageProvider.overrideWithValue(storage),
-    gameCalendarProvider.overrideWithValue(() => _renderDay),
-  ],
-);
+ProviderContainer _container(Storage storage, {DateTime? day}) =>
+    ProviderContainer(
+      overrides: [
+        storageProvider.overrideWithValue(storage),
+        gameCalendarProvider.overrideWithValue(() => day ?? _renderDay),
+      ],
+    );
+
+/// A Tuesday in the winter event (18.12.–14.01.), no event weekend.
+final _winterDay = DateTime(2026, 12, 22, 12);
 
 Future<void> _mount(
   WidgetTester tester,
@@ -163,6 +172,11 @@ Future<void> _mount(
           localizationsDelegates: L10n.localizationsDelegates,
           supportedLocales: L10n.supportedLocales,
           home: screen,
+          // As in lib/main.dart: the winter hat, while the event runs.
+          builder: (context, child) => QubbieWardrobe(
+            winterHat: container.read(winterHatProvider).worn,
+            child: child!,
+          ),
         ),
       ),
     ),
@@ -474,5 +488,64 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 3));
     await _snap(tester, key, 'vet-13-game-over');
+  });
+
+  group('winter', () {
+    /// A player a few weeks in, on 22 December: two doors open, the look put
+    /// on at the first start in the event, a grown Qubbie.
+    Future<ProviderContainer> winter() async {
+      final storage = await _veteranStorage();
+      await storage.setPets(_petState('funki', xp: 420));
+      await storage.setWinterCalendar(
+        const WinterCalendar(year: 2026, opened: 2, lastDay: '2026-12-21'),
+      );
+      await applyWinterLookOnStart(storage, _winterDay);
+      final container = _container(storage, day: _winterDay);
+      addTearDown(container.dispose);
+      return container;
+    }
+
+    testWidgets('win-01-home', (tester) async {
+      _useSize(tester);
+      final container = await winter();
+      final key = GlobalKey();
+      await _mount(tester, key, container, const HomeScreen());
+      await tester.pump(const Duration(milliseconds: 800));
+      await _snap(tester, key, 'win-01-home');
+    });
+
+    testWidgets('win-02-calendar', (tester) async {
+      _useSize(tester);
+      final container = await winter();
+      final key = GlobalKey();
+      await _mount(tester, key, container, const WinterCalendarScreen());
+      await _snap(tester, key, 'win-02-calendar');
+    });
+
+    testWidgets('win-03-game', (tester) async {
+      _useSize(tester);
+      final container = await winter();
+      final c = container.read(gameControllerProvider.notifier)
+        ..newGame(seed: 11);
+      for (var i = 0; i < 14; i++) {
+        _placeSomething(c);
+      }
+      final key = GlobalKey();
+      await _mount(tester, key, container, const GameScreen());
+      await tester.pump(const Duration(seconds: 1));
+      await _snap(tester, key, 'win-03-game');
+      _playToGameOver(c);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 3));
+      await _snap(tester, key, 'win-04-game-over');
+    });
+
+    testWidgets('win-05-nest', (tester) async {
+      _useSize(tester);
+      final container = await winter();
+      final key = GlobalKey();
+      await _mount(tester, key, container, const QubbiesScreen());
+      await _snap(tester, key, 'win-05-nest');
+    });
   });
 }

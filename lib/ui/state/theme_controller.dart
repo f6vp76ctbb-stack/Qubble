@@ -5,18 +5,53 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../game/block_skin.dart';
+import '../../game/seasonal.dart';
+import '../../game/winter_event.dart';
 import '../../services/storage.dart';
 import '../theme.dart';
 import 'game_controller.dart';
 
 @immutable
 class ThemeState {
-  const ThemeState({required this.activeId, required this.unlocked});
+  const ThemeState({
+    required this.activeId,
+    required this.unlocked,
+    this.winterOpen = false,
+  });
 
   final String activeId;
+
+  /// The themes the player owns, as Storage keeps them.
   final Set<String> unlocked;
 
-  bool isUnlocked(String id) => unlocked.contains(id);
+  /// The winter event runs: everyone may wear the winter look without
+  /// owning it (lib/game/winter_event.dart). Never written to [unlocked] —
+  /// only the calendar's last door gives it for good.
+  final bool winterOpen;
+
+  bool isUnlocked(String id) =>
+      unlocked.contains(id) || (winterOpen && id == kWinterThemeId);
+}
+
+/// Puts the winter look on at the first start of the event and takes it off
+/// after the event unless the last door was opened ([winterLookOnStart]).
+/// Runs once before the first frame (lib/main.dart), so no screen ever
+/// shows the switch.
+Future<void> applyWinterLookOnStart(Storage storage, DateTime now) async {
+  final change = winterLookOnStart(
+    now: now,
+    activeId: storage.activeTheme,
+    previousId: storage.winterPreviousTheme,
+    lookYear: storage.winterLookYear,
+    kept: storage.unlockedThemes.contains(kWinterThemeId),
+    fallbackId: kDefaultThemeId,
+  );
+  if (change == null) return;
+  await storage.setActiveTheme(change.activeId);
+  await storage.setWinterLook(
+    year: change.lookYear,
+    previousTheme: change.previousId,
+  );
 }
 
 final themeControllerProvider =
@@ -35,6 +70,7 @@ class ThemeController extends StateNotifier<ThemeState> {
         ThemeState(
           activeId: _storage.activeTheme,
           unlocked: _storage.unlockedThemes,
+          winterOpen: winterEventActive(_ref.read(gameCalendarProvider)()),
         ),
       );
 
@@ -45,7 +81,11 @@ class ThemeController extends StateNotifier<ThemeState> {
   Future<void> setActive(String id) async {
     if (!state.isUnlocked(id)) return;
     await _storage.setActiveTheme(id);
-    state = ThemeState(activeId: id, unlocked: state.unlocked);
+    state = ThemeState(
+      activeId: id,
+      unlocked: state.unlocked,
+      winterOpen: state.winterOpen,
+    );
   }
 
   /// Unlocks a theme for free (e.g. from a bundle/IAP), without spending coins.
@@ -53,7 +93,11 @@ class ThemeController extends StateNotifier<ThemeState> {
     if (state.isUnlocked(id)) return;
     final unlocked = {...state.unlocked, id};
     await _storage.setUnlockedThemes(unlocked);
-    state = ThemeState(activeId: state.activeId, unlocked: unlocked);
+    state = ThemeState(
+      activeId: state.activeId,
+      unlocked: unlocked,
+      winterOpen: state.winterOpen,
+    );
   }
 
   /// Buys (if needed) and equips [entry]. Returns false if unaffordable.
@@ -78,7 +122,11 @@ class ThemeController extends StateNotifier<ThemeState> {
     final unlocked = {...state.unlocked, entry.id};
     await _storage.setUnlockedThemes(unlocked);
     await _storage.setActiveTheme(entry.id);
-    state = ThemeState(activeId: entry.id, unlocked: unlocked);
+    state = ThemeState(
+      activeId: entry.id,
+      unlocked: unlocked,
+      winterOpen: state.winterOpen,
+    );
     return true;
   }
 }

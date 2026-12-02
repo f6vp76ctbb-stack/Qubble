@@ -220,6 +220,25 @@ class QubbiePose {
   /// Wears the winter event's hat (lib/game/winter_event.dart). The golden
   /// Qubbie takes its crown off for it.
   final bool hat;
+
+  /// This pose with the winter hat on.
+  QubbiePose withHat() => hat
+      ? this
+      : QubbiePose(
+          eyes: eyes,
+          mouth: mouth,
+          wing: wing,
+          look: look,
+          turn: turn,
+          tilt: tilt,
+          facing: facing,
+          flying: flying,
+          sweat: sweat,
+          zzz: zzz,
+          squash: squash,
+          shadow: shadow,
+          hat: true,
+        );
 }
 
 /// A species' colours.

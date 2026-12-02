@@ -341,6 +341,9 @@ void main() {
       SilentAudio(),
       FakeAdService(),
       NoopAnalytics(),
+      // A day outside the winter event, whose calendar door pays coins of
+      // its own after the first run of the day.
+      calendar: () => DateTime(2026, 11, 2, 12),
     );
     c.newGame(seed: 1);
     _playToGameOver(c);

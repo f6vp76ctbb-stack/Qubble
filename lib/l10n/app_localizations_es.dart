@@ -1484,6 +1484,56 @@ class L10nEs extends L10n {
   String get themeXmas => 'Noche de Navidad';
 
   @override
+  String get winterTitle => 'Invierno con los Qubbies';
+
+  @override
+  String winterBannerNext(int door) {
+    return 'Termina una partida hoy y se abre la puerta $door de 12.';
+  }
+
+  @override
+  String get winterBannerTomorrow =>
+      'La puerta de hoy ya está abierta. La siguiente se abre mañana.';
+
+  @override
+  String get winterBannerDone =>
+      'Las 12 puertas están abiertas: el aspecto y el gorro son tuyos.';
+
+  @override
+  String get winterCalendarTitle => 'Calendario de regalos';
+
+  @override
+  String get winterCalendarIntro =>
+      'Cada día que terminas una partida se abre la siguiente puerta, y no pierdes ninguna si un día no juegas. Abre las 12 y el aspecto y el gorro de invierno son tuyos para siempre. Hasta el 14 de enero, todo gratis, sin videos.';
+
+  @override
+  String get winterDoorToday => 'Hoy';
+
+  @override
+  String get winterDoorTomorrow => 'Mañana';
+
+  @override
+  String get winterGiftKeep => 'Aspecto + gorro';
+
+  @override
+  String get winterWearLook => 'Usar el aspecto de invierno';
+
+  @override
+  String get winterLookOn => 'Aspecto de invierno activo';
+
+  @override
+  String get winterHat => 'Gorro de invierno';
+
+  @override
+  String winterDoorOpened(int door) {
+    return '¡Puerta $door abierta!';
+  }
+
+  @override
+  String get winterKeptForGood =>
+      '¡El aspecto y el gorro son tuyos para siempre!';
+
+  @override
   String get skinGhost => 'Fantasma';
 
   @override

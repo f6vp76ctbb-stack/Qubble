@@ -14,6 +14,8 @@ import '../../game/leveling.dart';
 import '../../game/piece.dart';
 import '../../game/quests.dart';
 import '../../game/scoring.dart';
+import '../../game/seasonal.dart';
+import '../../game/winter_event.dart';
 import '../../l10n/app_localizations.dart';
 import '../../monetization/ads.dart';
 import '../../monetization/iap.dart';
@@ -38,6 +40,7 @@ import '../widgets/clear_sweep.dart';
 import '../widgets/coin_popup.dart';
 import '../widgets/daily_stars.dart';
 import '../widgets/juice_overlay.dart';
+import '../widgets/menu_particles.dart';
 import '../widgets/name_dialog.dart';
 import '../widgets/pet_moments.dart';
 import '../widgets/pet_overlay.dart';
@@ -330,6 +333,20 @@ class _GameScreenState extends ConsumerState<GameScreen> {
             onPointerDown: _onPointerDown,
             child: Stack(
               children: [
+                // The winter look brings snow, behind everything
+                // (lib/game/winter_event.dart).
+                if (ref.watch(
+                      themeControllerProvider.select((s) => s.activeId),
+                    ) ==
+                    kWinterThemeId)
+                  Positioned.fill(
+                    child: MenuParticles(
+                      colors: const [Colors.white],
+                      snow: true,
+                      count: 28,
+                      reduced: ref.watch(reducedEffectsProvider),
+                    ),
+                  ),
                 Column(
                   children: [
                     IgnorePointer(
@@ -1593,6 +1610,11 @@ class _GameOverOverlay extends ConsumerWidget {
                                 ],
                               ),
                             ),
+                          if (snap.winterGiftThisRun case final gift?)
+                            _WinterDoorLine(
+                              door: snap.winterDoorThisRun,
+                              gift: gift,
+                            ),
                           if (snap.isDaily && snap.streak > 0)
                             Padding(
                               padding: const EdgeInsets.only(top: 6),
@@ -2493,3 +2515,69 @@ const String kQubblePlayShareUrl =
 const String kQubbleBestShareUrl =
     'https://play.google.com/store/apps/details?id=com.thinkube.qubble'
     '&referrer=utm_source%3Dqubble%26utm_medium%3Dbest_share';
+
+/// Game over: the winter calendar door this run opened, and what was in it
+/// (lib/game/winter_event.dart). Paid already; nothing to tap.
+class _WinterDoorLine extends StatelessWidget {
+  const _WinterDoorLine({required this.door, required this.gift});
+
+  final int door;
+  final WinterGift gift;
+
+  static const _ice = Color(0xFF8FD3FF);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Wrap(
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 6,
+            runSpacing: 2,
+            children: [
+              const Icon(Icons.card_giftcard_rounded, size: 17, color: _ice),
+              Text(
+                l10n.winterDoorOpened(door),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: _ice,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              if (gift.coins > 0)
+                CoinAmount(
+                  amount: gift.coins,
+                  size: 15,
+                  prefix: '+',
+                  color: GridColors.textPrimary,
+                ),
+              if (gift.diamonds > 0)
+                DiamondAmount(
+                  amount: gift.diamonds,
+                  size: 15,
+                  prefix: '+',
+                  color: GridColors.textPrimary,
+                ),
+            ],
+          ),
+          if (gift.keepsLook)
+            Text(
+              l10n.winterKeptForGood,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: _ice,
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

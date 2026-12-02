@@ -1523,6 +1523,9 @@ class L10nBg extends L10n {
   String get themePumpkin => 'Тиква';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'Призрак';
 
   @override

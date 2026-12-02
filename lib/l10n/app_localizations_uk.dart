@@ -1549,6 +1549,9 @@ class L10nUk extends L10n {
   String get themePumpkin => 'Гарбуз';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'Привид';
 
   @override

@@ -1528,6 +1528,9 @@ class L10nHr extends L10n {
   String get themePumpkin => 'Bundeva';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'Duh';
 
   @override

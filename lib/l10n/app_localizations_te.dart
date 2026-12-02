@@ -1512,6 +1512,9 @@ class L10nTe extends L10n {
   String get themePumpkin => 'గుమ్మడికాయ';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'దెయ్యం';
 
   @override

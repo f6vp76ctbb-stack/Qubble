@@ -1393,6 +1393,9 @@ class L10nZh extends L10n {
   String get themePumpkin => '南瓜';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => '幽灵';
 
   @override

@@ -1474,6 +1474,9 @@ class L10nNe extends L10n {
   String get themePumpkin => 'फर्सी';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'भूत';
 
   @override

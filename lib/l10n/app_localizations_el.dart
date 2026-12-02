@@ -1525,6 +1525,9 @@ class L10nEl extends L10n {
   String get themePumpkin => 'Κολοκύθα';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'Φάντασμα';
 
   @override

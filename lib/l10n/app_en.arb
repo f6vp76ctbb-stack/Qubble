@@ -813,6 +813,8 @@
   "notificationChestBody": "Play today's Daily to open your streak chest: {diamonds} 💎",
   "@themePumpkin": {"description": "Name of a Halloween board theme (pumpkin orange, purple, slime green on black); same kind as themeCandy"},
   "themePumpkin": "Pumpkin",
+  "@themeXmas": {"description": "Name of the winter event board theme (snow white, holly red, fir green, candle gold on a winter night); same kind as themePumpkin"},
+  "themeXmas": "Christmas Night",
   "@skinGhost": {"description": "Name of an animated Halloween block skin: each block is a little floating ghost with blinking eyes"},
   "skinGhost": "Ghost",
   "@halloweenTitle": {"description": "Heading of the Halloween event in the shop and on the home banner"},

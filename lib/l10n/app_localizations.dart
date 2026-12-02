@@ -2690,6 +2690,12 @@ abstract class L10n {
   /// **'Pumpkin'**
   String get themePumpkin;
 
+  /// Name of the winter event board theme (snow white, holly red, fir green, candle gold on a winter night); same kind as themePumpkin
+  ///
+  /// In en, this message translates to:
+  /// **'Christmas Night'**
+  String get themeXmas;
+
   /// Name of an animated Halloween block skin: each block is a little floating ghost with blinking eyes
   ///
   /// In en, this message translates to:

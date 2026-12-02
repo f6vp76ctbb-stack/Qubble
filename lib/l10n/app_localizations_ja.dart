@@ -1402,6 +1402,9 @@ class L10nJa extends L10n {
   String get themePumpkin => 'かぼちゃ';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'おばけ';
 
   @override

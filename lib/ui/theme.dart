@@ -13,6 +13,7 @@ class GridColors {
 
   static const background = Color(0xFF0F1030);
   static const boardBackground = Color(0xFF191B40);
+
   /// Empty board cell. Read against [boardBackground], which shows through the
   /// 1.5 px inset between cells — that gap IS the visible grid, so this pair
   /// decides whether a player can see the cell boundaries at all. It used to
@@ -76,7 +77,21 @@ double labelTracking(BuildContext context, double spacing) {
   return _untrackedScripts.contains(language) ? 0 : spacing;
 }
 
-const Set<String> _untrackedScripts = {'ar', 'bn', 'gu', 'hi', 'kn', 'ml', 'mr', 'ne', 'pa', 'ta', 'te', 'th', 'ur'};
+const Set<String> _untrackedScripts = {
+  'ar',
+  'bn',
+  'gu',
+  'hi',
+  'kn',
+  'ml',
+  'mr',
+  'ne',
+  'pa',
+  'ta',
+  'te',
+  'th',
+  'ur',
+};
 
 ThemeData buildGridTheme() {
   return ThemeData(
@@ -158,6 +173,7 @@ class ThemeEntry {
     this.currency = SkinCurrency.gold,
     this.supporterOnly = false,
     this.saleMonth,
+    this.eventReward = false,
   });
 
   /// Stable catalog id; the displayed name comes from `themeName` in
@@ -179,9 +195,13 @@ class ThemeEntry {
   /// design, lib/game/seasonal.dart); null for all year.
   final int? saleMonth;
 
+  /// Earned in an event, never sold (the winter theme: everyone wears it
+  /// while the event runs, whoever opens every calendar door keeps it).
+  final bool eventReward;
+
   /// Whether it can be bought at [now].
   bool isForSaleAt(DateTime now) =>
-      !supporterOnly && forSaleIn(saleMonth, now);
+      !supporterOnly && !eventReward && forSaleIn(saleMonth, now);
 }
 
 const String kDefaultThemeId = 'classic';
@@ -354,6 +374,24 @@ const List<ThemeEntry> kThemeCatalog = [
       validPreview: Color(0x66FF8A1F),
       invalidPreview: Color(0x66FF4D6D),
       fever: Color(0xFFFFD23F),
+    ),
+  ),
+  // Winter event (owner, 02.12.2026): snow white, holly red, fir green and
+  // candle gold on a winter night. Never sold: everyone has it while the
+  // event runs, the full calendar keeps it for good.
+  ThemeEntry(
+    id: kWinterThemeId,
+    cost: 0,
+    eventReward: true,
+    theme: GameTheme(
+      background: Color(0xFF0B1A33),
+      boardBackground: Color(0xFF13284A),
+      emptyCell: Color(0xFF2F4A72),
+      placed: Color(0xFFF2F6FF),
+      traySlots: [Color(0xFFE63946), Color(0xFF2DBE7E), Color(0xFFFFC94D)],
+      validPreview: Color(0x66F2F6FF),
+      invalidPreview: Color(0x66FF7A8A),
+      fever: Color(0xFFFFC94D),
     ),
   ),
   // Supporter-pack exclusive (polar-lights palette) — never sold for coins.

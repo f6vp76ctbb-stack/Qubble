@@ -1484,6 +1484,9 @@ class L10nMl extends L10n {
   String get themePumpkin => 'മത്തങ്ങ';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'പ്രേതം';
 
   @override

@@ -1435,6 +1435,9 @@ class L10nTr extends L10n {
   String get themePumpkin => 'Balkabağı';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => 'Hayalet';
 
   @override

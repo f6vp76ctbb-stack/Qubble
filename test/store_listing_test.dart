@@ -308,8 +308,12 @@ void main() {
       expect(kStarterPetIds, hasLength(3));
       // Funki is the one that burns rows.
       expect(petById('funki')!.signature, PetSignature.fire);
-      // "11 themes" and "22 block skins" are the ones for sale all year.
-      expect(kThemeCatalog.where((t) => t.saleMonth == null), hasLength(11));
+      // "11 themes" and "22 block skins" are the ones for sale all year:
+      // not the seasonal ones, not an event's reward (the winter theme).
+      expect(
+        kThemeCatalog.where((t) => t.saleMonth == null && !t.eventReward),
+        hasLength(11),
+      );
       expect(kSkinCatalog.where((s) => s.saleMonth == null), hasLength(22));
       expect(
         kSkinCatalog.where((s) => s.achievementId != null),

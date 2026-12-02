@@ -22,3 +22,28 @@ bool forSaleIn(int? saleMonth, DateTime now) =>
 /// Whether the Halloween event runs at [now]: the shop section and the home
 /// banner show, and its two designs can be bought.
 bool halloweenActive(DateTime now) => now.month == kHalloweenMonth;
+
+/// The winter event (owner, 02.12.2026: "Weihnachtsupdate … als Event beim
+/// Store"): from 18 December to 14 January, both days included, on the
+/// player's local calendar — four weeks, the longest a Play Store event may
+/// run, and over New Year, when the most games are installed
+/// (docs/WACHSTUM.md §1b). The calendar, its gifts and what a player keeps
+/// are in lib/game/winter_event.dart.
+const int kWinterEventFirstDay = 18; // of December
+const int kWinterEventLastDay = 14; // of January
+
+/// The winter theme: the event's look, worn by everyone while the event
+/// runs, kept for good by whoever opens every door of the calendar.
+const String kWinterThemeId = 'xmas';
+
+/// Whether the winter event runs on [now]'s calendar day.
+bool winterEventActive(DateTime now) =>
+    (now.month == 12 && now.day >= kWinterEventFirstDay) ||
+    (now.month == 1 && now.day <= kWinterEventLastDay);
+
+/// The year in which the winter event running on [now] began (its
+/// December), or null outside the event.
+int? winterEventYear(DateTime now) {
+  if (!winterEventActive(now)) return null;
+  return now.month == 12 ? now.year : now.year - 1;
+}

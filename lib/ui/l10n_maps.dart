@@ -198,6 +198,7 @@ String themeName(L10n l10n, String id) => switch (id) {
   'glacier' => l10n.themeGlacier,
   'aurora' => l10n.themeAurora,
   kHalloweenThemeId => l10n.themePumpkin,
+  kWinterThemeId => l10n.themeXmas,
   _ => id,
 };
 

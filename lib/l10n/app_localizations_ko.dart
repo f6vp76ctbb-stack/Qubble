@@ -1407,6 +1407,9 @@ class L10nKo extends L10n {
   String get themePumpkin => '호박';
 
   @override
+  String get themeXmas => 'Christmas Night';
+
+  @override
   String get skinGhost => '유령';
 
   @override

@@ -1081,6 +1081,33 @@ Befunde: `audit/10-relaunch.md`.
 zuerst als Kern, Namen und Preise wie in `docs/HAUSTIERE.md`; Store-Sprachen
 EN, DE, ES, PT-BR; fairer Generator für alle Endlos-Runden.
 
+### Phase 10 — Spieler holen: Weihnachts-Event, Teilen, Einladen (Dez. 2026)
+
+Auftrag (02.12.2026): „Bitte überleg dir einen Plan wie wir die Apps zu mehr
+Nutzern bringen, egal wie … vollumfänglich", dazu ein Weihnachts-Update als
+Store-Event mit Werbevideos. Plan, Zahlen und Quellen: **`docs/WACHSTUM.md`
+§1b**; was nur der Nutzer kann: `ANLEITUNG.md` 15. Inhalte des Updates erst
+nach seiner Entscheidung (15.4 b).
+
+- [ ] Weihnachts-Update „Winter mit den Qubbies" (Vorschlag): Winter-Look,
+      Mütze für jedes Qubbie, Geschenk-Kalender 18.12.–14.01., alles gratis;
+      Texte en/de/es/pt; Tests für Kalender und Zeitraum
+- [ ] Daily-Ergebnis als Bild mit Mini-Brett teilen, „Schlag meinen
+      Score"-Link auf dasselbe Brett
+- [ ] Freunde einladen über den Play Install Referrer; Extra für beide, nur
+      Kosmetik
+- [ ] Event-Karte (Bilder 1920×1080 + quadratisch ohne Text, Animation,
+      Texte), Weihnachts-Screenshots, Feature-Grafik, YouTube-Trailer quer
+      (für den Spiele-Tab höchstens 21 Tage alt), Reels/Shorts/TikToks
+- [ ] Social nach Zahlen: Instagram Qubbie-Spielszenen 18:00, YouTube
+      Quiz-Serie, Entwickler-Tagebuch; X raus, sobald TikTok verbunden ist
+- [ ] Pressemappe DE/EN, Mails an Tech-Blogs, Reddit- und LinkedIn-Entwürfe
+- [ ] Nach Entscheidung: bezahlter Test BR/MX (Videos, Auswertung),
+      CrazyGames Basic Launch, iOS über Codemagic
+- [ ] Feierabend Rechner (eigenes Repo): Texte mit „Arbeitszeit",
+      Heiligabend/Silvester-Event, Teilen und Widget, Web-Rechner-Seite
+- [ ] Wöchentlich messen (`docs/WACHSTUM.md` §1b „Woran wir es messen")
+
 ### KPI-Ziele (Soft Launch)
 
 | Metrik | Minimalziel | Gut |

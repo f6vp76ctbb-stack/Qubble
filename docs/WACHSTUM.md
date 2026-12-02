@@ -1,6 +1,7 @@
 # Wachstum: der Weg Richtung Top 100
 
-Stand 13.11.2026, Befund vom 20.11.2026 in §1a · ersetzt die Fassung vom 23.09.
+Stand 13.11.2026, Befund vom 20.11.2026 in §1a, **Plan vom 02.12.2026 in §1b** ·
+ersetzt die Fassung vom 23.09.
 (`docs/archiv/WACHSTUM-2026-09.md`: was damals für die Sprachen gemacht wurde).
 
 Auftrag (09./10.11.): „Ich will, dass die App irgendwann in den Top 100
@@ -122,6 +123,140 @@ Zu 6: Das Tor aus Stufe 3 (erst zahlen, wenn ein Spieler mehr einbringt, als
 er kostet) bleibt die Empfehlung. Bezahlte Installationen sind aber das
 Einzige, was sicher Spieler bringt; die Preise in §2 sind
 Branchenschätzungen, keine Angebote.
+
+---
+
+## 1b · Plan Dezember 2026 (02.12.): beide Apps, alle Hebel
+
+Auftrag (02.12.): „Die Apps haben weiterhin so gut wie keine Nutzer …
+Bitte überleg dir einen Plan wie wir die Apps zu mehr Nutzern bringen, egal
+wie. Nur aktuelle Daten benutzen, Recherche. Neue Ansätze, … vollumfänglich."
+Nachtrag am selben Tag: „ein Weihnachtsupdate … als Event beim Store … auch
+Werbevideos fürs Weihnachtsupdate".
+
+### Lage heute (alles am 02.12. selbst abgerufen)
+
+| Quelle | Befund |
+|---|---|
+| Play-Seite Qubble (`tool/play_listing_check.py`) | **10+ Downloads**, keine Bewertung, Kategorie weiter **„Casual"**, **keine Tags**, **„AI"-Label auf allen Bildern** (7 en, 9 de/pt/es). „block puzzle" (US, BR), „block puzzle offline" (US), „blockpuzzle offline" (DE): nicht unter den ersten 20. Schritt 14.1–14.2 ist also noch offen. |
+| Firestore (`tool/player_activity.py`) | letzter neuer Name in Woche 41 (Oktober), letzter neuer Bestenlisten-Eintrag 20.10., Tages-Bestenliste seit Start **3 Einträge** |
+| Buffer 29.11.–02.12. | Instagram: neue Formate (Quiz, Fehlzug, Katze/Hund, 1×1) **39–373 Aufrufe**, Ø 1,6–3,3 s; Qubbie-Spielszenen um 18:00 **348–1.582**, Ø 4,0–4,7 s. YouTube: Quiz **852**, Katze/Hund 257, Fehlzug 106. X: **0 Impressionen** bei jedem Post. |
+| Workflow „Play Store" (wöchentlich) | Schritt „Is the key there?" → alle weiteren Schritte übersprungen: **kein Upload-Schlüssel** (`ANLEITUNG.md` 9). Ich kann weder Versionen noch Einträge hochladen. |
+| Play-Seite Feierabend Rechner | **10+ Downloads**, keine Bewertung, Kategorie **„Tools"**. Suche „feierabend rechner": Platz 1, „feierabend": Platz 4, „arbeitszeit rechner": nicht unter den ersten 20. Die großen Arbeitszeit-Apps stehen in **„Business"** (500.000+ und 100.000+ Downloads, 4,5–4,7 Sterne) bzw. „Finance". |
+
+**Diagnose.** Bei beiden Apps fehlt alles oben im Trichter. Play ordnet nach
+Installationen, Bindung, Umwandlung, Stabilität und Bewertungen ([AppRadar](https://appradar.com/academy/app-store-ranking-factors),
+[ASO World](https://asoworld.com/insight/app-store-ranking-in-2026-why-retention-and-engagement-now-matter-more-than-keywords/);
+Google selbst nennt nur Stabilität ausdrücklich) — mit zehn Downloads gibt es
+keins dieser Signale, also zeigt Play die Apps niemandem, also kommen keine
+Downloads. Den Kreis brechen nur: **(1)** die Store-Grundlagen, **(2)** ein
+Anlass, für den Play Fläche hergibt (Event, Featuring), **(3)** Installationen
+von außen: Teilen und Einladen in der App, Presse, Communities und, wenn du
+willst, Anzeigen. Social bleibt Markenpflege: 40.000 Aufrufe im Monat, null
+Store-Besuche (§1a).
+
+### Was der Markt sagt (Websuche 02.12.; Anbieter-Blogs sind Richtungsangaben)
+
+- **Store-Events wirken:** Google nennt für Spiele mit Promotional content
+  im Median **+40 %** ([Google Play](https://google.play/business/case-studies/promocontentgames/)).
+  Regeln laut Hilfe ([12932541](https://support.google.com/googleplay/android-developer/answer/12932541)):
+  höchstens vier Wochen, frühestens 60 Tage vorher einreichen, Prüfung bis
+  zu vier Tage; Featuring-Antrag mindestens 14 Tage vorher (`ANLEITUNG.md` 14.4).
+- **Weihnachten zählt erst ab dem 25.:** Spiele-Installationen lagen am
+  25.12.2025 nur 7 % über dem Tagesschnitt, am 28.12. 15 %, an Neujahr 18 %
+  darüber ([Adjust](https://www.adjust.com/blog/2025-holiday-app-trends/));
+  neue Android-Geräte in der Weihnachtswoche +33 % (USA, Ignite, über
+  [Digiday](https://digiday.com/sponsored/why-mobiles-biggest-holiday-opportunities-come-after-the-shopping-rush/));
+  Spiele-Downloads im Dezember 2025 +12 % gegenüber November
+  ([Appfigures](https://appfigures.com/resources/insights/highest-earning-and-most-downloaded-mobile-games-december-2025)).
+  → Ein Event muss über Neujahr laufen.
+- **Video im Store:** Für Spiele zeigt Play ein YouTube-Video nur, wenn es
+  höchstens 90 Tage alt ist, im Spiele-Tab nur bis 21 Tage; Shorts werden
+  nicht gezeigt ([15501235](https://support.google.com/googleplay/android-developer/answer/15501235)).
+  **Play Shorts** bleibt ausgewählten Partnern in den USA vorbehalten
+  ([17165227](https://support.google.com/googleplay/android-developer/answer/17165227)) — kein Hebel.
+- **Bezahlte Installationen**, Android-Puzzle Q3 2026: Brasilien 0,49 $,
+  Mexiko 0,44 $, Indonesien 0,26 $, Deutschland 3,10 $, USA 4,81 $
+  ([AppsFlyer](https://www.appsflyer.com/blog/measurement-analytics/gaming-app-market-benchmarks-q3/)).
+  Googles Faustregel fürs Tagesbudget: 50 × Ziel-CPI (Zusammenfassung,
+  [AppGrowthStudio](https://appgrowthstudio.com/google-ads-app-campaigns-2026-growth-strategy/));
+  TikTok verlangt 50 $/Tag je Kampagne ([soku.ai](https://soku.ai/blog/tiktok-ads-cost));
+  im vierten Quartal liegen CPM/CPI 30–50 % höher ([FoxData](https://foxdata.com/en/blogs/2026-mobile-game-user-acquisition-cost-benchmarks-how-much-should-you-spend/)).
+- **Influencer** (Deutschland, 10.000–100.000 Follower): 300–2.000 € pro
+  Video ([Starngage](https://starngage.com/plus/en-us/blog/how-much-do-influencers-charge-in-germany-complete-rate-card))
+  — bei unserer Größe teurer als Installationen über Anzeigen.
+- **Teilen und Einladen:** realistisch erreicht ein Empfehlungsprogramm einen
+  K-Faktor von 0,5–0,8 ([Tolinku](https://tolinku.com/blog/viral-coefficient-k-factor/));
+  Belohnung für beide Seiten, gern exklusive Kosmetik
+  ([GameAnalytics](https://www.gameanalytics.com/blog/referral-marketing-mobile-games)).
+  Tägliche Rätsel wachsen über geteilte Ergebnisse (Clues By Sam: 50.000
+  tägliche Spieler nach neun Monaten, [Wikipedia](https://en.wikipedia.org/wiki/Clues_By_Sam)).
+- **Block Blast** (2025 weltweit Nr. 1 nach Downloads) mischt TikTok-Creator
+  und sehr viel bezahlte Werbung; Offizieller TikTok-Kanal 849.500 Follower
+  ([Udonis](https://www.blog.udonis.co/statistics/block-blast)).
+- **Web-Portale:** CrazyGames nennt 50 Mio.+ Spieler im Monat; „Basic Launch"
+  ohne SDK und ohne Einnahmen, Download bis 50 MB (20 MB für die mobile
+  Startseite) ([Cinevva](https://app.cinevva.com/guides/publish-game-crazygames),
+  [PortalReady](https://portalready.world/portals/crazygames/)). Unser Web-Build:
+  `main.dart.js` 5,9 MB + `canvaskit.wasm` 7,3 MB (unkomprimiert, live
+  gemessen) — passt. Poki verlangt Web-Exklusivität und keine Käufe
+  ([Cinevva](https://app.cinevva.com/guides/publish-game-poki)) — passt nicht.
+- **iOS:** Apple 99 $ im Jahr; Codemagic baut ohne Mac (500 Minuten im Monat
+  frei); seit 28.04.2026 nur noch Builds mit Xcode 26
+  ([Codemagic](https://blog.codemagic.io/how-to-build-and-distribute-ios-apps-without-mac-with-flutter-codemagic/),
+  [Adalo](https://studio.adalo.com/blog/apple-developer-program-guide)).
+- **Bühne:** The Big Indie Pitch (Mobile), London 18.01.2027,
+  Einsendeschluss 05.01.2027, Teilnahme frei, Konferenz-Ticket nötig
+  ([bigindiepitch.com](https://www.bigindiepitch.com/event/the-big-indie-pitch-mobile-edition-at-pocket-gamer-connects-london-2027/)).
+- **Reddit:** r/AndroidGaming erlaubt Eigenwerbung laut Verzeichnissen nur
+  mit „[DEV]" und Mindest-Karma/-Alter des Kontos — vor dem Posten die
+  Seitenleiste lesen ([ReplyHey](https://www.replyhey.com/subreddits/androidgaming)).
+
+### Der Plan — Qubble
+
+| # | Hebel | Was genau | Wer | Kosten | Wann |
+|---|---|---|---|---|---|
+| 1 | **Store-Grundlagen** | Kategorie „Puzzle", fünf Tags, „AI"-Label weg (`ANLEITUNG.md` 14.1–14.2) | du, 15 Min. | 0 | sofort |
+| 2 | **Upload-Schlüssel** | `ANLEITUNG.md` 9; danach lade ich Versionen und Eintrag selbst hoch, auch das Weihnachts-Update | du, einmal | 0 | diese Woche |
+| 3 | **Weihnachts-Event** | Update „Winter mit den Qubbies" (Winter-Look, Mütze für alle Qubbies, Geschenk-Kalender, alles gratis), Event-Karte über Neujahr (18.12.–14.01., vier Wochen), Featuring-Antrag, Weihnachts-Screenshots, YouTube-Trailer quer (Spiele-Tab: höchstens 21 Tage alt), Reels/Shorts/TikToks | ich baue, du reichst ein | 0 | Antrag **bis Fr 04.12.** (Featuring), sonst bis 14.12. |
+| 4 | **Teilen in der App** | Daily-Ergebnis als Bild mit Mini-Brett (Wordle-Prinzip) und „Schlag meinen Score"-Link auf dasselbe Brett | ich | 0 | mit dem Update |
+| 5 | **Freunde einladen** | Einladungs-Link über den Play Install Referrer; beide bekommen ein Extra, nur Kosmetik (Regeln oben in `CLAUDE.md`) | ich | 0 | mit dem Update |
+| 6 | **Erste Bewertungen** | Leute, die wirklich spielen, um eine ehrliche Bewertung bitten — nichts dafür geben, keine Tauschringe (Richtlinie) | du | 0 | sofort |
+| 7 | **TikTok** | in Buffer wieder verbinden (seit 17.11. getrennt) und X dafür abwählen (0 Impressionen) — Buffer erlaubt drei Kanäle | du, 2 Min. | 0 | sofort |
+| 8 | **Social nach Zahlen** | Instagram: Qubbie-Spielszenen um 18:00; YouTube: Quiz-Serie; neu: **Entwickler-Tagebuch** („Tag 1: Mein Spiel hat 10 Downloads"), ehrlich, als Serie — der Entwickler-Clip hatte die längste Sehdauer (6,1 s) | ich; deine Stimme/dein Gesicht optional | 0 | ab sofort |
+| 9 | **Presse & Communities** | Pressemappe (DE/EN), Mails an deutsche Tech-Blogs, Reddit-Posts (r/AndroidGaming mit [DEV], r/playmygame, r/IndieGaming), Big Indie Pitch | ich schreibe, du schickst/postest | 0 (Ticket) | Dez.; Pitch bis 05.01. |
+| 10 | **Bezahlter Test** | Google-App-Kampagne Android in Brasilien + Mexiko (Eintrag auf pt/es vorhanden), um 20 $/Tag, 26.12.–08.01.; bringt Installationstempo und echte Bindungszahlen | du (Budget), ich (Videos, Auswertung) | ≈ 280 € | nach Weihnachten |
+| 11 | **Web-Portal** | CrazyGames „Basic Launch" mit dem vorhandenen Web-Build; ob ein Store-Link im Spiel erlaubt ist, ist offen | ich baue, du Konto | 0 | Januar, wenn du willst |
+| 12 | **iOS** | App Store über Codemagic | du Konto, ich Build | 99 $/Jahr | Januar, wenn du willst |
+
+### Der Plan — Feierabend Rechner (eigenes Repo)
+
+| # | Hebel | Was genau | Wer |
+|---|---|---|---|
+| 1 | **Kategorie und Titel** | Kategorie wie die großen Arbeitszeit-Apps („Business"); „Arbeitszeit" in Titel/Kurzbeschreibung — „arbeitszeit rechner" bringt heute keinen Treffer | du (Kategorie), ich (Texte) |
+| 2 | **Dezember-Anlass** | Heiligabend und Silvester sind oft halbe Arbeitstage: „Wann ist am 24.12. Feierabend?" — als Store-Event und Posts | ich baue, du reichst ein |
+| 3 | **Teilen und Widget** | „Ich hab um 15:29 Feierabend 😎" teilen, Countdown-Widget (stehen in deren `MARKETING.md`) | ich |
+| 4 | **Web-Rechner für Google** | die vorhandene Web-Version als „Feierabend berechnen"-Seite mit Play-Link; die Konkurrenz in der Google-Suche sind kleine Seiten | ich |
+| 5 | **LinkedIn, Reddit** | ein persönlicher Post von dir; r/arbeitsleben | ich schreibe, du postest |
+| 6 | **Bewertungen** | wie bei Qubble | du |
+
+### Was wir nicht tun, egal wie
+
+Keine gekauften Installationen oder Bewertungen, keine Belohnung für
+Bewertungen, keine Bewertungs-Tauschringe, keine Anzeigen mit Spielszenen,
+die es nicht gibt (die britische ASA hat am 04.11.2026 genau solche Anzeigen
+verboten, [PocketGamer.biz](https://www.pocketgamer.biz/uk-regulator-bans-mobile-game-ads-from-king-scopely-and-others/)).
+Das Konto war einmal gesperrt; ein zweiter Vorfall beendet beide Apps.
+
+### Woran wir es messen
+
+Wöchentlich: `tool/play_listing_check.py` (Downloads-Stufe, Kategorie,
+Ränge), `tool/player_activity.py` (Namen, Bestenlisten), Buffer-Kennzahlen;
+dazu von dir ein Screenshot der Akquisitionen nach Quelle aus der Console
+(`ANLEITUNG.md` 14.6). Ziele bis Mitte Januar: Kategorie, Tags und Label
+korrigiert; Event live mit Featuring-Antrag; erste zehn echte Bewertungen;
+Downloads-Stufe „100+" — mit bezahltem Test „500+". Das sind Ziele, keine
+Vorhersagen.
 
 ---
 
@@ -324,6 +459,7 @@ Messungen.
   [Understand and grow your app's user base](https://support.google.com/googleplay/android-developer/answer/9859173),
   [Grow overview](https://support.google.com/googleplay/android-developer/answer/16394358),
   [Get discovered on Google Play search](https://support.google.com/googleplay/android-developer/answer/4448378)
+- Websuche 02.12.2026 für §1b (Suchauszüge, Links stehen dort im Text); öffentliche Play-Seiten von Qubble, Feierabend Rechner (`com.thinkube.feierabendrechner`) und vier Arbeitszeit-Apps, abgerufen 02.12.2026
 - Öffentliche Play-Seiten von Qubble, Block Blast (`com.block.juggle`),
   Block Puzzle (`blockpuzzle.new1010.jewelgames.puzzlegames`,
   `game.puzzle.blockpuzzle`) und Woodoku (`com.tripledot.woodoku`), abgerufen

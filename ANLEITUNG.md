@@ -1,6 +1,6 @@
 # Anleitung: was du noch tun musst
 
-Stand **22.11.2026** · App **Qubble** · `com.thinkube.qubble`
+Stand **02.12.2026** · App **Qubble** · `com.thinkube.qubble`
 
 **Das ist die einzige Anleitung.** Alle früheren (Launch-Fahrplan, Go-Live,
 Play-Console-Prüflisten, Konten-Setup, Produkt-Anleitung) sind hier
@@ -16,6 +16,7 @@ in der es sich lohnt. Unten steht kurz, was schon erledigt ist.
 
 | # | Was | Warum jetzt | Wer |
 |---|---|---|---|
+| 15 | [Dezember: Spieler holen, Weihnachts-Event](#15--dezember-spieler-holen-weihnachts-event) | 02.12.: beide Apps weiter bei „10+“. Für ein Weihnachts-Event mit Featuring muss die Event-Karte bis **Fr 04.12.** eingereicht sein | du → ich |
 | 14 | [Mehr Nutzer: Kategorie, Tags, KI-Label, Event, Play Shorts, Zahlen](#14--mehr-nutzer-kategorie-tags-ki-label-event-play-shorts-zahlen) | 20.11.: Play zeigt „10+ Downloads"; seit 09.10. hat sich kein neuer Spieler einen Namen gegeben. Qubble steht in „Casual" ohne Tags, jedes Store-Bild trägt das Label „AI" | du (15 Min.) → ich |
 | 13 | [Social: Link in Bio, YouTube neu verbinden](#13--social-link-in-bio-youtube-neu-verbinden) | 18.11.: ~14.000 Aufrufe, 0 Store-Besuche. Ohne klickbaren Link führt kein Reel in den Store | du |
 | 11 | [Zahlen festhalten](#11--zahlen-festhalten) | **Vor** dem neuen Store-Eintrag, sonst gibt es kein Vorher | du → ich |
@@ -33,6 +34,53 @@ in der es sich lohnt. Unten steht kurz, was schon erledigt ist.
 
 Die Nummern sind feste Namen der Schritte (andere Dateien verweisen darauf),
 nicht die Reihenfolge. Die Reihenfolge ist die der Tabelle.
+
+---
+
+## 15 · Dezember: Spieler holen, Weihnachts-Event
+
+Stand 02.12.2026. Plan mit allen Zahlen und Quellen: `docs/WACHSTUM.md` §1b.
+In dieser Reihenfolge:
+
+1. **Heute, 15 Minuten: Schritt 14, Punkte 1 und 2** (Kategorie „Puzzle",
+   Tags, „AI"-Label). Die Play-Seite zeigt am 02.12. weiter „Casual", keinen
+   Tag und das Label auf jedem Bild — das ist der billigste Hebel von allen.
+2. **Feierabend Rechner, dieselbe Einstellung:** Er steht in „Tools". Die
+   großen Arbeitszeit-Apps stehen in „Business" (eine mit 500.000+, eine mit
+   100.000+ Downloads, laut ihren Play-Seiten am 02.12.).
+3. **Schritt 9 (Upload-Schlüssel).** Der wöchentliche Workflow meldet seit
+   16.11. bei jedem Lauf: kein Schlüssel. Mit ihm lade ich das
+   Weihnachts-Update, die Weihnachts-Bilder und -Texte selbst hoch.
+4. **Entscheidungen** (Antwort im Chat genügt):
+   - **a. Weihnachts-Event 18.12.–14.01. mit Featuring-Antrag?** Dann muss die
+     Event-Karte bis **Freitag, 04.12.** eingereicht sein (Featuring: 14 Tage
+     vorher, Schritt 14.4). Ohne Featuring reicht der 14.12. Vier Wochen sind
+     die Obergrenze für ein Event; über Neujahr, weil dort die meisten
+     Installationen anfallen (`docs/WACHSTUM.md` §1b).
+   - **b. Inhalt des Weihnachts-Updates.** Vorschlag „Winter mit den
+     Qubbies": Winter-Look fürs Brett, eine Mütze für jedes Qubbie, ein
+     Geschenk-Kalender (an jedem Event-Tag mit einer Runde ein Geschenk:
+     Münzen, Diamanten, am Ende Look und Mütze für immer). Alles gratis, kein
+     Video nötig. Dazu Teilen als Bild und „Freunde einladen" (§1b, Nr. 4–5).
+   - **c. Bezahlter Test** 26.12.–08.01., Google-App-Kampagne, Android,
+     Brasilien und Mexiko, etwa 280 €: ja oder nein, welcher Betrag.
+   - **d. CrazyGames** (Web-Version) im Januar: ja oder nein.
+   - **e. iOS** im Januar (Apple-Konto 99 $ im Jahr): ja oder nein.
+5. **Event einreichen,** sobald ich Bilder, Animation und Texte geliefert
+   habe (Typen und Fristen: Schritt 14.4).
+6. **TikTok in Buffer wieder verbinden** und X dafür abwählen. Buffer erlaubt
+   drei Kanäle; X hatte bei jedem Post 0 Impressionen, TikTok ist die
+   Plattform der Block-Puzzles.
+7. **Bewertungen:** Leute, die Qubble oder den Feierabend Rechner wirklich
+   nutzen, um eine ehrliche Bewertung bitten. Nichts dafür anbieten:
+   belohnte Bewertungen verstoßen gegen die Richtlinien, und das Konto war
+   schon einmal gesperrt.
+8. **Posten und schicken, was ich schreibe:** Reddit (vorher die Regeln der
+   jeweiligen Seite lesen; r/AndroidGaming verlangt laut Verzeichnissen
+   „[DEV]" im Titel und ein Mindestalter und Karma des Kontos), Mails an
+   Tech-Blogs, ein LinkedIn-Post zum Feierabend Rechner. Big Indie Pitch
+   (Mobile, London 18.01.2027): Einsendung bis 05.01.2027, braucht ein
+   Konferenz-Ticket — nur, wenn du hinfahren willst.
 
 ---
 

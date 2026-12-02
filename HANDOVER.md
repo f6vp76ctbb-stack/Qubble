@@ -507,6 +507,11 @@ in `docs/WACHSTUM.md` §1a, Schritte des Nutzers in `ANLEITUNG.md` 14.
   keine Store-Besuche.
 - **Level Up ist gestrichen** (Google: erst ab 1 Mio. USD Umsatz in 12
   Monaten). **Play Shorts** ist neu und noch ungeprüft für Spiele.
+- **02.12.: Wachstumsplan Dezember** (`docs/WACHSTUM.md` §1b, `MASTERPLAN.md`
+  Phase 10, `ANLEITUNG.md` 15): beide Apps weiter „10+“, Qubble noch „Casual“
+  ohne Tags mit KI-Label, kein Upload-Schlüssel. Kern: Store-Grundlagen,
+  Weihnachts-Event über Neujahr mit Featuring, Teilen/Einladen in der App,
+  Presse/Reddit, optional bezahlter Test BR/MX, CrazyGames, iOS.
 - **28.11. abends: neue Formate statt der viralen Serie.** Nutzer: die
   Clips sähen aus wie die alten. Ersetzt durch fünf Layouts, die es noch nicht
   gab (Quiz, ❌/✅-Split, Duell, Meme, Ranking; `tool/social_formats.py`,

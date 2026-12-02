@@ -95,9 +95,12 @@ ich nicht nachlesen konnte, steht als offen da.
    keinen einzigen Tag. Block Blast, Block Puzzle und Woodoku stehen in
    „Puzzle" und führen Tags wie „Block", „Single player", „Offline". Google
    (9859673): „Grow users > Store presence > Store settings", Abschnitt
-   „App category" → Kategorie **Puzzle**; dann „Manage tags", höchstens
+   „App category" → Kategorie **Puzzle** — in der deutschen Oberfläche heißt
+   sie **„Geduldsspiele“** (so steht `GAME_PUZZLE` auf den deutschen Store-Seiten
+   von Block Blast, Woodoku und Block Puzzle, abgerufen 02.12.); dann „Manage tags", höchstens
    **fünf**, nur solche, die ein Fremder am Eintrag sofort versteht. Aus der
-   Liste „Suggested tags" passen, falls angeboten: „Block", „Offline",
+   Liste „Suggested tags" passen, falls angeboten (auf Deutsch heißen sie bei
+   den Konkurrenten „Block“, „Einzelspieler“, „Casual“, „Offline“): „Block", „Offline",
    „Single player", „Casual". Welche Tags die Console für Qubble anbietet,
    sehe ich nicht. Änderungen brauchen laut Google bis zu 24 Stunden.
 2. **„AI"-Label auf den Bildern.** Jedes Store-Bild zeigt im Store „AI"

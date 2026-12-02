@@ -55,6 +55,9 @@ import re
 import sys
 
 PACKAGE = "com.thinkube.qubble"
+# A bundle goes up in parts of this size (a multiple of 256 KiB, as the
+# resumable protocol asks), so no single request carries all of it.
+UPLOAD_CHUNK = 16 * 1024 * 1024
 SCOPE = "https://www.googleapis.com/auth/androidpublisher"
 METADATA = "build/play-metadata/android"
 # Play's limits for the fields sent here (docs/STORE-LISTING.md,
@@ -85,15 +88,24 @@ def credentials_path() -> str:
 
 def connect():
     """The API client, signed in as the service account."""
+    import httplib2
     from google.oauth2 import service_account
+    from google_auth_httplib2 import AuthorizedHttp
     from googleapiclient.discovery import build
 
     creds = service_account.Credentials.from_service_account_file(
         credentials_path(), scopes=[SCOPE]
     )
+    # Play checks a bundle before it answers its upload: for the 76 MB of
+    # 1.8.0 that took longer than the client's default 60 s (02.12.2026).
+    raw = httplib2.Http(timeout=900)
+    # 308 means "send the next part" in Google's resumable uploads, not a
+    # redirect (googleapiclient.http.build_http does the same).
+    raw.redirect_codes = set(raw.redirect_codes) - {308}
+    http = AuthorizedHttp(creds, http=raw)
     # The static document: the calls are the ones this file was checked
     # against, not whatever a later revision renames.
-    return build("androidpublisher", "v3", credentials=creds,
+    return build("androidpublisher", "v3", http=http,
                  static_discovery=True, cache_discovery=False)
 
 
@@ -236,9 +248,10 @@ def cmd_release(service, args) -> int:
         packageName=PACKAGE,
         editId=edit_id,
         media_body=MediaFileUpload(
-            args.bundle, mimetype="application/octet-stream", resumable=True
+            args.bundle, mimetype="application/octet-stream", resumable=True,
+            chunksize=UPLOAD_CHUNK,
         ),
-    ).execute()
+    ).execute(num_retries=3)
     got = int(uploaded["versionCode"])
     if got != code:
         edits.delete(packageName=PACKAGE, editId=edit_id).execute()

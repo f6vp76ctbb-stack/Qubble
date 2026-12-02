@@ -78,7 +78,8 @@ SUB_WEIGHT = 500
 def _theme_palette() -> dict[str, tuple[tuple[int, int, int], tuple[int, int, int]]]:
     src = open("lib/ui/theme.dart", encoding="utf-8").read()
     src = src[src.index("const List<ThemeEntry> kThemeCatalog"):]
-    named = {"kDefaultThemeId": "classic", "kHalloweenThemeId": "pumpkin"}
+    named = {"kDefaultThemeId": "classic", "kHalloweenThemeId": "pumpkin",
+             "kWinterThemeId": "xmas"}
 
     def rgb(chunk, field):
         value = re.search(field + r":\s*Color\(0x[0-9A-Fa-f]{2}([0-9A-Fa-f]{6})\)", chunk)

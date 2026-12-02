@@ -5,6 +5,9 @@ captions that tell its story, and nothing after the last move.
     QUBBLE_REEL=chase flutter test tool/generate_reels.dart
     python3 tool/social_viral_reels.py chase
                                   # -> store-assets/video/qubble-viral-chase.mp4
+    QUBBLE_REEL=winter-kiki flutter test tool/generate_reels.dart
+    python3 tool/social_viral_reels.py winter-kiki
+                                  # -> store-assets/video/qubble-winter-kiki.mp4
 
 Why this shape (store-assets/social/README.md "Auswertung 28.11."): the reel
 that did best on Instagram, "combo chase" (5,704 views, 7.2 s of 9.8 s watched
@@ -48,6 +51,15 @@ HOOK_MIN = 54
 YELLOW = (255, 204, 77)
 WHITE = (255, 255, 255)
 SOFT = (255, 255, 255, 150)
+BRAND = "QUBBLE  ·  BLOCK PUZZLE  ·  FREE ON GOOGLE PLAY"
+# The winter reels run before the event starts on 18.12. (the update that
+# brings it, 1.8.0, is out before then).
+WINTER_BRAND = "QUBBLE  ·  WINTER UPDATE SOON  ·  FREE ON GOOGLE PLAY"
+WINTER_SPECIES = {
+    "kiki": "CAT", "bit": "DOG", "glim": "SLIME", "frosti": "PENGUIN",
+    "optik": "OWL", "zapp": "THUNDERBIRD", "funki": "DRAGON",
+    "prisma": "UNICORN", "pyra": "PHOENIX",
+}
 
 
 def story_of(reel: str) -> tuple[str, list[dict], dict]:
@@ -104,6 +116,31 @@ def captions(reel: str, story: list[dict]) -> list[tuple[int, str, str]]:
             (max(mid["frame"], HOOK_MIN), "KEEP", "CLEARING."),
             (end["frame"], f"{start['fill']} % TO {end['fill']} %.", "SAVED."),
         ]
+    if reel.startswith("winter-"):
+        # The winter teasers of December 2026: one Qubbie a day in its winter
+        # hat, a combo climbing without a break. The question is the one of
+        # the reel that did best ("combo chase"); the winter is in the frame.
+        pet = reel.removeprefix("winter-")
+        species = WINTER_SPECIES[pet]
+        peak = end["combo"]
+        mid = first(story, lambda e: e["combo"] >= start["combo"] + 4)
+        late = first(story, lambda e: e["combo"] >= peak - 2)
+        hook = {
+            "kiki": ("CAN THIS COMBO", f"HIT ×{peak}?"),
+            "frosti": ("HOW HIGH CAN", "THIS COMBO GO?"),
+            "pyra": (f"×{start['combo']} TO ×{peak}", "WITHOUT A BREAK?"),
+            "zapp": ("WILL THIS COMBO", "BREAK?"),
+            "glim": ("CAN THIS COMBO", f"HIT ×{peak}?"),
+            "prisma": ("HOW HIGH CAN", "THIS COMBO GO?"),
+            "bit": (f"×{start['combo']} TO ×{peak}", "WITHOUT A BREAK?"),
+        }[pet]
+        answer = f"NOPE. ×{peak}." if hook[1] == "BREAK?" else f"×{peak}."
+        return [
+            (0, *hook),
+            (max(mid["frame"], HOOK_MIN), f"THE {species}'S", "FIRST SNOW."),
+            (late["frame"], "DON'T", "BREAK IT."),
+            (end["frame"], answer, "HAT STAYED ON."),
+        ]
     if reel == "allclear2":
         assert end["allClear"], "the all-clear reel must end on an empty board"
         return [
@@ -113,13 +150,15 @@ def captions(reel: str, story: list[dict]) -> list[tuple[int, str, str]]:
     raise SystemExit(f"no captions for {reel}")
 
 
-def band(caption: tuple[int, str, str], bg: tuple[int, int, int], alpha: float) -> Image.Image:
+def band(caption: tuple[int, str, str], bg: tuple[int, int, int], alpha: float,
+         brand: str = BRAND) -> Image.Image:
     """The caption band above the game: brand line, then the caption."""
     layer = Image.new("RGBA", (W, GAME_Y), bg + (255,))
     draw = ImageDraw.Draw(layer)
-    small = _weighted(30, 800)
-    draw.text((64, BAND_TOP), "QUBBLE  ·  BLOCK PUZZLE  ·  FREE ON GOOGLE PLAY",
-              font=small, fill=SOFT)
+    size = 30
+    while draw.textlength(brand, font=_weighted(size, 800)) > W - 128:
+        size -= 1
+    draw.text((64, BAND_TOP), brand, font=_weighted(size, 800), fill=SOFT)
     _, white, yellow = caption
     size = 88
     for text in (white, yellow):
@@ -153,7 +192,8 @@ def compose(reel: str) -> str:
         current = [c for c in caps if c[0] <= k][-1]
         since = k - current[0]
         alpha = min(1.0, (since + 1) / 3)  # a quick fade, so a change is seen
-        canvas.paste(band(current, bg, alpha), (0, 0))
+        brand = WINTER_BRAND if reel.startswith("winter-") else BRAND
+        canvas.paste(band(current, bg, alpha, brand), (0, 0))
         canvas.save(os.path.join(out_dir, f"frame_{i:05d}.png"))
     duration = frames / fps
 
@@ -174,7 +214,8 @@ def compose(reel: str) -> str:
     filters.append(
         f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0:duration=first,"
         f"afade=t=out:st={max(0.0, duration - 0.6):.3f}:d=0.6,alimiter=limit=0.95[a]")
-    out = f"store-assets/video/qubble-viral-{reel}.mp4"
+    out = (f"store-assets/video/qubble-{reel}.mp4" if reel.startswith("winter-")
+           else f"store-assets/video/qubble-viral-{reel}.mp4")
     subprocess.run([ffmpeg(), "-y", "-hide_banner", "-loglevel", "error", *inputs,
                     "-filter_complex", ";".join(filters), "-map", "0:v", "-map", "[a]",
                     "-c:v", "libx264", "-preset", "slow", "-crf", "20",

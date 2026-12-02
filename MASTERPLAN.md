@@ -1100,7 +1100,9 @@ nein, CrazyGames ja (Januar), iOS nein.
       (abschaltbar), Schnee im Look; Home-Banner, Kalender-Bildschirm,
       Zeile am Rundenende; alles gratis, kein Video. Texte en/de/es/pt;
       Tests für Kalender, Zeitraum, Ablauf und Abschneiden
-- [ ] 1.8.0 hochladen (Entwurf, ich) und ausrollen (Nutzer) bis 11.12.
+- [x] 1.8.0 hochladen: Entwurf (Code 21, Lauf #44, echte Anzeigen) liegt seit
+      02.12. in der Produktion
+- [ ] 1.8.0 ausrollen (Nutzer) bis 11.12. (`ANLEITUNG.md` 1)
       (`ANLEITUNG.md` 1)
 - [ ] Daily-Ergebnis als Bild mit Mini-Brett teilen, „Schlag meinen
       Score"-Link auf dasselbe Brett
@@ -1110,7 +1112,10 @@ nein, CrazyGames ja (Januar), iOS nein.
       Feldwerte (`store-assets/event-winter/`, `tool/generate_winter_event_images.dart`);
       Winter-Look `xmas` (nie verkäuflich) und Wintermütze für alle Qubbies gezeichnet
 - [ ] Weihnachts-Screenshots, Feature-Grafik, YouTube-Trailer quer
-      (für den Spiele-Tab höchstens 21 Tage alt), Reels/Shorts/TikToks
+      (für den Spiele-Tab höchstens 21 Tage alt), Reels/Shorts/TikToks —
+      begonnen 02.12.: sieben Winter-Teaser (je ein Qubbie mit Mütze,
+      Instagram/X 04.–10.12.) und zwei Winter-Quiz (YouTube 09./10.12.),
+      `store-assets/social/README.md` „Winter-Teaser"
 - [ ] Social nach Zahlen: Instagram Qubbie-Spielszenen 18:00, YouTube
       Quiz-Serie, Entwickler-Tagebuch; X raus, sobald TikTok verbunden ist
 - [ ] Pressemappe DE/EN, Mails an Tech-Blogs, Reddit- und LinkedIn-Entwürfe

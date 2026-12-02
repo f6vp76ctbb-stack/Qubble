@@ -555,10 +555,28 @@ bezahlter Test nein, CrazyGames im Januar, iOS nein (`ANLEITUNG.md` 15.4).
   → `build/review/<locale>/win-*.png`. `faketime` hängt mit `flutter test`;
   den Event-Zeitraum simuliert man, indem man `winterEventActive` lokal für
   die echte Uhr wahr macht (nie committen).
-- **Release:** 1.7.1 wurde nie hochgeladen und entfällt. 1.8.0 geht als
-  Entwurf über den Dienstkonto-Schlüssel hoch; ausrollen bis 11.12.
-  (`ANLEITUNG.md` 1). Den Schlüssel gibt es nur als Upload dieser Session,
-  nie im Repo; der Nutzer ersetzt ihn durch einen neuen im GitHub-Geheimnis.
+- **Simulation 02.12.:** die ganze Suite mit erzwungen aktivem Event: nur
+  ein Test hing am echten Datum (`game_controller_test`, „Play Games
+  milestones … paying nothing": ein Türchen zahlt Münzen) — er setzt jetzt
+  ein Datum außerhalb des Events; dazu die zwei erwarteten Grenztests.
+- **Release:** 1.7.1 wurde nie hochgeladen und entfällt. **1.8.0 (Code 21)
+  liegt seit 02.12. als Entwurf in der Produktion** (Lauf #44 von „Build
+  Android Release", echte Anzeigen, hochgeladen mit `tool/play_publish.py
+  release … --commit`); ausrollen bis 11.12. (`ANLEITUNG.md` 1). Den
+  Schlüssel gibt es nur als Upload dieser Session, nie im Repo; der Nutzer
+  ersetzt ihn durch einen neuen im GitHub-Geheimnis.
+- **Upload-Fallen:** Artefakte von GitHub Actions liegen auf
+  `productionresultssa14.blob.core.windows.net` (für die Umgebung
+  „Standard" freigegeben, 02.12.). Ein 76-MB-Bundle braucht beim Upload
+  länger als die 60 s Standard-Timeout des Clients: `play_publish.py` lädt
+  jetzt in 16-MB-Teilen mit 900 s Timeout, und 308 gilt nicht als
+  Weiterleitung (sonst „RedirectMissingLocation").
+- **Social:** Winter-Teaser 04.–10.12. (je ein Qubbie mit Mütze im
+  Winter-Look, `tool/generate_reels.dart` `winter-<qubbie>`) und
+  Winter-Quiz für YouTube 09./10.12. stehen in `plan.json`; ab 11.12. fehlt
+  noch Nachschub (Weihnachts-Videos, Trailer quer — `MASTERPLAN.md` Phase 10).
+  `tool/caption_screenshots.py` kennt `kWinterThemeId`, sonst starten die
+  Bild-/Video-Tools nicht.
 
 ---
 

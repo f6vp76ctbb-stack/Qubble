@@ -255,3 +255,38 @@ Spielstil entscheidet, nicht der Qubbie (Qubbies sind reine Optik). Die
 
 Zeiten wie die Serie davor: YouTube 11:57, Instagram 12:00 + Story 12:30, X
 12:06; Links mit `utm_campaign=new_<name>`.
+
+## Winter-Teaser 04.–10.12.
+
+Am 02.12. war der Plan für Instagram und X am 03.12. zu Ende. Nach den
+Zahlen (`docs/WACHSTUM.md` §1b, Punkt 8: Instagram Qubbie-Spielszenen um
+18:00, YouTube Quiz-Serie) und dem Auftrag „Werbevideos fürs
+Weihnachtsupdate“ kommt jetzt jeden Tag ein Qubbie mit Wintermütze im
+Winter-Look (Schnee, 1.8.0), eine Combo ohne Abbruch; die Frage vorn, die
+Auflösung am Ende, keine Endkarte. Gebaut mit `tool/generate_reels.dart`
+(`winter-<qubbie>`, `winterquiz-<qubbie>`: Event-Tag 22.12., Mütze wie in
+`lib/main.dart`) und `tool/social_viral_reels.py` bzw.
+`tool/social_formats.py`.
+
+| Tag | Datei | Combo (aus `story.json`) |
+|---|---|---|
+| Fr 04.12. | `qubble-winter-kiki.mp4` | ×3 → ×13 |
+| Sa 05.12. | `qubble-winter-frosti.mp4` | ×3 → ×12 |
+| So 06.12. | `qubble-winter-pyra.mp4` | ×2 → ×12 |
+| Mo 07.12. | `qubble-winter-zapp.mp4` | ×3 → ×14 |
+| Di 08.12. | `qubble-winter-glim.mp4` | ×3 → ×13 |
+| Mi 09.12. | `qubble-winter-prisma.mp4` | ×2 → ×13 |
+| Do 10.12. | `qubble-winter-bit.mp4` | ×3 → ×13 |
+
+- Instagram 18:00 (Reel) + 18:30 (Story mit Link-Sticker), X 18:06, Links
+  mit `utm_campaign=winter_<qubbie>`. Mittags auf Instagram nichts mehr: die
+  neuen Formate kamen dort auf 39–373 Aufrufe, die Qubbie-Szenen um 18:00
+  auf 348–1.582.
+- YouTube bleibt bei einem Upload am Tag: 04.–08.12. die CTA-Reels, dann die
+  Quiz-Serie im Winter-Look, `qubble-winterquiz-funki.mp4` (09.12., Antwort
+  B) und `-optik` (10.12., Antwort A), je 2 Linien, Links mit
+  `utm_campaign=winterquiz_<qubbie>`.
+- Aussagen: „Winter update coming soon“ (das Event beginnt am 18.12.; ein
+  festes Datum steht nicht im Text, falls das Ausrollen sich verschiebt),
+  Look, Mütze und Kalender gratis, „no forced ads“. Das Bild zeigt nur die
+  App; die Mütze tragen im Event alle Qubbies (abschaltbar).

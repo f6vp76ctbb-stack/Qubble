@@ -17,7 +17,7 @@ in der es sich lohnt. Unten steht kurz, was schon erledigt ist.
 | # | Was | Warum jetzt | Wer |
 |---|---|---|---|
 | 15 | [Dezember: Spieler holen, Weihnachts-Event](#15--dezember-spieler-holen-weihnachts-event) | 02.12.: beide Apps weiter bei „10+“. Für ein Weihnachts-Event mit Featuring muss die Event-Karte bis **Fr 04.12.** eingereicht sein | du → ich |
-| 1 | [1.8.0 veröffentlichen: Weihnachts-Update](#1--180-veröffentlichen-weihnachts-update) | Muss vor dem Event-Start 18.12. bei allen sein; **ausrollen bis 11.12.** Enthält den Banner-Fix, 1.7.1 entfällt | ich lade hoch, du rollst aus |
+| 1 | [1.8.0 veröffentlichen: Weihnachts-Update](#1--180-veröffentlichen-weihnachts-update) | **Entwurf liegt seit 02.12. in der Produktion;** muss vor dem Event-Start 18.12. bei allen sein, **ausrollen bis 11.12.** Enthält den Banner-Fix, 1.7.1 entfällt | du rollst aus |
 | 14 | [Mehr Nutzer: Kategorie, Tags, KI-Label, Event, Play Shorts, Zahlen](#14--mehr-nutzer-kategorie-tags-ki-label-event-play-shorts-zahlen) | 20.11.: Play zeigt „10+ Downloads"; seit 09.10. hat sich kein neuer Spieler einen Namen gegeben. Qubble steht in „Casual" ohne Tags, jedes Store-Bild trägt das Label „AI" | du (15 Min.) → ich |
 | 13 | [Social: Link in Bio, YouTube neu verbinden](#13--social-link-in-bio-youtube-neu-verbinden) | 18.11.: ~14.000 Aufrufe, 0 Store-Besuche. Ohne klickbaren Link führt kein Reel in den Store | du |
 | 11 | [Zahlen festhalten](#11--zahlen-festhalten) | **Vor** dem neuen Store-Eintrag, sonst gibt es kein Vorher | du → ich |
@@ -188,12 +188,11 @@ Banner-Fix:
 
 Was zu tun ist:
 
-1. **Bundle und Entwurf mache ich,** sobald der Code gemergt ist: Workflow
-   „Build Android Release (.aab)" mit echten Anzeigen, dann als **Entwurf**
-   in die Produktion über den Upload-Schlüssel, mit „Was ist neu" aus
-   `docs/release-notes/1.8.0-*.txt`. Geht der Upload von hier aus nicht,
-   steht hier die Laufnummer für den Workflow „Play Store", Aktion
-   `draft-release`.
+1. ✅ **Erledigt 02.12. (ich):** Bundle aus dem Workflow „Build Android
+   Release (.aab)", Lauf #44 mit echten Anzeigen, liegt als **Entwurf 1.8.0
+   (Code 21)** in der Produktion, mit „Was ist neu" aus
+   `docs/release-notes/1.8.0-*.txt` (de-DE, en-US, es-419, es-ES, pt-BR).
+   Per API nachgesehen: Produktion zeigt „1.8.0 draft" neben 1.7.0.
 2. **Du: den Entwurf ausrollen, spätestens Freitag, 11.12.** Wie lange
    Googles Prüfung dauert, legt Google nicht fest; deshalb eine Woche Puffer
    vor dem 18.12.

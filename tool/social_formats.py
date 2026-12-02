@@ -24,6 +24,10 @@ on screen is read from the scene's story.json or layout.json.
 
     QUBBLE_REEL=quiz flutter test tool/generate_reels.dart
     python3 tool/social_formats.py quiz    # -> store-assets/video/qubble-new-quiz.mp4
+
+The quiz again in the winter look: QUBBLE_REEL=winterquiz-funki, then
+`python3 tool/social_formats.py winterquiz-funki`
+(-> store-assets/video/qubble-winterquiz-funki.mp4).
 """
 
 from __future__ import annotations
@@ -190,7 +194,8 @@ def make_beeps():
                             "-ar", "22050", "-ac", "1", path], check=True)
 
 
-def encode(name: str, out_dir: str, frames: int, sounds: list[tuple]):
+def encode(name: str, out_dir: str, frames: int, sounds: list[tuple],
+           out: str | None = None):
     """sounds: (path, frame, pitch, pan -1..1, volume)."""
     duration = frames / FPS
     inputs = ["-framerate", str(FPS), "-i", os.path.join(out_dir, "frame_%05d.png"),
@@ -215,7 +220,7 @@ def encode(name: str, out_dir: str, frames: int, sounds: list[tuple]):
         f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0:duration=first,"
         f"afade=t=out:st={max(0.0, duration - 0.5):.3f}:d=0.5,"
         f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[a]")
-    out = f"store-assets/video/qubble-new-{name}.mp4"
+    out = out or f"store-assets/video/qubble-new-{name}.mp4"
     subprocess.run([ffmpeg(), "-y", "-hide_banner", "-loglevel", "error", *inputs,
                     "-filter_complex", ";".join(filters), "-map", "0:v", "-map", "[a]",
                     "-c:v", "libx264", "-preset", "slow", "-crf", "20",
@@ -265,8 +270,8 @@ def cells_box(cells, board, oy, crop_top, scale=1.0, ox=0, crop_left=0):
 # --- quiz -------------------------------------------------------------------
 
 
-def quiz():
-    sc = load("quiz", 1)
+def quiz(reel: str = "quiz", out: str | None = None):
+    sc = load(reel, 1)
     lay, facts = sc["layout"], sc["layout"]["facts"]
     opts = [(o, False) for o in facts["decoys"]] + [(facts["answer"], True)]
     opts.sort(key=lambda o: (min(r for r, _ in o[0]), min(c for _, c in o[0])))
@@ -275,7 +280,7 @@ def quiz():
     crop_top, oy = 300, 470
     reveal = 120                       # the answer's drag starts here
     landed = next(e["frame"] for e in sc["story"] if e["lines"] > 0)
-    d = out_dir_for("quiz")
+    d = out_dir_for(reel)
     frames = sc["frames"]
     for i in range(frames):
         f = frame(sc, i)
@@ -331,8 +336,8 @@ def quiz():
     sounds = game_sounds(sc)
     sounds += [(BEEP, 30 + 30 * k, 1.0, 0.0, 0.9) for k in range(3)]
     sounds += [(BEEP_HIGH, reveal, 1.0, 0.0, 0.9)]
-    print(f"  quiz: answer {letter}, {lines} lines, landed at frame {landed}")
-    return encode("quiz", d, frames, sounds)
+    print(f"  {reel}: answer {letter}, {lines} lines, landed at frame {landed}")
+    return encode(reel, d, frames, sounds, out)
 
 
 # --- dontdo -----------------------------------------------------------------
@@ -564,6 +569,10 @@ def worst3():
 
 FORMATS = {"quiz": quiz, "dontdo": dontdo, "catvsdog": catvsdog, "dotpov": dotpov,
            "worst3": worst3}
+# The YouTube quiz series in the winter look (December 2026).
+for _pet in ("funki", "optik"):
+    FORMATS[f"winterquiz-{_pet}"] = (
+        lambda r=f"winterquiz-{_pet}": quiz(r, f"store-assets/video/qubble-{r}.mp4"))
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(FORMATS):

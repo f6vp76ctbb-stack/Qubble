@@ -77,6 +77,7 @@ import 'package:gridpop/game/coach_hints.dart';
 import 'package:gridpop/game/pet.dart';
 import 'package:gridpop/game/piece.dart';
 import 'package:gridpop/game/scoring.dart';
+import 'package:gridpop/game/seasonal.dart';
 import 'package:gridpop/l10n/app_localizations.dart';
 import 'package:gridpop/services/audio.dart';
 import 'package:gridpop/services/storage.dart';
@@ -85,6 +86,7 @@ import 'package:gridpop/ui/state/game_controller.dart';
 import 'package:gridpop/ui/theme.dart';
 import 'package:gridpop/ui/widgets/board_view.dart';
 import 'package:gridpop/ui/widgets/piece_view.dart';
+import 'package:gridpop/ui/widgets/qubbie_wardrobe.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final String _reel = Platform.environment['QUBBLE_REEL'] ?? 'turbo';
@@ -203,7 +205,8 @@ _Look _look(
 
 /// The cut lists. Every look is one a player can have all year: nothing
 /// seasonal, nothing supporter-only — a clip should not advertise what most
-/// players cannot get. The animated skins are the achievement skins (every
+/// players cannot get. The one exception are the winter reels: their look
+/// is the one every player has while the winter event runs. The animated skins are the achievement skins (every
 /// player can earn them) and the three for sale. A Qubbie with a row effect
 /// of its own flies with it; a starter flies with an equipped one.
 final Map<String, List<_Scene>> _reels = {
@@ -423,6 +426,34 @@ final Map<String, List<_Scene>> _reels = {
       seed: 100001,
     ),
   ],
+  // The winter teasers (owner, 02.12.2026: "Werbevideos fürs
+  // Weihnachtsupdate"): one Qubbie a day in its winter hat, in the winter
+  // look with its snow and the default skin; the quizzes for the YouTube
+  // series.
+  for (final (i, pet) in const [
+    'kiki',
+    'frosti',
+    'pyra',
+    'zapp',
+    'glim',
+    'prisma',
+    'bit',
+  ].indexed)
+    'winter-$pet': [
+      (
+        kind: _Kind.chase,
+        look: _look(kWinterThemeId, kDefaultSkinId, 'stars', pet),
+        seed: 170001 + i * 10000,
+      ),
+    ],
+  for (final (i, pet) in const ['funki', 'optik'].indexed)
+    'winterquiz-$pet': [
+      (
+        kind: _Kind.quiz,
+        look: _look(kWinterThemeId, kDefaultSkinId, 'stars', pet),
+        seed: 250001 + i * 10000,
+      ),
+    ],
   'looks': _sameBoard(7001, [
     _look('classic', 'glossy', 'fire', 'funki', accessory: 'sparkle'),
     _look('neon', 'glow', 'stars', 'zapp'),
@@ -1385,6 +1416,11 @@ List<_Step> _allClearMoves(GameController c) {
 /// A Wednesday in March: no weekend banner, nothing seasonal.
 final _renderDay = DateTime(2026, 3, 11);
 
+/// The winter reels play on a Tuesday in the winter event (18.12.–14.01.,
+/// lib/game/winter_event.dart): the look every player has then, with its
+/// snow, and the winter hat on every Qubbie.
+final _winterRenderDay = DateTime(2026, 12, 22);
+
 void main() {
   setUpAll(_loadFonts);
 
@@ -1423,11 +1459,14 @@ void main() {
         },
       );
       final audio = _RecordingAudio();
+      final winter = look.theme == kWinterThemeId;
       final container = ProviderContainer(
         overrides: [
           storageProvider.overrideWithValue(storage),
           audioProvider.overrideWithValue(audio),
-          gameCalendarProvider.overrideWithValue(() => _renderDay),
+          gameCalendarProvider.overrideWithValue(
+            () => winter ? _winterRenderDay : _renderDay,
+          ),
         ],
       );
       addTearDown(container.dispose);
@@ -1470,6 +1509,11 @@ void main() {
               locale: const Locale('en'),
               localizationsDelegates: L10n.localizationsDelegates,
               supportedLocales: L10n.supportedLocales,
+              // As in lib/main.dart: the winter hat while the event runs.
+              builder: (context, child) => QubbieWardrobe(
+                winterHat: winter,
+                child: child ?? const SizedBox.shrink(),
+              ),
               home: const GameScreen(),
             ),
           ),

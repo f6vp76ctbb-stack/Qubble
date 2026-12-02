@@ -1431,6 +1431,55 @@ class L10nTh extends L10n {
   String get themeXmas => 'Christmas Night';
 
   @override
+  String get winterTitle => 'Winter with the Qubbies';
+
+  @override
+  String winterBannerNext(int door) {
+    return 'Finish a run today to open door $door of 12.';
+  }
+
+  @override
+  String get winterBannerTomorrow =>
+      'Today\'s door is open. The next one opens tomorrow.';
+
+  @override
+  String get winterBannerDone =>
+      'All 12 doors are open: the look and the hat are yours.';
+
+  @override
+  String get winterCalendarTitle => 'Gift calendar';
+
+  @override
+  String get winterCalendarIntro =>
+      'Every day you finish a run opens the next door, and none is lost on a day you don\'t play. Open all 12 and the look and the winter hat are yours for good. Until January 14, all free, no video.';
+
+  @override
+  String get winterDoorToday => 'Today';
+
+  @override
+  String get winterDoorTomorrow => 'Tomorrow';
+
+  @override
+  String get winterGiftKeep => 'Look + hat';
+
+  @override
+  String get winterWearLook => 'Wear the winter look';
+
+  @override
+  String get winterLookOn => 'Winter look on';
+
+  @override
+  String get winterHat => 'Winter hat';
+
+  @override
+  String winterDoorOpened(int door) {
+    return 'Door $door opened!';
+  }
+
+  @override
+  String get winterKeptForGood => 'The look and the hat are yours for good!';
+
+  @override
   String get skinGhost => 'ผี';
 
   @override

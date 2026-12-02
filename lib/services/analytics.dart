@@ -59,6 +59,12 @@ class AnalyticsEvent {
   /// Qubbie after five runs.
   static const petEgg = 'pet_egg';
   static const petHatched = 'pet_hatched';
+
+  /// A finished run opened a door of the winter gift calendar
+  /// (lib/game/winter_event.dart); `door` is 1–12. How many players get
+  /// past the first door, and how many reach the twelfth, is what tells
+  /// whether the event brings them back day after day.
+  static const winterDoorOpened = 'winter_door_opened';
 }
 
 /// Durable properties used to segment cohorts. Firebase allows 25 per project

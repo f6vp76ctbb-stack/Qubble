@@ -24,9 +24,11 @@ import '../../game/piece.dart';
 import '../../game/quest_notice.dart';
 import '../../game/quests.dart';
 import '../../game/review_prompt.dart';
+import '../../game/seasonal.dart';
 import '../../game/starter_offer.dart';
 import '../../game/streak.dart';
 import '../../game/weekend_event.dart';
+import '../../game/winter_event.dart';
 import '../../monetization/ads.dart';
 import '../../monetization/iap.dart';
 import '../../services/analytics.dart';
@@ -124,6 +126,8 @@ class GameSnapshot {
     required this.dailyRewardThisRun,
     required this.dailyStarsThisRun,
     required this.dailyChestThisRun,
+    required this.winterDoorThisRun,
+    required this.winterGiftThisRun,
     required this.dailyRewardDoubled,
     required this.luckyBlocksLeft,
     required this.streakRepairAvailable,
@@ -237,6 +241,12 @@ class GameSnapshot {
 
   /// Diamonds from a streak chest this run opened (0 for none).
   final int dailyChestThisRun;
+
+  /// The winter calendar door this run opened (0 for none) and what was
+  /// behind it (lib/game/winter_event.dart). Paid with the run, apart from
+  /// the run's coins, so "double coins" does not double the gift.
+  final int winterDoorThisRun;
+  final WinterGift? winterGiftThisRun;
 
   /// The daily reward has already been doubled by a rewarded video.
   final bool dailyRewardDoubled;
@@ -499,6 +509,8 @@ class GameController extends StateNotifier<GameSnapshot> {
   int _dailyRewardThisRun = 0;
   int? _dailyStarsThisRun;
   int _dailyChestThisRun = 0;
+  int _winterDoorThisRun = 0;
+  WinterGift? _winterGiftThisRun;
   bool _dailyRewardDoubled = false;
   bool _reviveUsed = false;
   int _roundsThisLaunch = 0;
@@ -596,6 +608,8 @@ class GameController extends StateNotifier<GameSnapshot> {
       dailyRewardThisRun: 0,
       dailyStarsThisRun: null,
       dailyChestThisRun: 0,
+      winterDoorThisRun: 0,
+      winterGiftThisRun: null,
       dailyRewardDoubled: false,
       luckyBlocksLeft: GameController.luckyBlocksPerRun,
       streakRepairAvailable: StreakRepair.isRepairable(
@@ -1263,6 +1277,8 @@ class GameController extends StateNotifier<GameSnapshot> {
     _dailyRewardThisRun = 0;
     _dailyStarsThisRun = null;
     _dailyChestThisRun = 0;
+    _winterDoorThisRun = 0;
+    _winterGiftThisRun = null;
     _dailyRewardDoubled = false;
     _luckyBlocksThisRun = 0;
     _offeredThisRun.clear();
@@ -1800,6 +1816,22 @@ class GameController extends StateNotifier<GameSnapshot> {
     _questSetsThisRun = quests.setsCompleted;
     _questDiamondsThisRun = quests.diamonds;
 
+    // The winter calendar (owner, 02.12.2026): the first finished run of an
+    // event day opens the next door. Paid here, apart from the run's coins.
+    final door = _storage.winterCalendar.open(now);
+    if (door != null) {
+      await _storage.setWinterCalendar(door.calendar);
+      await _storage.addCoins(door.gift.coins);
+      await _storage.addDiamonds(door.gift.diamonds);
+      if (door.gift.keepsLook) {
+        await _storage.addUnlockedTheme(kWinterThemeId);
+        onCosmeticsGranted?.call();
+      }
+      _winterDoorThisRun = door.door;
+      _winterGiftThisRun = door.gift;
+      _analytics.logEvent(AnalyticsEvent.winterDoorOpened, {'door': door.door});
+    }
+
     // Player XP + level-ups (C.3).
     final gainedXp = LevelSystem.xpForRun(
       score: _session.score,
@@ -1972,6 +2004,8 @@ class GameController extends StateNotifier<GameSnapshot> {
       dailyRewardThisRun: _dailyRewardThisRun,
       dailyStarsThisRun: _dailyStarsThisRun,
       dailyChestThisRun: _dailyChestThisRun,
+      winterDoorThisRun: _winterDoorThisRun,
+      winterGiftThisRun: _winterGiftThisRun,
       dailyRewardDoubled: _dailyRewardDoubled,
       luckyBlocksLeft: luckyBlocksPerRun - _luckyBlocksThisRun,
       streakRepairAvailable: _streakRepairAvailable(),

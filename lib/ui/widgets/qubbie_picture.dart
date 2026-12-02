@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 
 import '../../game/pet.dart';
 import 'qubbie_art.dart';
+import 'qubbie_wardrobe.dart';
 
 /// The drawing of [species].
 QubbieKind qubbieKindOf(PetSpecies species) => switch (species) {
@@ -93,7 +94,7 @@ class QubbiePicture extends StatelessWidget {
         painter: _PicturePainter(
           kind: qubbieKindOf(species),
           stage: stage,
-          pose: pose,
+          pose: QubbieWardrobe.winterHatOf(context) ? pose.withHat() : pose,
           egg: egg,
           eggOpen: eggOpen,
           cracks: cracks,
@@ -128,7 +129,7 @@ class _PicturePainter extends CustomPainter {
         canvas,
         kind,
         ground,
-        qubbieSizeForWidth(box.width * 0.94, stage),
+        qubbieSizeForWidth(box.width * 0.94, stage) * (pose.hat ? 0.86 : 1),
         stage: qubbieStageOf(stage),
         pose: pose,
       );

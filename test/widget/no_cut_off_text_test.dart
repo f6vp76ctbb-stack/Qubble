@@ -14,6 +14,8 @@
 // Only the languages Nunito can draw run here: the others use the phone's own
 // fonts (lib/ui/locale.dart), which a test machine does not have. The weekend
 // banner shows only on Saturdays and Sundays, so it is covered on those days.
+// The winter event (18.12.–14.01.) runs on a fixed day inside it: its
+// calendar, its home banner, the hat switch and the door at game over.
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -21,6 +23,8 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gridpop/game/pet.dart';
+import 'package:gridpop/game/winter_event.dart';
 import 'package:gridpop/l10n/app_localizations.dart';
 import 'package:gridpop/services/storage.dart';
 import 'package:gridpop/ui/locale.dart';
@@ -36,6 +40,7 @@ import 'package:gridpop/ui/screens/quests_screen.dart';
 import 'package:gridpop/ui/screens/settings_screen.dart';
 import 'package:gridpop/ui/screens/shop_screen.dart';
 import 'package:gridpop/ui/screens/stats_screen.dart';
+import 'package:gridpop/ui/screens/winter_calendar_screen.dart';
 import 'package:gridpop/ui/state/game_controller.dart';
 import 'package:gridpop/ui/theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -128,6 +133,14 @@ void main() {
     'feedback': () => const FeedbackScreen(email: 'test@example.com'),
   };
 
+  // A Tuesday inside the winter event.
+  final winterDay = DateTime(2026, 12, 22, 12);
+  final winterScreens = <String, Widget Function()>{
+    'winter calendar': () => const WinterCalendarScreen(),
+    'home (winter event)': () => const HomeScreen(),
+    'qubbies (winter event)': () => const QubbiesScreen(),
+  };
+
   final locales = L10n.supportedLocales.where(
     (locale) => !kNativeOnlyLanguages.contains(locale.languageCode),
   );
@@ -149,13 +162,40 @@ void main() {
         });
       }
 
+      for (final entry in winterScreens.entries) {
+        testWidgets('nothing on the ${entry.key} screen is cut off in '
+            '${localeCode(locale)} at text scale $scale', (tester) async {
+          final storage = await _player();
+          // A Qubbie, so the hat switch is on the nest; two doors open.
+          await storage.setPets(
+            PetState.empty.chooseStarter('kiki').addLines(10).hatchReady().state,
+          );
+          await storage.setWinterCalendar(
+            const WinterCalendar(year: 2026, opened: 2, lastDay: '2026-12-21'),
+          );
+          await _pump(
+            tester,
+            ProviderScope(
+              overrides: [
+                storageProvider.overrideWithValue(storage),
+                gameCalendarProvider.overrideWithValue(() => winterDay),
+              ],
+              child: _app(entry.value(), locale, scale),
+            ),
+          );
+          _expectNothingCut(tester);
+        });
+      }
+
       // The game itself: mid-run, and over — in the endless run and in the
       // daily, whose HUD and game-over card carry extra labels.
-      for (final (stage, daily, toTheEnd) in [
-        ('mid-run', false, false),
-        ('game over', false, true),
-        ('daily mid-run', true, false),
-        ('daily game over', true, true),
+      for (final (stage, daily, toTheEnd, winter) in [
+        ('mid-run', false, false, false),
+        ('game over', false, true, false),
+        ('daily mid-run', true, false, false),
+        ('daily game over', true, true, false),
+        // The run opens a door of the winter calendar.
+        ('winter game over', false, true, true),
       ]) {
         testWidgets('nothing in the game ($stage) is cut off in '
             '${localeCode(locale)} at text scale $scale', (tester) async {
@@ -167,6 +207,8 @@ void main() {
             overrides: [
               storageProvider.overrideWithValue(storage),
               gameClockProvider.overrideWithValue(SteppingClock().call),
+              if (winter)
+                gameCalendarProvider.overrideWithValue(() => winterDay),
             ],
           );
           addTearDown(container.dispose);
@@ -201,6 +243,9 @@ void main() {
           // Not pumpAndSettle: the level-up glow and particles may animate on.
           for (var i = 0; i < 10; i++) {
             await tester.pump(const Duration(milliseconds: 100));
+          }
+          if (winter) {
+            expect(c.state.winterDoorThisRun, 1, reason: 'a door opened');
           }
           _expectNothingCut(tester);
         });

@@ -526,6 +526,40 @@ in `docs/WACHSTUM.md` §1a, Schritte des Nutzers in `ANLEITUNG.md` 14.
   die verdrängten CTA-Reels laufen 29.11.–03.12.
   Einzelheiten und Auswertung: `store-assets/social/README.md` „Videotest".
 
+**Stand 02.12.2026 abends: Weihnachts-Update 1.8.0 (Code 21).** Entscheidungen
+des Nutzers (02.12.): Event mit Featuring ja, Inhalt wie vorgeschlagen ja,
+bezahlter Test nein, CrazyGames im Januar, iOS nein (`ANLEITUNG.md` 15.4).
+
+- **Zeitraum** 18.12.–14.01. (`winterEventActive` in `lib/game/seasonal.dart`;
+  genau 28 Tage, Googles feste Dauer für ein „Major update"-Event).
+- **Kalender** `lib/game/winter_event.dart` (pures Dart): 12 Türchen; die
+  erste beendete Runde eines Tages öffnet das nächste
+  (`GameController._finalizeRewards`). Münzen und Diamanten gehen direkt
+  aufs Konto, nicht in `_coinsEarnedThisRun` — „Münzen verdoppeln"
+  verdoppelt sie also nicht. Türchen 12 schreibt `xmas` in
+  `unlockedThemes`. Analytics: `winter_door_opened` (`door` 1–12).
+- **Look `xmas`** (`eventReward`, nie verkäuflich): im Event für alle frei
+  über `ThemeState.winterOpen` — das wird nie gespeichert, sonst behielte
+  jeder ihn. `applyWinterLookOnStart` (vor dem ersten Frame in
+  `lib/main.dart`) zieht ihn beim ersten Start im Event an und setzt nach
+  dem Event den vorigen Look zurück (`winter.lookYear`,
+  `winter.previousTheme`), außer bei Türchen 12.
+- **Mütze:** `QubbieWardrobe` (InheritedWidget im `MaterialApp.builder`) →
+  `QubbiePicture` und `PetOverlay` nehmen `pose.withHat()`; abschaltbar
+  (`winter.hatOff`, Schalter im Nest und im Kalender). Ohne Wardrobe (Tests,
+  Store-Bild-Tools) keine Mütze; mit Mütze zeichnet ein Bild das Qubbie
+  14 % kleiner, damit sie in die Karte passt.
+- **Schnee:** `MenuParticles(snow: true)` auf Home und hinter dem Brett,
+  solange der Look `xmas` aktiv ist.
+- **Ansehen:** `flutter test tool/review_screens.dart --plain-name winter`
+  → `build/review/<locale>/win-*.png`. `faketime` hängt mit `flutter test`;
+  den Event-Zeitraum simuliert man, indem man `winterEventActive` lokal für
+  die echte Uhr wahr macht (nie committen).
+- **Release:** 1.7.1 wurde nie hochgeladen und entfällt. 1.8.0 geht als
+  Entwurf über den Dienstkonto-Schlüssel hoch; ausrollen bis 11.12.
+  (`ANLEITUNG.md` 1). Den Schlüssel gibt es nur als Upload dieser Session,
+  nie im Repo; der Nutzer ersetzt ihn durch einen neuen im GitHub-Geheimnis.
+
 ---
 
 ## 1. Was das Projekt ist

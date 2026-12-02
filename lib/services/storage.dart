@@ -19,6 +19,7 @@ import '../game/pet.dart';
 import '../game/piggy_bank.dart';
 import '../game/quests.dart';
 import '../game/stats.dart';
+import '../game/winter_event.dart';
 import 'haptics.dart';
 
 class Storage {
@@ -114,6 +115,10 @@ class Storage {
   static const _kReviewRated = 'review.rated';
   static const _kLanguage = 'settings.language';
 
+  static const _kWinterCalendar = 'winter.calendar';
+  static const _kWinterLookYear = 'winter.lookYear';
+  static const _kWinterPreviousTheme = 'winter.previousTheme';
+  static const _kWinterHatOff = 'winter.hatOff';
   static const _kSchemaVersion = 'schemaVersion';
 
   static const int startingCoins = 100;
@@ -156,6 +161,7 @@ class Storage {
     _kPiggyCapacity,
     _kPiggyFullSeen,
     _kLastSubmittedScore,
+    _kWinterCalendar,
     _kLastSubmittedPuzzleStars,
     _kPendingDaily,
     '${_kFreeRewardPrefix}coins',
@@ -185,6 +191,10 @@ class Storage {
     _kUnlockedSkins,
     _kActiveTheme,
     _kActiveSkin,
+    // The winter look's switch on and back (lib/game/winter_event.dart)
+    // belongs with the active look.
+    _kWinterLookYear,
+    _kWinterPreviousTheme,
     _kAccessoryUnlocked,
     _kAccessoryActive,
     _kBurstUnlocked,
@@ -469,6 +479,29 @@ class Storage {
 
   int get xp => _prefs.getInt(_kXp) ?? 0;
   Future<void> setXp(int value) => _prefs.setInt(_kXp, value);
+
+  /// The winter event's gift calendar (lib/game/winter_event.dart).
+  WinterCalendar get winterCalendar =>
+      WinterCalendar.fromJson(_prefs.getString(_kWinterCalendar));
+  Future<void> setWinterCalendar(WinterCalendar calendar) =>
+      _prefs.setString(_kWinterCalendar, calendar.toJson());
+
+  /// The event the winter look was last put on for (0 for none), and the
+  /// look worn before it ([winterLookOnStart]).
+  int get winterLookYear => _prefs.getInt(_kWinterLookYear) ?? 0;
+  String? get winterPreviousTheme => _prefs.getString(_kWinterPreviousTheme);
+  Future<void> setWinterLook({required int year, String? previousTheme}) async {
+    await _prefs.setInt(_kWinterLookYear, year);
+    if (previousTheme == null) {
+      await _prefs.remove(_kWinterPreviousTheme);
+    } else {
+      await _prefs.setString(_kWinterPreviousTheme, previousTheme);
+    }
+  }
+
+  /// The player took the Qubbies' winter hat off (a setting).
+  bool get winterHatOff => _prefs.getBool(_kWinterHatOff) ?? false;
+  Future<void> setWinterHatOff(bool off) => _prefs.setBool(_kWinterHatOff, off);
 
   PiggyBank get piggyBank => PiggyBank(
     coins: _prefs.getInt(_kPiggyCoins) ?? 0,

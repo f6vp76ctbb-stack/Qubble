@@ -20,6 +20,7 @@ import '../state/settings_controller.dart';
 import 'board_view.dart';
 import 'qubbie_art.dart';
 import 'qubbie_picture.dart';
+import 'qubbie_wardrobe.dart';
 
 /// The colours of the trail a flying Qubbie leaves: its signature's, and for
 /// a starter (which flies with the player's own row effect) its own.
@@ -203,6 +204,7 @@ class PetOverlayState extends ConsumerState<PetOverlay>
         gameOver: gameOver,
         cheering: cheering,
         fever: fever,
+        hat: QubbieWardrobe.winterHatOf(context),
         trail: pet == null ? const [] : petTrailColors(pet),
       ),
     );
@@ -223,6 +225,7 @@ class _PetPainter extends CustomPainter {
     required this.gameOver,
     required this.cheering,
     required this.fever,
+    required this.hat,
     required this.trail,
   }) : super(repaint: Listenable.merge([flight, nod]));
 
@@ -240,6 +243,9 @@ class _PetPainter extends CustomPainter {
   final bool gameOver;
   final bool cheering;
   final bool fever;
+
+  /// Wears the winter hat (QubbieWardrobe).
+  final bool hat;
   final List<Color> trail;
 
   /// Where it sits: on the top edge, to the right, feet just inside the
@@ -277,12 +283,14 @@ class _PetPainter extends CustomPainter {
         _perch.translate(0, -bump * cell * 0.05),
         _bodySize,
         stage: artStage,
-        pose: _restingPose(bump),
+        pose: _wear(_restingPose(bump)),
       );
       return;
     }
     _paintFlight(canvas, pet, kind, artStage, line, t);
   }
+
+  QubbiePose _wear(QubbiePose pose) => hat ? pose.withHat() : pose;
 
   QubbiePose _restingPose(double bump) {
     if (gameOver) {
@@ -369,15 +377,17 @@ class _PetPainter extends CustomPainter {
       at,
       _bodySize,
       stage: artStage,
-      pose: QubbiePose(
-        eyes: pet.signature == null ? QubbieEyes.happy : QubbieEyes.fierce,
-        mouth: breathes ? QubbieMouth.breath : QubbieMouth.grin,
-        wing: math.sin(t * math.pi * 10),
-        turn: gliding ? 1 : 0.4,
-        tilt: tilt,
-        facing: facing,
-        flying: true,
-        shadow: false,
+      pose: _wear(
+        QubbiePose(
+          eyes: pet.signature == null ? QubbieEyes.happy : QubbieEyes.fierce,
+          mouth: breathes ? QubbieMouth.breath : QubbieMouth.grin,
+          wing: math.sin(t * math.pi * 10),
+          turn: gliding ? 1 : 0.4,
+          tilt: tilt,
+          facing: facing,
+          flying: true,
+          shadow: false,
+        ),
       ),
     );
   }
@@ -431,5 +441,6 @@ class _PetPainter extends CustomPainter {
       old.lookAt != lookAt ||
       old.gameOver != gameOver ||
       old.cheering != cheering ||
-      old.fever != fever;
+      old.fever != fever ||
+      old.hat != hat;
 }

@@ -1063,7 +1063,8 @@ Befunde: `audit/10-relaunch.md`.
       `test/widget/all_clear_banner_test.dart`. Kommt mit dem nächsten Release
 
 **Offen (Nutzer, alles in `ANLEITUNG.md`)**
-- [ ] 1.7.1 hochladen (Schritt 1)
+- [x] ~~1.7.1 hochladen~~ — entfällt (02.12.): nie hochgeladen, 1.8.0 enthält
+      den Banner-Fix (Schritt 1)
 - [ ] Zahlen festhalten, bevor sich etwas ändert (Schritt 11)
 - [ ] Schlüssel für den automatischen Upload (Schritt 9)
 - [ ] Store-Eintrag: Texte, Feature-Grafik, Alt-Texte, falls noch nicht
@@ -1090,9 +1091,17 @@ Store-Event mit Werbevideos. Plan, Zahlen und Quellen: **`docs/WACHSTUM.md`
 02.12.:** Event mit Featuring ja, Inhalt wie vorgeschlagen ja, bezahlter Test
 nein, CrazyGames ja (Januar), iOS nein.
 
-- [ ] Weihnachts-Update „Winter mit den Qubbies" (Vorschlag): Winter-Look,
-      Mütze für jedes Qubbie, Geschenk-Kalender 18.12.–14.01., alles gratis;
-      Texte en/de/es/pt; Tests für Kalender und Zeitraum
+- [x] Weihnachts-Update „Winter mit den Qubbies" = **1.8.0 (Code 21)**:
+      Geschenk-Kalender 18.12.–14.01. (`lib/game/winter_event.dart`; 12
+      Türchen, die erste beendete Runde eines Tages öffnet eins, verpasste
+      Tage zählen nicht dagegen; zusammen 1.900 Münzen + 80 Diamanten, das
+      12. behält Look und Mütze), Look „Weihnachtsnacht" im Event für alle,
+      beim ersten Start im Event an, danach zurück; Mütze für jedes Qubbie
+      (abschaltbar), Schnee im Look; Home-Banner, Kalender-Bildschirm,
+      Zeile am Rundenende; alles gratis, kein Video. Texte en/de/es/pt;
+      Tests für Kalender, Zeitraum, Ablauf und Abschneiden
+- [ ] 1.8.0 hochladen (Entwurf, ich) und ausrollen (Nutzer) bis 11.12.
+      (`ANLEITUNG.md` 1)
 - [ ] Daily-Ergebnis als Bild mit Mini-Brett teilen, „Schlag meinen
       Score"-Link auf dasselbe Brett
 - [ ] Freunde einladen über den Play Install Referrer; Extra für beide, nur

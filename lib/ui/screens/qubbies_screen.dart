@@ -16,6 +16,7 @@ import '../l10n_maps.dart';
 import '../state/game_controller.dart';
 import '../state/pet_controller.dart';
 import '../state/settings_controller.dart';
+import '../state/winter_controller.dart';
 import '../theme.dart';
 import '../widgets/app_icons.dart';
 import '../widgets/pet_moments.dart';
@@ -23,6 +24,7 @@ import '../widgets/qubbie_art.dart';
 import '../widgets/qubbie_picture.dart';
 import '../widgets/screen_title.dart';
 import 'shop_screen.dart';
+import 'winter_calendar_screen.dart';
 
 class QubbiesScreen extends ConsumerStatefulWidget {
   const QubbiesScreen({super.key});
@@ -86,6 +88,7 @@ class _QubbiesScreenState extends ConsumerState<QubbiesScreen>
     );
     final pets = view.pets;
     final active = view.active;
+    final hat = ref.watch(winterHatProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -130,6 +133,12 @@ class _QubbiesScreenState extends ConsumerState<QubbiesScreen>
                   Padding(
                     padding: const EdgeInsets.only(top: 10),
                     child: PetEggProgress(egg: egg),
+                  ),
+                if (hat.available && active != null)
+                  WinterHatSwitch(
+                    worn: hat.worn,
+                    onChanged: (worn) =>
+                        ref.read(winterHatProvider.notifier).setWorn(worn),
                   ),
                 const SizedBox(height: 14),
                 Text(

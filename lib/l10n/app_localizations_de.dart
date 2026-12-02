@@ -1453,6 +1453,55 @@ class L10nDe extends L10n {
   String get themeXmas => 'Weihnachtsnacht';
 
   @override
+  String get winterTitle => 'Winter mit den Qubbies';
+
+  @override
+  String winterBannerNext(int door) {
+    return 'Beende heute eine Runde, dann öffnet sich Türchen $door von 12.';
+  }
+
+  @override
+  String get winterBannerTomorrow =>
+      'Das heutige Türchen ist offen. Das nächste öffnet sich morgen.';
+
+  @override
+  String get winterBannerDone =>
+      'Alle 12 Türchen sind offen: Look und Mütze gehören dir.';
+
+  @override
+  String get winterCalendarTitle => 'Geschenk-Kalender';
+
+  @override
+  String get winterCalendarIntro =>
+      'Jeder Tag, an dem du eine Runde beendest, öffnet das nächste Türchen, und keins geht verloren, wenn du einen Tag nicht spielst. Öffnest du alle 12, gehören Look und Wintermütze dir für immer. Bis 14. Januar, alles gratis, kein Video.';
+
+  @override
+  String get winterDoorToday => 'Heute';
+
+  @override
+  String get winterDoorTomorrow => 'Morgen';
+
+  @override
+  String get winterGiftKeep => 'Look + Mütze';
+
+  @override
+  String get winterWearLook => 'Winter-Look tragen';
+
+  @override
+  String get winterLookOn => 'Winter-Look ist an';
+
+  @override
+  String get winterHat => 'Wintermütze';
+
+  @override
+  String winterDoorOpened(int door) {
+    return 'Türchen $door geöffnet!';
+  }
+
+  @override
+  String get winterKeptForGood => 'Look und Mütze gehören dir für immer!';
+
+  @override
   String get skinGhost => 'Gespenst';
 
   @override

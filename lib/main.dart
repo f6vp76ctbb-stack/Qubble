@@ -33,8 +33,11 @@ import 'ui/state/game_controller.dart';
 import 'ui/state/notifications_controller.dart';
 import 'ui/state/settings_controller.dart';
 import 'ui/state/stats_consent_controller.dart';
+import 'ui/state/theme_controller.dart';
+import 'ui/state/winter_controller.dart';
 import 'ui/theme.dart';
 import 'ui/widgets/error_screen.dart';
+import 'ui/widgets/qubbie_wardrobe.dart';
 
 Future<void> main() async {
   // A build failure would otherwise render Flutter's release-mode default: a
@@ -107,6 +110,15 @@ Future<void> main() async {
   installErrorScreen(onReset: storage.resetProgress);
 
   statsGate.allowed = storage.statsConsent ?? false;
+
+  // The winter event (18.12.–14.01.): its look goes on at the first start
+  // in the event and comes off after it. Before the first frame, so no
+  // screen shows the switch.
+  try {
+    await applyWinterLookOnStart(storage, DateTime.now());
+  } catch (error) {
+    debugPrint('winter look failed: $error');
+  }
 
   // Configure audio as a GAME (ambient) before any player is created, so the
   // music never shows up in the system media controls like a Spotify track.
@@ -185,6 +197,7 @@ class QubbleApp extends ConsumerWidget {
     // English is the source language; every other language is a translation
     // of it. Any device language without a translation falls back to English.
     final locale = ref.watch(settingsControllerProvider).locale;
+    final winterHat = ref.watch(winterHatProvider.select((s) => s.worn));
 
     return MaterialApp(
       onGenerateTitle: (context) => L10n.of(context).appTitle,
@@ -195,6 +208,11 @@ class QubbleApp extends ConsumerWidget {
       supportedLocales: appSupportedLocales(web: kIsWeb),
       localeResolutionCallback: resolveAppLocale,
       home: const AppBootstrap(),
+      // Above every route, so each Qubbie drawn anywhere wears the hat.
+      builder: (context, child) => QubbieWardrobe(
+        winterHat: winterHat,
+        child: child ?? const SizedBox.shrink(),
+      ),
     );
   }
 }

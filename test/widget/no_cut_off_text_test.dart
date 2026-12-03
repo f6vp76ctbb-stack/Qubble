@@ -14,7 +14,7 @@
 // Only the languages Nunito can draw run here: the others use the phone's own
 // fonts (lib/ui/locale.dart), which a test machine does not have. The weekend
 // banner shows only on Saturdays and Sundays, so it is covered on those days.
-// The winter event (18.12.–14.01.) runs on a fixed day inside it: its
+// The winter event (01.12.–14.01.) runs on a fixed day inside it: its
 // calendar, its home banner, the hat switch and the door at game over.
 import 'dart:io';
 

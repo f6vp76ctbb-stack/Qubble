@@ -2,12 +2,12 @@
 /// als Event beim Store"; contents as proposed in ANLEITUNG.md 15.4 b).
 /// Pure Dart, no Flutter imports.
 ///
-/// From 18 December to 14 January (lib/game/seasonal.dart) everyone plays in
+/// From 1 December to 14 January (lib/game/seasonal.dart) everyone plays in
 /// the winter look and every Qubbie wears a winter hat. The calendar has
 /// twelve doors: the first finished run of a day opens the next one — days
 /// without a run are not lost, so a player who joins late can still open all
-/// twelve in the four weeks. The twelfth door keeps the look and the hat for
-/// good. Everything is free; no door asks for a video.
+/// twelve before the event ends. The twelfth door keeps the look and the hat
+/// for good. Everything is free; no door asks for a video.
 library;
 
 import 'dart:convert';

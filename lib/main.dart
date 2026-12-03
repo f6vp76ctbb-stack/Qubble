@@ -111,7 +111,7 @@ Future<void> main() async {
 
   statsGate.allowed = storage.statsConsent ?? false;
 
-  // The winter event (18.12.–14.01.): its look goes on at the first start
+  // The winter event (01.12.–14.01.): its look goes on at the first start
   // in the event and comes off after it. Before the first frame, so no
   // screen shows the switch.
   try {

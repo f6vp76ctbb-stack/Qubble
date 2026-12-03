@@ -1,6 +1,6 @@
 # Anleitung: was du noch tun musst
 
-Stand **02.12.2026** · App **Qubble** · `com.thinkube.qubble`
+Stand **03.12.2026** · App **Qubble** · `com.thinkube.qubble`
 
 **Das ist die einzige Anleitung.** Alle früheren (Launch-Fahrplan, Go-Live,
 Play-Console-Prüflisten, Konten-Setup, Produkt-Anleitung) sind hier
@@ -16,8 +16,8 @@ in der es sich lohnt. Unten steht kurz, was schon erledigt ist.
 
 | # | Was | Warum jetzt | Wer |
 |---|---|---|---|
-| 15 | [Dezember: Spieler holen, Weihnachts-Event](#15--dezember-spieler-holen-weihnachts-event) | 02.12.: beide Apps weiter bei „10+“. Für ein Weihnachts-Event mit Featuring muss die Event-Karte bis **Fr 04.12.** eingereicht sein | du → ich |
-| 1 | [1.8.0 veröffentlichen: Weihnachts-Update](#1--180-veröffentlichen-weihnachts-update) | **Ausgerollt 03.12. auf 20 %** (ab Googles Freigabe); 100 % nach einem Tag ohne Auffälligkeiten, spätestens 15.12. Für dich nichts zu tun. Enthält den Banner-Fix, 1.7.1 entfällt | ich |
+| 15 | [Dezember: Spieler holen, Weihnachts-Event](#15--dezember-spieler-holen-weihnachts-event) | 03.12.: Event-Karte **heute** einreichen (Punkt 5): Google prüft bis zu 4 Tage, Start dann Mo 07.12. Im Spiel läuft das Event ab 1.8.1 sofort | du |
+| 1 | [1.8.1 veröffentlichen: Weihnachts-Event ab sofort](#1--181-veröffentlichen-weihnachts-event-ab-sofort) | 03.12.: 1.8.0 für alle ausgerollt (ab Googles Freigabe). 1.8.1 startet das Event sofort statt am 18.12. und folgt heute, gleich für alle. Für dich nichts zu tun | ich |
 | 14 | [Mehr Nutzer: Kategorie, Tags, KI-Label, Event, Play Shorts, Zahlen](#14--mehr-nutzer-kategorie-tags-ki-label-event-play-shorts-zahlen) | 20.11.: Play zeigt „10+ Downloads"; seit 09.10. hat sich kein neuer Spieler einen Namen gegeben. Qubble steht in „Casual" ohne Tags, jedes Store-Bild trägt das Label „AI" | du (15 Min.) → ich |
 | 13 | [Social: Link in Bio, YouTube neu verbinden](#13--social-link-in-bio-youtube-neu-verbinden) | 18.11.: ~14.000 Aufrufe, 0 Store-Besuche. Ohne klickbaren Link führt kein Reel in den Store | du |
 | 11 | [Zahlen festhalten](#11--zahlen-festhalten) | **Vor** dem neuen Store-Eintrag, sonst gibt es kein Vorher | du → ich |
@@ -54,15 +54,25 @@ In dieser Reihenfolge:
 4. **Entschieden (02.12.):** a) Weihnachts-Event mit Featuring: ja.
    b) Inhalt wie vorgeschlagen: ja. c) bezahlter Test: nein, zu teuer.
    d) CrazyGames: ja, im Januar. e) iOS: nein, zu teuer.
-5. **Event einreichen, spätestens Freitag, 04.12.** (Featuring braucht 14
-   Tage Vorlauf, Start 18.12.). Alle Werte, beide Bilder und die Texte in
-   en/de/es/pt liegen in **`store-assets/event-winter/`** — die Tabelle in
-   `TEXTE.md` sagt, was in welches Feld gehört (Typ „Major update → New
-   content", 28 Tage fest, Zielgruppe „Everyone", Featuring anfragen,
-   Vorschau 7 Tage). Die Typen und Fristen stehen so in Googles Hilfe
-   (12929029, 12932541, gelesen 02.12.). Sieht ein Feld anders aus:
-   Screenshot an mich. Das Update selbst muss bis 18.12. live sein; es kommt
-   als Entwurf über den Upload-Schlüssel (Schritt 9 ist erledigt).
+   **03.12.:** „Am 18.12 ist Weihnachten ja fast vorbei … alles so früh wie
+   möglich" — das Event läuft im Spiel ab 1.8.1 sofort (01.12.–14.01.), die
+   Event-Karte startet so früh, wie Google es zulässt. Featuring entfällt
+   damit (Punkt 5).
+5. **Event-Karte einreichen, so bald wie möglich — am besten heute.** Ich
+   kann sie nicht hochladen: Die Play-API hat dafür keine Schnittstelle, und
+   die Console sehe ich nicht. Google prüft bis zu 4 Tage und empfiehlt,
+   mindestens 4 Tage vor dem Start einzureichen. Also **Start = Tag des
+   Einreichens + 4 Tage, 00:00** — heute eingereicht: **Mo 07.12.2026**.
+   Ein „Major update" läuft fest 28 Tage, bei Start 07.12. also bis
+   einschließlich 03.01. **Kein Featuring:** Google verlangt dafür 14 Tage
+   Vorlauf (heute eingereicht: Start frühestens 17.12.) und bietet es nur
+   Titeln, die die Kriterien für „Premium growth tools" erfüllen. Vorschau:
+   ja, so viele Tage, wie bis zum Start bleiben. Alles steht so in Googles
+   Hilfe (12929029, 12932541, gelesen 03.12.). Alle Werte, beide Bilder und
+   die Texte in en/de/es/pt liegen in **`store-assets/event-winter/`**; die
+   Tabelle in `TEXTE.md` sagt, was in welches Feld gehört. Nach dem
+   Einreichen lässt sich nichts mehr ändern — sieht ein Feld anders aus,
+   vorher Screenshot an mich.
 6. **TikTok in Buffer wieder verbinden** und X dafür abwählen. Buffer erlaubt
    drei Kanäle; X hatte bei jedem Post 0 Impressionen, TikTok ist die
    Plattform der Block-Puzzles.
@@ -167,15 +177,16 @@ sagen „link in bio" bzw. „link on the channel page" — das muss also stimme
 
 ---
 
-## 1 · 1.8.0 veröffentlichen: Weihnachts-Update
+## 1 · 1.8.1 veröffentlichen: Weihnachts-Event ab sofort
 
-Stand 02.12. Live ist **1.7.0 (Code 19)**. **1.7.1 wurde nie hochgeladen und
+Stand 03.12. Live war **1.7.0 (Code 19)**. **1.7.1 wurde nie hochgeladen und
 entfällt:** 1.8.0 enthält seinen Fix (das Banner fürs leer geräumte Brett war
 für alle Deutsch und zeigte +300 statt 1.500).
 
-**1.8.0 (Code 21)** bringt das Event „Winter mit den Qubbies“, 18.12.–14.01.
-(`MASTERPLAN.md` Phase 10). Vor dem 18.12. sieht man davon nichts, nur den
-Banner-Fix:
+**1.8.0 (Code 21)** bringt das Event „Winter mit den Qubbies“
+(`MASTERPLAN.md` Phase 10), dort noch ab 18.12. **1.8.1 (Code 22)** ändert
+nur den Zeitraum auf **01.12.–14.01.**: Das Event läuft ab dem ersten Start
+nach dem Update (deine Entscheidung 03.12.: „alles so früh wie möglich"):
 
 - **Geschenk-Kalender:** 12 Türchen, die erste beendete Runde eines Tages
   öffnet das nächste; verpasste Tage gehen nicht verloren. Darin zusammen
@@ -194,14 +205,17 @@ Was zu tun ist:
    `docs/release-notes/1.8.0-*.txt` (de-DE, en-US, es-419, es-ES, pt-BR).
    Per API nachgesehen: Produktion zeigt „1.8.0 draft" neben 1.7.0.
 2. ✅ **Ausgerollt 03.12. (ich, auf deinen Wunsch „Kannst du den nicht
-   ausrollen?"):** 20 % über die API (`tool/play_publish.py rollout`),
-   nachgesehen: Produktion zeigt 1.8.0 „inProgress" bei 20 %, 1.7.0 für den
-   Rest. Vorher prüft Google; wie lange das dauert, legt Google nicht fest.
-3. **100 % (ich):** nach einem Tag bei 20 % ohne Auffälligkeiten in Android
-   Vitals und Crashlytics, spätestens 15.12. (`play_publish.py rollout
-   --complete`). Der Schlüssel liegt nur in dieser Sitzung; sobald das
-   GitHub-Geheimnis steht (Schritt 9), geht es auch über den Workflow
-   „Play Store", Aktion `rollout`.
+   ausrollen?" und „Mach gleich 100 %"):** über die API
+   (`tool/play_publish.py rollout`), erst 20 %, dann für alle; nachgesehen:
+   Produktion zeigt 1.8.0 „completed". Vorher prüft Google; wie lange das
+   dauert, legt Google nicht fest.
+3. **1.8.1 (ich, 03.12.):** nach dem Merge bauen (Workflow „Build Android
+   Release (.aab)", echte Anzeigen), hochladen (`play_publish.py release
+   --commit`) und gleich für alle ausrollen (`rollout --complete`). Es
+   ersetzt 1.8.0, falls Google das bis dahin noch nicht freigegeben hat. Der
+   Schlüssel liegt nur in dieser Sitzung; sobald das GitHub-Geheimnis steht
+   (Schritt 9), geht es auch über den Workflow „Play Store", Aktion
+   `rollout`.
    *Optional, du:* Damit ich die Absturz- und ANR-Raten selbst lesen kann,
    die „Google Play Developer Reporting API" im Cloud-Projekt
    `108672510585` aktivieren. Googles Antwort am 03.12. (403) nannte dafür

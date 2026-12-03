@@ -4,9 +4,10 @@ import 'package:gridpop/game/winter_event.dart';
 
 void main() {
   group('event window', () {
-    test('runs 18 December to 14 January, both days included', () {
-      expect(winterEventActive(DateTime(2026, 12, 17, 23, 59)), isFalse);
-      expect(winterEventActive(DateTime(2026, 12, 18)), isTrue);
+    test('runs 1 December to 14 January, both days included', () {
+      expect(winterEventActive(DateTime(2026, 11, 30, 23, 59)), isFalse);
+      expect(winterEventActive(DateTime(2026, 12, 1)), isTrue);
+      expect(winterEventActive(DateTime(2026, 12, 3, 12)), isTrue);
       expect(winterEventActive(DateTime(2026, 12, 31, 23, 59)), isTrue);
       expect(winterEventActive(DateTime(2027, 1, 1)), isTrue);
       expect(winterEventActive(DateTime(2027, 1, 14, 23, 59)), isTrue);
@@ -14,16 +15,18 @@ void main() {
       expect(winterEventActive(DateTime(2027, 6, 1)), isFalse);
     });
 
-    test('is 28 days long — the most a Play Store event may run', () {
+    test('is 45 days long: all of December and two weeks of January', () {
       var days = 0;
       for (
-        var d = DateTime(2026, 12, 1);
+        var d = DateTime(2026, 11, 1);
         d.isBefore(DateTime(2027, 2, 1));
         d = DateTime(d.year, d.month, d.day + 1)
       ) {
         if (winterEventActive(d)) days++;
       }
-      expect(days, 28);
+      // Room for the Play Store event card (four weeks at most) anywhere
+      // in December, and for the twelve doors of a player who joins late.
+      expect(days, 45);
     });
 
     test(
@@ -82,9 +85,10 @@ void main() {
     );
 
     test('no doors outside the event', () {
-      expect(WinterCalendar.empty.open(DateTime(2026, 12, 17)), isNull);
+      expect(WinterCalendar.empty.open(DateTime(2026, 11, 30)), isNull);
       expect(WinterCalendar.empty.open(DateTime(2027, 1, 15)), isNull);
-      expect(WinterCalendar.empty.doorWaiting(DateTime(2026, 12, 2)), isFalse);
+      expect(WinterCalendar.empty.doorWaiting(DateTime(2026, 11, 30)), isFalse);
+      expect(WinterCalendar.empty.doorWaiting(DateTime(2026, 12, 1)), isTrue);
     });
 
     test('after twelve doors the calendar is complete', () {
@@ -166,7 +170,7 @@ void main() {
     });
 
     test('nothing changes before the event', () {
-      expect(start(DateTime(2026, 12, 17, 23)), isNull);
+      expect(start(DateTime(2026, 11, 30, 23)), isNull);
     });
 
     test('after the event the look worn before comes back', () {

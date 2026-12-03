@@ -27,8 +27,8 @@ import '../support/play_to_game_over.dart';
 
 // Tuesday 22.12.2026, noon: in the event, no event weekend.
 final _eventDay = DateTime(2026, 12, 22, 12);
-// Tuesday 15.12.2026, noon: three days before it.
-final _beforeDay = DateTime(2026, 12, 15, 12);
+// Monday 30.11.2026, noon: the day before it.
+final _beforeDay = DateTime(2026, 11, 30, 12);
 
 String _calendar(int opened, String lastDay) =>
     WinterCalendar(year: 2026, opened: opened, lastDay: lastDay).toJson();

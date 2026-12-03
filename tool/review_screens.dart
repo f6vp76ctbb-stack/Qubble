@@ -147,7 +147,7 @@ ProviderContainer _container(Storage storage, {DateTime? day}) =>
       ],
     );
 
-/// A Tuesday in the winter event (18.12.–14.01.), no event weekend.
+/// A Tuesday in the winter event (01.12.–14.01.), no event weekend.
 final _winterDay = DateTime(2026, 12, 22, 12);
 
 Future<void> _mount(

@@ -286,7 +286,9 @@ Auflösung am Ende, keine Endkarte. Gebaut mit `tool/generate_reels.dart`
   Quiz-Serie im Winter-Look, `qubble-winterquiz-funki.mp4` (09.12., Antwort
   B) und `-optik` (10.12., Antwort A), je 2 Linien, Links mit
   `utm_campaign=winterquiz_<qubbie>`.
-- Aussagen: „Winter update coming soon“ (das Event beginnt am 18.12.; ein
-  festes Datum steht nicht im Text, falls das Ausrollen sich verschiebt),
+- Aussagen: „Qubble's winter update“ / „WINTER UPDATE“, ohne „soon“ oder
+  „out now“ (03.12.: das Event läuft seit 1.8.1 ab dem Update, und wann
+  Google es freigibt, steht nicht fest — der Text stimmt vorher wie
+  nachher),
   Look, Mütze und Kalender gratis, „no forced ads“. Das Bild zeigt nur die
   App; die Mütze tragen im Event alle Qubbies (abschaltbar).

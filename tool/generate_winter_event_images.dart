@@ -1,5 +1,5 @@
 /// Renders the images for the Play Store winter event (promotional content,
-/// 18.12.–14.01.; docs/WACHSTUM.md §1b) from the game's own painters: the
+/// 01.12.–14.01.; docs/WACHSTUM.md §1b) from the game's own painters: the
 /// winter theme's colours, the glossy block skin and the Qubbies in their
 /// winter hats (lib/ui/widgets/qubbie_art.dart).
 ///

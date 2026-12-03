@@ -1,22 +1,25 @@
 # Winter-Event im Play Store: Daten und Texte
 
-Event „Winter mit den Qubbies“, 18.12.2026–14.01.2027. Was im Spiel passiert,
-steht in `MASTERPLAN.md` Phase 10; einreichen: `ANLEITUNG.md` 15.5.
+Event „Winter mit den Qubbies“: im Spiel 01.12.2026–14.01.2027 (ab 1.8.1;
+1.8.0 hatte 18.12.). Die Event-Karte läuft innerhalb davon, so früh wie
+möglich (Entscheidung 03.12.: „alles so früh wie möglich"). Was im Spiel
+passiert, steht in `MASTERPLAN.md` Phase 10; einreichen: `ANLEITUNG.md` 15.5.
 
-**Felder** (Wortlaut der Typen aus Googles Hilfe 12929029/12932541, gelesen 02.12.2026):
+**Felder** (Wortlaut aus Googles Hilfe 12929029/12932541, gelesen 02. und 03.12.2026):
 
 | Feld | Wert |
 |---|---|
 | Event name (nur intern) | Winter mit den Qubbies 2026 |
-| Event type | Major update → New content (Google: „Major updates have a set duration of 28 days“; 18.12.–14.01. sind genau 28 Tage) |
+| Event type | Major update → New content (Google: „Major updates have a set duration of 28 days“) |
 | Countries/regions | alle |
-| Start | 18.12.2026, 00:00 |
-| Preview event | ja, 7 Tage vorher (Google erlaubt bis 14) |
+| Start | **Tag des Einreichens + 4 Tage, 00:00** — heute (03.12.) eingereicht: **07.12.2026, 00:00**. Google: „It can take up to four days to approve your event; so we recommend that you submit your event at least four days before the start date“ |
+| End | 28 Tage nach dem Start (Major update, fest): bei Start 07.12. bis einschließlich 03.01.2027 — liegt im Zeitraum des Spiels (bis 14.01.) |
+| Preview event | ja, so viele Tage, wie bis zum Start bleiben (Google erlaubt bis 14) |
 | Audience | Everyone (umfasst „Potential users“, also Leute, die Qubble nie installiert haben) |
-| Featuring | anfragen (Google: Featuring ist „available for all games“; Antrag mindestens 14 Tage vor Start) |
+| Featuring | **nicht anfragen.** Google: „Events with featuring requested must be submitted at least 14 days prior to the event start date“ — heute eingereicht hieße das Start frühestens 17.12. Außerdem: „Access to featuring … is available to all apps and games that meet our eligibility criteria for Premium growth tools“ |
 | Primary image | `winter-1920x1080.jpg` (16:9) |
 | Square image | `winter-1080x1080.jpg` |
-| Video | „highly recommended“, öffentliches YouTube-Video ohne Monetarisierung — den Trailer liefere ich mit dem Update; lässt die Console nach dem Einreichen kein Video mehr zu, geht das Event ohne |
+| Video | leer lassen. „Highly recommended“, aber der Quer-Trailer ist noch nicht fertig, und Google: „You can’t edit your event after you submit it“ — warten hieße später starten |
 | Deep link | leer lassen |
 
 Pro Sprache: **Tagline** (höchstens 80 Zeichen) und **Beschreibung** (höchstens 500 Zeichen; Google: die Tagline nicht wiederholen). Die Namen sind die aus der App.

@@ -1089,10 +1089,13 @@ Nutzern bringen, egal wie … vollumfänglich", dazu ein Weihnachts-Update als
 Store-Event mit Werbevideos. Plan, Zahlen und Quellen: **`docs/WACHSTUM.md`
 §1b**; was nur der Nutzer kann: `ANLEITUNG.md` 15. **Entscheidungen
 02.12.:** Event mit Featuring ja, Inhalt wie vorgeschlagen ja, bezahlter Test
-nein, CrazyGames ja (Januar), iOS nein.
+nein, CrazyGames ja (Januar), iOS nein. **03.12.:** „alles so früh wie
+möglich" — Event im Spiel ab sofort (1.8.1), Event-Karte so früh, wie Google
+es zulässt, dafür ohne Featuring.
 
 - [x] Weihnachts-Update „Winter mit den Qubbies" = **1.8.0 (Code 21)**:
-      Geschenk-Kalender 18.12.–14.01. (`lib/game/winter_event.dart`; 12
+      Geschenk-Kalender (`lib/game/winter_event.dart`; seit 1.8.1 vom 01.12.
+      bis 14.01., 1.8.0 hatte 18.12.; 12
       Türchen, die erste beendete Runde eines Tages öffnet eins, verpasste
       Tage zählen nicht dagegen; zusammen 1.900 Münzen + 80 Diamanten, das
       12. behält Look und Mütze), Look „Weihnachtsnacht" im Event für alle,
@@ -1102,9 +1105,14 @@ nein, CrazyGames ja (Januar), iOS nein.
       Tests für Kalender, Zeitraum, Ablauf und Abschneiden
 - [x] 1.8.0 hochladen: Entwurf (Code 21, Lauf #44, echte Anzeigen) liegt seit
       02.12. in der Produktion
-- [ ] 1.8.0 ausrollen: 20 % seit 03.12. (ich, auf Wunsch des Nutzers, per
-      API), 100 % bis 15.12. (`ANLEITUNG.md` 1)
-      (`ANLEITUNG.md` 1)
+- [x] 1.8.0 ausrollen: 03.12. erst 20 %, dann 100 % (ich, auf Wunsch des
+      Nutzers, per API)
+- [ ] 1.8.1 (Code 22): Event ab sofort (01.12.–14.01.); bauen, hochladen,
+      gleich 100 % (ich, `ANLEITUNG.md` 1)
+- [ ] Event-Karte einreichen (Nutzer): Start = Einreichtag + 4 Tage, fest 28
+      Tage, ohne Featuring (`ANLEITUNG.md` 15.5)
+- [ ] Social: „Winter update coming soon" → „out now", sobald 1.8.1 im Store
+      ist (`plan.json`, geplante Buffer-Posts, Markenzeile der Winter-Reels)
 - [ ] Daily-Ergebnis als Bild mit Mini-Brett teilen, „Schlag meinen
       Score"-Link auf dasselbe Brett
 - [ ] Freunde einladen über den Play Install Referrer; Extra für beide, nur

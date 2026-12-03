@@ -526,12 +526,17 @@ in `docs/WACHSTUM.md` §1a, Schritte des Nutzers in `ANLEITUNG.md` 14.
   die verdrängten CTA-Reels laufen 29.11.–03.12.
   Einzelheiten und Auswertung: `store-assets/social/README.md` „Videotest".
 
-**Stand 02.12.2026 abends: Weihnachts-Update 1.8.0 (Code 21).** Entscheidungen
-des Nutzers (02.12.): Event mit Featuring ja, Inhalt wie vorgeschlagen ja,
-bezahlter Test nein, CrazyGames im Januar, iOS nein (`ANLEITUNG.md` 15.4).
+**Stand 03.12.2026: Weihnachts-Update 1.8.0 (Code 21), ab 1.8.1 (Code 22)
+sofort.** Entscheidungen des Nutzers (02.12.): Event mit Featuring ja, Inhalt
+wie vorgeschlagen ja, bezahlter Test nein, CrazyGames im Januar, iOS nein
+(`ANLEITUNG.md` 15.4). 03.12.: „Am 18.12 ist Weihnachten ja fast vorbei …
+alles so früh wie möglich" — Event ab sofort, Karte ohne Featuring.
 
-- **Zeitraum** 18.12.–14.01. (`winterEventActive` in `lib/game/seasonal.dart`;
-  genau 28 Tage, Googles feste Dauer für ein „Major update"-Event).
+- **Zeitraum** 01.12.–14.01. (`winterEventActive` in `lib/game/seasonal.dart`)
+  seit 1.8.1; 1.8.0 hatte 18.12.–14.01. Die Play-Event-Karte („Major
+  update", fest 28 Tage) liegt darin: Start = Einreichtag + 4 Tage (Google
+  prüft bis zu 4 Tage), ohne Featuring (braucht 14 Tage Vorlauf).
+  Tests, die die echte Uhr lesen, laufen im Dezember mitten im Event.
 - **Kalender** `lib/game/winter_event.dart` (pures Dart): 12 Türchen; die
   erste beendete Runde eines Tages öffnet das nächste
   (`GameController._finalizeRewards`). Münzen und Diamanten gehen direkt
@@ -562,10 +567,11 @@ bezahlter Test nein, CrazyGames im Januar, iOS nein (`ANLEITUNG.md` 15.4).
 - **Release:** 1.7.1 wurde nie hochgeladen und entfällt. **1.8.0 (Code 21)
   liegt seit 02.12. als Entwurf in der Produktion** (Lauf #44 von „Build
   Android Release", echte Anzeigen, hochgeladen mit `tool/play_publish.py
-  release … --commit`); **03.12. auf Wunsch des Nutzers auf 20 %
-  ausgerollt** (`play_publish.py rollout --fraction 0.2 --commit`, neu; im
-  Workflow „Play Store" Aktion `rollout`), 100 % bis 15.12. (`ANLEITUNG.md`
-  1). Den
+  release … --commit`); **03.12. auf Wunsch des Nutzers ausgerollt**, erst
+  20 %, dann 100 % (`play_publish.py rollout --fraction 0.2 | --complete
+  --commit`, neu; im Workflow „Play Store" Aktion `rollout`). **1.8.1 (Code
+  22)** ändert nur den Zeitraum (Event ab sofort) und geht gleich auf 100 %
+  (`ANLEITUNG.md` 1). Den
   Schlüssel gibt es nur als Upload dieser Session, nie im Repo; der Nutzer
   ersetzt ihn durch einen neuen im GitHub-Geheimnis.
 - **Upload-Fallen:** Artefakte von GitHub Actions liegen auf

@@ -24,12 +24,15 @@ bool forSaleIn(int? saleMonth, DateTime now) =>
 bool halloweenActive(DateTime now) => now.month == kHalloweenMonth;
 
 /// The winter event (owner, 02.12.2026: "Weihnachtsupdate … als Event beim
-/// Store"): from 18 December to 14 January, both days included, on the
-/// player's local calendar — four weeks, the longest a Play Store event may
-/// run, and over New Year, when the most games are installed
-/// (docs/WACHSTUM.md §1b). The calendar, its gifts and what a player keeps
-/// are in lib/game/winter_event.dart.
-const int kWinterEventFirstDay = 18; // of December
+/// Store"): from 1 December to 14 January, both days included, on the
+/// player's local calendar — on from the first start of the update (owner,
+/// 03.12.2026: "Am 18.12 ist Weihnachten ja fast vorbei … alles so früh wie
+/// möglich") and over New Year, when the most games are installed
+/// (docs/WACHSTUM.md §1b). The Play Store event card runs four weeks at most
+/// and must lie inside this window (store-assets/event-winter/TEXTE.md). The
+/// calendar, its gifts and what a player keeps are in
+/// lib/game/winter_event.dart.
+const int kWinterEventFirstDay = 1; // of December
 const int kWinterEventLastDay = 14; // of January
 
 /// The winter theme: the event's look, worn by everyone while the event

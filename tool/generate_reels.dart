@@ -1416,7 +1416,7 @@ List<_Step> _allClearMoves(GameController c) {
 /// A Wednesday in March: no weekend banner, nothing seasonal.
 final _renderDay = DateTime(2026, 3, 11);
 
-/// The winter reels play on a Tuesday in the winter event (18.12.–14.01.,
+/// The winter reels play on a Tuesday in the winter event (01.12.–14.01.,
 /// lib/game/winter_event.dart): the look every player has then, with its
 /// snow, and the winter hat on every Qubbie.
 final _winterRenderDay = DateTime(2026, 12, 22);

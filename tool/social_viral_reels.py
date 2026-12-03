@@ -52,9 +52,10 @@ YELLOW = (255, 204, 77)
 WHITE = (255, 255, 255)
 SOFT = (255, 255, 255, 150)
 BRAND = "QUBBLE  ·  BLOCK PUZZLE  ·  FREE ON GOOGLE PLAY"
-# The winter reels run before the event starts on 18.12. (the update that
-# brings it, 1.8.0, is out before then).
-WINTER_BRAND = "QUBBLE  ·  WINTER UPDATE SOON  ·  FREE ON GOOGLE PLAY"
+# The winter reels (04.–10.12.) name no date: they were made while the event
+# was to start on 18.12., and since 1.8.1 it runs from the update on, so the
+# line has to be true before and after Google approves the update.
+WINTER_BRAND = "QUBBLE  ·  WINTER UPDATE  ·  FREE ON GOOGLE PLAY"
 WINTER_SPECIES = {
     "kiki": "CAT", "bit": "DOG", "glim": "SLIME", "frosti": "PENGUIN",
     "optik": "OWL", "zapp": "THUNDERBIRD", "funki": "DRAGON",

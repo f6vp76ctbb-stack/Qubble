@@ -3545,6 +3545,1196 @@
           "isAiGenerated": false
         }
       }
+    },
+    {
+      "id": "2026-12-11-winter-funki-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-11T18:00:00+01:00",
+      "text": "The dragon got a winter hat 🎅\n\nFunki the dragon, in the winter look: combo ×3 → ×13 without a break.\nQubble's winter update: a free winter look, a hat for every Qubbie and a gift calendar.\n\n▶ FREE on Google Play (Android), link in bio\nWhich Qubbie would you pick? 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #christmas",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winter-funki.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-11-winter-funki-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-11T18:06:00+01:00",
+      "text": "The dragon got a winter hat 🎅 Combo ×3 → ×13.\nFree winter update with a gift calendar.\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dwinter_funki\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winter-funki.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-11-winter-funki-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-11T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winter-funki.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-12-winter-optik-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-12T18:00:00+01:00",
+      "text": "The owl got a winter hat 🎅\n\nOptik the owl, in the winter look: combo ×2 → ×13 without a break.\nQubble's winter update: a free winter look, a hat for every Qubbie and a gift calendar.\n\n▶ FREE on Google Play (Android), link in bio\nOwl or dragon? 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #christmas",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winter-optik.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-12-winter-optik-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-12T18:06:00+01:00",
+      "text": "The owl got a winter hat 🎅 Combo ×2 → ×13.\nFree winter update with a gift calendar.\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dwinter_optik\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winter-optik.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-12-winter-optik-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-12T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winter-optik.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-13-winterrescue-kiki-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-13T18:00:00+01:00",
+      "text": "73 % full. Can it be saved? ❄️\n\nKiki the cat, one of the three free starter Qubbies, in the winter look: the board goes from 73 % to 9 % full in 12 moves.\nQubble's winter update: a free winter look, a hat for every Qubbie and a gift calendar.\n\n▶ FREE on Google Play (Android), link in bio\nWould you have saved it? 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #christmas",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterrescue-kiki.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-13-winterrescue-kiki-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-13T18:06:00+01:00",
+      "text": "73 % full → 9 % in 12 moves ❄️\nFree winter update with a gift calendar.\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dwinterrescue_kiki\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterrescue-kiki.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-13-winterrescue-kiki-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-13T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterrescue-kiki.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-14-wintercombo-frosti-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-14T18:00:00+01:00",
+      "text": "×3 → ×13 in the snow ❄️\n\nFrosti the penguin, in a winter hat: combo ×3 → ×13 without a break.\nQubble's winter update: a free winter look, a hat for every Qubbie and a gift calendar.\n\n▶ FREE on Google Play (Android), link in bio\nHow high does your combo go? 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #christmas",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-wintercombo-frosti.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-14-wintercombo-frosti-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-14T18:06:00+01:00",
+      "text": "×3 → ×13 in the snow ❄️ Frosti the penguin in a winter hat.\nFree winter update with a gift calendar.\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dwintercombo_frosti\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-wintercombo-frosti.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-14-wintercombo-frosti-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-14T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-wintercombo-frosti.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-15-winterrescue-pyra-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-15T18:00:00+01:00",
+      "text": "73 % full. Game over? ❄️\n\nPyra the phoenix, in the winter look: the board goes from 73 % to 8 % full in 13 moves.\nQubble's winter update: a free winter look, a hat for every Qubbie and a gift calendar.\n\n▶ FREE on Google Play (Android), link in bio\nWould you have saved it? 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #christmas",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterrescue-pyra.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-15-winterrescue-pyra-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-15T18:06:00+01:00",
+      "text": "73 % full → 8 % in 13 moves ❄️\nFree winter update with a gift calendar.\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dwinterrescue_pyra\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterrescue-pyra.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-15-winterrescue-pyra-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-15T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterrescue-pyra.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-16-wintercombo-zapp-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-16T18:00:00+01:00",
+      "text": "×2 → ×12 in the snow ❄️\n\nZapp the thunderbird, in a winter hat: combo ×2 → ×12 without a break.\nQubble's winter update: a free winter look, a hat for every Qubbie and a gift calendar.\n\n▶ FREE on Google Play (Android), link in bio\nHow high does your combo go? 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #christmas",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-wintercombo-zapp.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-16-wintercombo-zapp-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-16T18:06:00+01:00",
+      "text": "×2 → ×12 in the snow ❄️ Zapp the thunderbird in a winter hat.\nFree winter update with a gift calendar.\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dwintercombo_zapp\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-wintercombo-zapp.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-16-wintercombo-zapp-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-16T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-wintercombo-zapp.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-17-winterrescue-glim-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-17T18:00:00+01:00",
+      "text": "Save this board in 12 moves? ❄️\n\nGlim the slime, one of the three free starter Qubbies, in the winter look: the board goes from 73 % to 11 % full in 12 moves.\nQubble's winter update: a free winter look, a hat for every Qubbie and a gift calendar.\n\n▶ FREE on Google Play (Android), link in bio\nWould you have saved it? 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #christmas",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterrescue-glim.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-17-winterrescue-glim-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-17T18:06:00+01:00",
+      "text": "73 % full → 11 % in 12 moves ❄️\nFree winter update with a gift calendar.\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dwinterrescue_glim\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterrescue-glim.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-17-winterrescue-glim-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-17T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterrescue-glim.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-18-wintercombo-prisma-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-18T18:00:00+01:00",
+      "text": "×3 → ×13 in the snow ❄️\n\nPrisma the unicorn, in a winter hat: combo ×3 → ×13 without a break.\nQubble's winter update: a free winter look, a hat for every Qubbie and a gift calendar.\n\n▶ FREE on Google Play (Android), link in bio\nHow high does your combo go? 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #christmas",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-wintercombo-prisma.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-18-wintercombo-prisma-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-18T18:06:00+01:00",
+      "text": "×3 → ×13 in the snow ❄️ Prisma the unicorn in a winter hat.\nFree winter update with a gift calendar.\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dwintercombo_prisma\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-wintercombo-prisma.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-18-wintercombo-prisma-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-18T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-wintercombo-prisma.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-19-winterrescue-bit-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-19T18:00:00+01:00",
+      "text": "75 % full. Can it be saved? ❄️\n\nBit the dog, one of the three free starter Qubbies, in the winter look: the board goes from 75 % to 8 % full in 11 moves.\nQubble's winter update: a free winter look, a hat for every Qubbie and a gift calendar.\n\n▶ FREE on Google Play (Android), link in bio\nWould you have saved it? 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #christmas",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterrescue-bit.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-19-winterrescue-bit-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-19T18:06:00+01:00",
+      "text": "75 % full → 8 % in 11 moves ❄️\nFree winter update with a gift calendar.\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dwinterrescue_bit\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterrescue-bit.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-19-winterrescue-bit-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-19T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterrescue-bit.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-20-wintercombo-kiki-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-20T18:00:00+01:00",
+      "text": "×3 → ×13 in the snow ❄️\n\nKiki the cat, one of the three free starter Qubbies, in a winter hat: combo ×3 → ×13 without a break.\nQubble's winter update: a free winter look, a hat for every Qubbie and a gift calendar.\n\n▶ FREE on Google Play (Android), link in bio\nHow high does your combo go? 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #christmas",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-wintercombo-kiki.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-20-wintercombo-kiki-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-20T18:06:00+01:00",
+      "text": "×3 → ×13 in the snow ❄️ Kiki the cat in a winter hat.\nFree winter update with a gift calendar.\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dwintercombo_kiki\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-wintercombo-kiki.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-20-wintercombo-kiki-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-20T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-wintercombo-kiki.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-21-winterrescue-funki-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-21T18:00:00+01:00",
+      "text": "77 % full. Game over? ❄️\n\nFunki the dragon, in the winter look: the board goes from 77 % to 11 % full in 9 moves.\nQubble's winter update: a free winter look, a hat for every Qubbie and a gift calendar.\n\n▶ FREE on Google Play (Android), link in bio\nWould you have saved it? 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #christmas",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterrescue-funki.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-21-winterrescue-funki-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-21T18:06:00+01:00",
+      "text": "77 % full → 11 % in 9 moves ❄️\nFree winter update with a gift calendar.\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dwinterrescue_funki\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterrescue-funki.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-21-winterrescue-funki-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-21T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterrescue-funki.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-22-wintercombo-glim-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-22T18:00:00+01:00",
+      "text": "×3 → ×13 in the snow ❄️\n\nGlim the slime, one of the three free starter Qubbies, in a winter hat: combo ×3 → ×13 without a break.\nQubble's winter update: a free winter look, a hat for every Qubbie and a gift calendar.\n\n▶ FREE on Google Play (Android), link in bio\nHow high does your combo go? 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #christmas",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-wintercombo-glim.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-22-wintercombo-glim-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-22T18:06:00+01:00",
+      "text": "×3 → ×13 in the snow ❄️ Glim the slime in a winter hat.\nFree winter update with a gift calendar.\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dwintercombo_glim\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-wintercombo-glim.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-22-wintercombo-glim-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-22T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-wintercombo-glim.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-23-winterrescue-optik-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-23T18:00:00+01:00",
+      "text": "Save this board in 14 moves? ❄️\n\nOptik the owl, in the winter look: the board goes from 77 % to 9 % full in 14 moves.\nQubble's winter update: a free winter look, a hat for every Qubbie and a gift calendar.\n\n▶ FREE on Google Play (Android), link in bio\nWould you have saved it? 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #christmas",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterrescue-optik.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-23-winterrescue-optik-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-23T18:06:00+01:00",
+      "text": "77 % full → 9 % in 14 moves ❄️\nFree winter update with a gift calendar.\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dwinterrescue_optik\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterrescue-optik.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-23-winterrescue-optik-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-23T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterrescue-optik.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-24-wintercombo-bit-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-24T18:00:00+01:00",
+      "text": "Merry Christmas 🎄 ×3 → ×12 in the snow\n\nBit the dog, one of the three free starter Qubbies, in a winter hat: combo ×3 → ×12 without a break.\nQubble's winter update: a free winter look, a hat for every Qubbie and a gift calendar.\n\n▶ FREE on Google Play (Android), link in bio\nHow high does your combo go? 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #christmas",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-wintercombo-bit.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-24-wintercombo-bit-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-24T18:06:00+01:00",
+      "text": "Merry Christmas 🎄 ×3 → ×12 in the snow\nFree winter update with a gift calendar.\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dwintercombo_bit\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-wintercombo-bit.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-24-wintercombo-bit-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-24T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-wintercombo-bit.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-11-winterquiz-kiki-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-11T17:57:00+01:00",
+      "text": "Only one of these clears 2 lines. A, B or C? 👇\nIn the frame: Kiki the cat in a winter hat, in Qubble's winter look, free for everyone during the winter event.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dwinterquiz_kiki\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #quiz #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterquiz-kiki.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Only one clears 2 lines: A, B or C? 🐱❄️ Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-12-winterquiz-pyra-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-12T17:57:00+01:00",
+      "text": "Only one of these clears 2 lines. A, B or C? 👇\nIn the frame: Pyra the phoenix in a winter hat, in Qubble's winter look, free for everyone during the winter event.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dwinterquiz_pyra\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #quiz #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterquiz-pyra.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Which spot clears 2 lines? A, B or C 🔥❄️ Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-13-winterquiz-zapp-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-13T17:57:00+01:00",
+      "text": "Only one of these clears 2 lines. A, B or C? 👇\nIn the frame: Zapp the thunderbird in a winter hat, in Qubble's winter look, free for everyone during the winter event.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dwinterquiz_zapp\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #quiz #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterquiz-zapp.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Find the 2-line move: A, B or C? ⚡❄️ Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-14-winterquiz-frosti-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-14T17:57:00+01:00",
+      "text": "Only one of these clears 2 lines. A, B or C? 👇\nIn the frame: Frosti the penguin in a winter hat, in Qubble's winter look, free for everyone during the winter event.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dwinterquiz_frosti\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #quiz #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterquiz-frosti.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "2 lines at once, one spot works. A, B or C? 🐧❄️ Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-15-winterquiz-glim-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-15T17:57:00+01:00",
+      "text": "Only one of these clears 2 lines. A, B or C? 👇\nIn the frame: Glim the slime in a winter hat, in Qubble's winter look, free for everyone during the winter event.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dwinterquiz_glim\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #quiz #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterquiz-glim.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Only one clears 2 lines: A, B or C? ✨❄️ Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-16-winterquiz-prisma-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-16T17:57:00+01:00",
+      "text": "Only one of these clears 2 lines. A, B or C? 👇\nIn the frame: Prisma the unicorn in a winter hat, in Qubble's winter look, free for everyone during the winter event.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dwinterquiz_prisma\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #quiz #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterquiz-prisma.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Which spot clears 2 lines? A, B or C 🦄❄️ Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-17-winterquiz-bit-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-17T17:57:00+01:00",
+      "text": "Only one of these clears 2 lines. A, B or C? 👇\nIn the frame: Bit the dog in a winter hat, in Qubble's winter look, free for everyone during the winter event.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dwinterquiz_bit\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #quiz #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterquiz-bit.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Find the 2-line move: A, B or C? 🐶❄️ Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-18-winterquiz2-funki-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-18T17:57:00+01:00",
+      "text": "Only one of these clears 2 lines. A, B or C? 👇\nIn the frame: Funki the dragon in a winter hat, in Qubble's winter look, free for everyone during the winter event.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dwinterquiz2_funki\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #quiz #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterquiz2-funki.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "2 lines at once, one spot works. A, B or C? 🐉❄️ Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-19-winterquiz2-optik-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-19T17:57:00+01:00",
+      "text": "Only one of these clears 3 lines. A, B or C? 👇\nIn the frame: Optik the owl in a winter hat, in Qubble's winter look, free for everyone during the winter event.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dwinterquiz2_optik\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #quiz #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterquiz2-optik.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Only one clears 3 lines: A, B or C? 🦉❄️ Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-20-winterquiz2-kiki-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-20T17:57:00+01:00",
+      "text": "Only one of these clears 2 lines. A, B or C? 👇\nIn the frame: Kiki the cat in a winter hat, in Qubble's winter look, free for everyone during the winter event.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dwinterquiz2_kiki\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #quiz #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterquiz2-kiki.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Which spot clears 2 lines? A, B or C 🐱❄️ Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-21-winterquiz2-zapp-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-21T17:57:00+01:00",
+      "text": "Only one of these clears 2 lines. A, B or C? 👇\nIn the frame: Zapp the thunderbird in a winter hat, in Qubble's winter look, free for everyone during the winter event.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dwinterquiz2_zapp\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #quiz #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterquiz2-zapp.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Find the 2-line move: A, B or C? ⚡❄️ Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-22-winterquiz2-pyra-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-22T17:57:00+01:00",
+      "text": "Only one of these clears 2 lines. A, B or C? 👇\nIn the frame: Pyra the phoenix in a winter hat, in Qubble's winter look, free for everyone during the winter event.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dwinterquiz2_pyra\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #quiz #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterquiz2-pyra.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "2 lines at once, one spot works. A, B or C? 🔥❄️ Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-23-winterquiz2-frosti-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-23T17:57:00+01:00",
+      "text": "Only one of these clears 2 lines. A, B or C? 👇\nIn the frame: Frosti the penguin in a winter hat, in Qubble's winter look, free for everyone during the winter event.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dwinterquiz2_frosti\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #quiz #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterquiz2-frosti.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Only one clears 2 lines: A, B or C? 🐧❄️ Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-24-winterquiz2-glim-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-24T17:57:00+01:00",
+      "text": "Only one of these clears 2 lines. A, B or C? 👇\nIn the frame: Glim the slime in a winter hat, in Qubble's winter look, free for everyone during the winter event.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dwinterquiz2_glim\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #quiz #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-winterquiz2-glim.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Christmas Eve quiz: only one clears 2 lines. A, B or C? 🎄 Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
     }
   ]
 }

@@ -292,3 +292,64 @@ Auflösung am Ende, keine Endkarte. Gebaut mit `tool/generate_reels.dart`
   nachher),
   Look, Mütze und Kalender gratis, „no forced ads“. Das Bild zeigt nur die
   App; die Mütze tragen im Event alle Qubbies (abschaltbar).
+
+## Winter-Serie 11.–24.12.
+
+Nachschub für die zwei Wochen bis Heiligabend (Auftrag 03.12.: „Social-Posts
+ab 11.12.“), nach demselben Muster wie die Teaser: Instagram 18:00 (Reel) +
+18:30 (Story mit Link-Sticker), X 18:06, YouTube 17:57; alle Zahlen aus
+`story.json`/`layout.json` des Renders, alle Clips im Winter-Look mit Mütze,
+Frage vorn, Auflösung am Ende, keine Endkarte.
+
+| Tag | Instagram / X / Story | Zahlen | YouTube (Quiz) | Antwort |
+|---|---|---|---|---|
+| Fr 11.12. | `qubble-winter-funki.mp4` (Combo) | ×3 → ×13 | `qubble-winterquiz-kiki.mp4` | C |
+| Sa 12.12. | `qubble-winter-optik.mp4` (Combo) | ×2 → ×13 | `qubble-winterquiz-pyra.mp4` | A |
+| So 13.12. | `qubble-winterrescue-kiki.mp4` (Rettung) | 73 % → 9 %, 12 Züge | `qubble-winterquiz-zapp.mp4` | B |
+| Mo 14.12. | `qubble-wintercombo-frosti.mp4` (Combo) | ×3 → ×13 | `qubble-winterquiz-frosti.mp4` | C |
+| Di 15.12. | `qubble-winterrescue-pyra.mp4` (Rettung) | 73 % → 8 %, 13 Züge | `qubble-winterquiz-glim.mp4` | A |
+| Mi 16.12. | `qubble-wintercombo-zapp.mp4` (Combo) | ×2 → ×12 | `qubble-winterquiz-prisma.mp4` | B |
+| Do 17.12. | `qubble-winterrescue-glim.mp4` (Rettung) | 73 % → 11 %, 12 Züge | `qubble-winterquiz-bit.mp4` | C |
+| Fr 18.12. | `qubble-wintercombo-prisma.mp4` (Combo) | ×3 → ×13 | `qubble-winterquiz2-funki.mp4` | A |
+| Sa 19.12. | `qubble-winterrescue-bit.mp4` (Rettung) | 75 % → 8 %, 11 Züge | `qubble-winterquiz2-optik.mp4` (3 Linien) | B |
+| So 20.12. | `qubble-wintercombo-kiki.mp4` (Combo) | ×3 → ×13 | `qubble-winterquiz2-kiki.mp4` | A |
+| Mo 21.12. | `qubble-winterrescue-funki.mp4` (Rettung) | 77 % → 11 %, 9 Züge | `qubble-winterquiz2-zapp.mp4` | C |
+| Di 22.12. | `qubble-wintercombo-glim.mp4` (Combo) | ×3 → ×13 | `qubble-winterquiz2-pyra.mp4` | B |
+| Mi 23.12. | `qubble-winterrescue-optik.mp4` (Rettung) | 77 % → 9 %, 14 Züge | `qubble-winterquiz2-frosti.mp4` | A |
+| Do 24.12. | `qubble-wintercombo-bit.mp4` (Combo, „Merry Christmas“) | ×3 → ×12 | `qubble-winterquiz2-glim.mp4` („Christmas Eve quiz“) | B |
+
+- **Warum so:** Instagram trägt Qubbie-Spielszenen (18:00: 348–1.582
+  Aufrufe, neue Formate 39–373, `docs/WACHSTUM.md` §1b), YouTube die
+  Quiz-Serie (852). Damit nicht zwei Wochen lang dasselbe läuft, wechseln
+  Combo und Rettung („73 % full. Can it be saved?“ — Spannung durch
+  Beinahe-Scheitern, Quellen oben unter „Neue Formate“) Tag für Tag; die
+  Combo-Fragen sind andere als bei den Teasern.
+- **Ehrlichkeit:** Die Rettung zeigt dieselbe Partie vom vollen Brett an,
+  Prozent und Züge aus `story.json`; „Game over?“ ist eine Frage, die der
+  Clip mit „Not today.“ beantwortet. Eine Rettung braucht jetzt mindestens
+  sechs Züge (`_armRescue`): zwei Suchtreffer waren in vier Zügen vorbei,
+  ein 3-Sekunden-Clip, dessen Frage niemand lesen kann.
+- **Quiz-Antworten gemischt:** Der erste Suchtreffer ist meist „A“ (8 von
+  14); `_quizLetter` in `tool/generate_reels.dart` verlangt für drei Quiz
+  „C“, damit die Serie nicht zu erraten ist (A 5×, B 5×, C 4×).
+- **Mütze im Quiz:** Der Quiz-Ausschnitt begann knapp über dem Brett und
+  schnitt die Mütze ab — nur der weiße Rand blieb, das sah nach Stirnband
+  aus. Winter-Quiz zeigen jetzt ab der Punktezeile (wie die Combo-Reels) und
+  verkleinern das Spiel auf 83 %. Die zwei schon eingeplanten Quiz vom
+  09./10.12. sind neu erzeugt (gleiche Datei, gleiche Antwort).
+- Links mit `utm_campaign=winter_<qubbie>`, `winterrescue_<qubbie>`,
+  `wintercombo_<qubbie>`, `winterquiz_<qubbie>`, `winterquiz2_<qubbie>`.
+
+Bauen:
+
+```bash
+QUBBLE_REEL=winterrescue-kiki flutter test tool/generate_reels.dart
+python3 tool/social_viral_reels.py winterrescue-kiki    # Combo/Rettung
+QUBBLE_REEL=winterquiz-kiki flutter test tool/generate_reels.dart
+python3 tool/social_formats.py winterquiz-kiki          # Quiz
+```
+
+Ab 25.12. ist noch nichts eingeplant. Spiele-Installationen liegen erst ab
+dem 25.12. über dem Tagesschnitt (Neujahr +18 %, `docs/WACHSTUM.md` §1b):
+die Serie bis zum Event-Ende fortsetzen, vorher die ersten Winter-Zahlen
+ansehen.

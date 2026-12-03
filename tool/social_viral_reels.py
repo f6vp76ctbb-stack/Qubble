@@ -63,6 +63,11 @@ WINTER_SPECIES = {
 }
 
 
+def is_winter(reel: str) -> bool:
+    """The reels of the winter event, in its look, with its brand line."""
+    return reel.startswith(("winter-", "wintercombo-", "winterrescue-"))
+
+
 def story_of(reel: str) -> tuple[str, list[dict], dict]:
     scene = f"build/video/reel-{reel}/scene-01"
     story = json.load(open(os.path.join(scene, "story.json")))
@@ -134,6 +139,9 @@ def captions(reel: str, story: list[dict]) -> list[tuple[int, str, str]]:
             "glim": ("CAN THIS COMBO", f"HIT ×{peak}?"),
             "prisma": ("HOW HIGH CAN", "THIS COMBO GO?"),
             "bit": (f"×{start['combo']} TO ×{peak}", "WITHOUT A BREAK?"),
+            # 11./12.12.
+            "funki": ("WILL THIS COMBO", "BREAK?"),
+            "optik": ("CAN THIS COMBO", f"HIT ×{peak}?"),
         }[pet]
         answer = f"NOPE. ×{peak}." if hook[1] == "BREAK?" else f"×{peak}."
         return [
@@ -141,6 +149,53 @@ def captions(reel: str, story: list[dict]) -> list[tuple[int, str, str]]:
             (max(mid["frame"], HOOK_MIN), f"THE {species}'S", "FIRST SNOW."),
             (late["frame"], "DON'T", "BREAK IT."),
             (end["frame"], answer, "HAT STAYED ON."),
+        ]
+    if reel.startswith("wintercombo-"):
+        # 14.–24.12., every other day: a second combo run for six Qubbies,
+        # each with a question its first one did not ask.
+        pet = reel.removeprefix("wintercombo-")
+        peak = end["combo"]
+        mid = first(story, lambda e: e["combo"] >= start["combo"] + 4)
+        late = first(story, lambda e: e["combo"] >= peak - 2)
+        hook = {
+            "frosti": (f"×{start['combo']} TO ×{peak}", "IN THE SNOW?"),
+            "zapp": ("HOW HIGH CAN", "THIS COMBO GO?"),
+            "prisma": ("CAN THIS COMBO", f"HIT ×{peak}?"),
+            "kiki": ("WILL THIS COMBO", "BREAK?"),
+            "glim": (f"×{start['combo']} TO ×{peak}", "WITHOUT A BREAK?"),
+            "bit": ("CAN THIS COMBO", f"HIT ×{peak}?"),
+        }[pet]
+        assert start["combo"] >= 1 or "×0" not in hook[0], reel
+        answer = f"NOPE. ×{peak}." if hook[1] == "BREAK?" else f"×{peak}."
+        return [
+            (0, *hook),
+            (max(mid["frame"], HOOK_MIN), "KEEP IT", "GOING."),
+            (late["frame"], "DON'T", "BREAK IT."),
+            (end["frame"], answer, "HAT STAYED ON."),
+        ]
+    if reel.startswith("winterrescue-"):
+        # 13.–23.12., every other day: the rescue in the winter look. The
+        # board's fill and the number of moves are read from the story.
+        pet = reel.removeprefix("winterrescue-")
+        species = WINTER_SPECIES[pet]
+        moves = len(story) - 1
+        # The hook stays up HOOK_MIN frames, "KEEP CLEARING" a second more.
+        assert end["frame"] >= HOOK_MIN + 30, f"{reel}: over before it can be read"
+        mid = first(story, lambda e: e["fill"] <= (start["fill"] + end["fill"]) // 2)
+        hook = {
+            "kiki": (f"{start['fill']} % FULL.", "CAN IT BE SAVED?"),
+            "pyra": (f"{start['fill']} % FULL.", "GAME OVER?"),
+            "glim": ("SAVE THIS BOARD", f"IN {moves} MOVES?"),
+            "bit": (f"{start['fill']} % FULL.", "CAN IT BE SAVED?"),
+            "funki": (f"{start['fill']} % FULL.", "GAME OVER?"),
+            "optik": ("SAVE THIS BOARD", f"IN {moves} MOVES?"),
+        }[pet]
+        answer = "NOT TODAY." if hook[1] == "GAME OVER?" else "SAVED."
+        return [
+            (0, *hook),
+            (max(mid["frame"], HOOK_MIN), "KEEP", "CLEARING."),
+            (end["frame"], f"{start['fill']} % TO {end['fill']} %.", answer),
+            (end["frame"] + 24, f"THE {species}'S", "HAT STAYED ON."),
         ]
     if reel == "allclear2":
         assert end["allClear"], "the all-clear reel must end on an empty board"
@@ -193,7 +248,7 @@ def compose(reel: str) -> str:
         current = [c for c in caps if c[0] <= k][-1]
         since = k - current[0]
         alpha = min(1.0, (since + 1) / 3)  # a quick fade, so a change is seen
-        brand = WINTER_BRAND if reel.startswith("winter-") else BRAND
+        brand = WINTER_BRAND if is_winter(reel) else BRAND
         canvas.paste(band(current, bg, alpha, brand), (0, 0))
         canvas.save(os.path.join(out_dir, f"frame_{i:05d}.png"))
     duration = frames / fps
@@ -215,7 +270,7 @@ def compose(reel: str) -> str:
     filters.append(
         f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0:duration=first,"
         f"afade=t=out:st={max(0.0, duration - 0.6):.3f}:d=0.6,alimiter=limit=0.95[a]")
-    out = (f"store-assets/video/qubble-{reel}.mp4" if reel.startswith("winter-")
+    out = (f"store-assets/video/qubble-{reel}.mp4" if is_winter(reel)
            else f"store-assets/video/qubble-viral-{reel}.mp4")
     subprocess.run([ffmpeg(), "-y", "-hide_banner", "-loglevel", "error", *inputs,
                     "-filter_complex", ";".join(filters), "-map", "0:v", "-map", "[a]",

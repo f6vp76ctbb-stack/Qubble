@@ -1135,6 +1135,11 @@ es zulässt, dafür ohne Featuring.
       begonnen 02.12.: sieben Winter-Teaser (je ein Qubbie mit Mütze,
       Instagram/X 04.–10.12.) und zwei Winter-Quiz (YouTube 09./10.12.),
       `store-assets/social/README.md` „Winter-Teaser"
+- [x] Social 11.–24.12.: Instagram/X/Story täglich Combo oder Rettung im
+      Winter-Look, YouTube 14 Winter-Quiz (Antworten A/B/C gemischt);
+      Mütze im Quiz-Ausschnitt repariert, auch für 09./10.12.
+      (`store-assets/social/README.md` „Winter-Serie 11.–24.12.")
+- [ ] Social 25.12. bis Event-Ende (14.01.): nach den ersten Winter-Zahlen
 - [ ] Social nach Zahlen: Instagram Qubbie-Spielszenen 18:00, YouTube
       Quiz-Serie, Entwickler-Tagebuch; X raus, sobald TikTok verbunden ist
 - [ ] Pressemappe DE/EN, Mails an Tech-Blogs, Reddit- und LinkedIn-Entwürfe

@@ -27,7 +27,8 @@ on screen is read from the scene's story.json or layout.json.
 
 The quiz again in the winter look: QUBBLE_REEL=winterquiz-funki, then
 `python3 tool/social_formats.py winterquiz-funki`
-(-> store-assets/video/qubble-winterquiz-funki.mp4).
+(-> store-assets/video/qubble-winterquiz-funki.mp4); the same for every
+name in _WINTER_QUIZZES.
 """
 
 from __future__ import annotations
@@ -277,7 +278,14 @@ def quiz(reel: str = "quiz", out: str | None = None):
     opts.sort(key=lambda o: (min(r for r, _ in o[0]), min(c for _, c in o[0])))
     letter = "ABC"[[i for i, o in enumerate(opts) if o[1]][0]]
     lines = facts["answerLines"]
-    crop_top, oy = 300, 470
+    crop_top, oy, bottom, scale = 300, 470, 1400, 1.0
+    if reel.startswith("winterquiz"):
+        # The winter hat reaches above the board's top edge, where the crop
+        # started: show from the score row on and scale the game to fit
+        # above the bottom fifth, which the platforms cover.
+        crop_top, oy = 120, 482   # as tool/social_viral_reels.py: below the coin pill
+        scale = (1540 - oy) / (bottom - crop_top)
+    ox = round(W * (1 - scale) / 2)
     reveal = 120                       # the answer's drag starts here
     landed = next(e["frame"] for e in sc["story"] if e["lines"] > 0)
     d = out_dir_for(reel)
@@ -285,7 +293,11 @@ def quiz(reel: str = "quiz", out: str | None = None):
     for i in range(frames):
         f = frame(sc, i)
         canvas = Image.new("RGB", (W, H), bg_of(f))
-        canvas.paste(f.crop((0, crop_top, W, 1400)), (0, oy))
+        game = f.crop((0, crop_top, W, bottom))
+        if scale != 1.0:
+            game = game.resize((round(W * scale), round((bottom - crop_top) * scale)),
+                               Image.LANCZOS)
+        canvas.paste(game, (ox, oy))
         layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         g = ImageDraw.Draw(layer)
         if i < landed + 2:
@@ -299,7 +311,7 @@ def quiz(reel: str = "quiz", out: str | None = None):
                     color = GREEN if right else RED
                     if not right and i >= landed:
                         continue
-                rects = cells_box(cells, lay["board"], oy, crop_top)
+                rects = cells_box(cells, lay["board"], oy, crop_top, scale, ox)
                 for x0, y0, x1, y1 in rects:
                     g.rounded_rectangle((x0 + 5, y0 + 5, x1 - 5, y1 - 5), radius=16,
                                         fill=color + (round(120 * pop),),
@@ -569,10 +581,14 @@ def worst3():
 
 FORMATS = {"quiz": quiz, "dontdo": dontdo, "catvsdog": catvsdog, "dotpov": dotpov,
            "worst3": worst3}
-# The YouTube quiz series in the winter look (December 2026).
-for _pet in ("funki", "optik"):
-    FORMATS[f"winterquiz-{_pet}"] = (
-        lambda r=f"winterquiz-{_pet}": quiz(r, f"store-assets/video/qubble-{r}.mp4"))
+# The YouTube quiz series in the winter look (December 2026): one quiz per
+# Qubbie, then a second round from 18.12.
+_WINTER_QUIZZES = [f"winterquiz-{p}" for p in (
+    "funki", "optik", "kiki", "frosti", "pyra", "zapp", "glim", "prisma", "bit")]
+_WINTER_QUIZZES += [f"winterquiz2-{p}" for p in (
+    "funki", "optik", "kiki", "frosti", "pyra", "zapp", "glim")]
+for _name in _WINTER_QUIZZES:
+    FORMATS[_name] = lambda r=_name: quiz(r, f"store-assets/video/qubble-{r}.mp4")
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or list(FORMATS):

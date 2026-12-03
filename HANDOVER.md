@@ -581,9 +581,12 @@ alles so früh wie möglich" — Event ab sofort, Karte ohne Featuring.
   jetzt in 16-MB-Teilen mit 900 s Timeout, und 308 gilt nicht als
   Weiterleitung (sonst „RedirectMissingLocation").
 - **Social:** Winter-Teaser 04.–10.12. (je ein Qubbie mit Mütze im
-  Winter-Look, `tool/generate_reels.dart` `winter-<qubbie>`) und
-  Winter-Quiz für YouTube 09./10.12. stehen in `plan.json`; ab 11.12. fehlt
-  noch Nachschub (Weihnachts-Videos, Trailer quer — `MASTERPLAN.md` Phase 10).
+  Winter-Look, `tool/generate_reels.dart` `winter-<qubbie>`), Winter-Quiz
+  für YouTube ab 09.12. und die Winter-Serie 11.–24.12. (Combo und Rettung
+  im Wechsel, `winterrescue-`/`wintercombo-`/`winterquiz2-<qubbie>`) stehen
+  in `plan.json`; ab 25.12. fehlt Nachschub (und der Trailer quer —
+  `MASTERPLAN.md` Phase 10). Winter-Quiz zeigen ab der Punktezeile, sonst
+  ist die Mütze abgeschnitten (`tool/social_formats.py` `quiz`).
   `tool/caption_screenshots.py` kennt `kWinterThemeId`, sonst starten die
   Bild-/Video-Tools nicht.
 - **Store-Bilder im Winter:** eigener Satz in `store-assets/winter/`

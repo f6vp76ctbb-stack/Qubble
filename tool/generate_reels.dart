@@ -454,6 +454,79 @@ final Map<String, List<_Scene>> _reels = {
         seed: 250001 + i * 10000,
       ),
     ],
+  // 11.–24.12.: the two Qubbies the combo series of 04.–10.12. had not had,
+  // then the rescue and a second combo run day by day, and the YouTube quiz
+  // series for every Qubbie.
+  for (final (i, pet) in const ['funki', 'optik'].indexed)
+    'winter-$pet': [
+      (
+        kind: _Kind.chase,
+        look: _look(kWinterThemeId, kDefaultSkinId, 'stars', pet),
+        seed: 270001 + i * 10000,
+      ),
+    ],
+  for (final (i, pet) in const [
+    'kiki',
+    'pyra',
+    'glim',
+    'bit',
+    'funki',
+    'optik',
+  ].indexed)
+    'winterrescue-$pet': [
+      (
+        kind: _Kind.rescue,
+        look: _look(kWinterThemeId, kDefaultSkinId, 'stars', pet),
+        seed: 300001 + i * 10000,
+      ),
+    ],
+  for (final (i, pet) in const [
+    'frosti',
+    'zapp',
+    'prisma',
+    'kiki',
+    'glim',
+    'bit',
+  ].indexed)
+    'wintercombo-$pet': [
+      (
+        kind: _Kind.chase,
+        look: _look(kWinterThemeId, kDefaultSkinId, 'stars', pet),
+        seed: 400001 + i * 10000,
+      ),
+    ],
+  for (final (i, pet) in const [
+    'kiki',
+    'frosti',
+    'pyra',
+    'zapp',
+    'glim',
+    'prisma',
+    'bit',
+  ].indexed)
+    'winterquiz-$pet': [
+      (
+        kind: _Kind.quiz,
+        look: _look(kWinterThemeId, kDefaultSkinId, 'stars', pet),
+        seed: 500001 + i * 10000,
+      ),
+    ],
+  for (final (i, pet) in const [
+    'funki',
+    'optik',
+    'kiki',
+    'frosti',
+    'pyra',
+    'zapp',
+    'glim',
+  ].indexed)
+    'winterquiz2-$pet': [
+      (
+        kind: _Kind.quiz,
+        look: _look(kWinterThemeId, kDefaultSkinId, 'stars', pet),
+        seed: 600001 + i * 10000,
+      ),
+    ],
   'looks': _sameBoard(7001, [
     _look('classic', 'glossy', 'fire', 'funki', accessory: 'sparkle'),
     _look('neon', 'glow', 'stars', 'zapp'),
@@ -991,6 +1064,9 @@ List<_Step>? _armRescue(GameController c, int firstSeed) {
     for (var i = 1; i < run.length; i++) {
       if (run[i].fill < run[end].fill) end = i;
     }
+    // A rescue over in fewer moves ends before its question can be read
+    // (two of the winter rescues found one in 4 moves: a 3-second clip).
+    if (end + 1 < 6) continue;
     final to = run[end].fill;
     if (best == null || from - to > best.from - best.to) {
       best = (seed: seed, end: end, from: from, to: to, run: run);
@@ -1050,6 +1126,14 @@ Set<String> _withRing(List<List<int>> cells) => {
       '${c[0] + d[0]},${c[1] + d[1]}',
 };
 
+/// The answer a quiz must have, where it matters: the first hit of the
+/// search is mostly "A", and a daily series should not be guessable.
+const _quizLetter = {
+  'winterquiz-kiki': 'C',
+  'winterquiz-bit': 'C',
+  'winterquiz2-zapp': 'C',
+};
+
 /// Stages a busy board with a piece that has exactly one placement clearing
 /// two lines or more; two placements of it that clear nothing — snug against
 /// the blocks, so they look as if they could work — are the decoys.
@@ -1085,6 +1169,16 @@ List<_Step>? _armQuiz(GameController c, int firstSeed) {
         if (decoys.length == 2) break;
       }
       if (decoys.length < 2) continue;
+      // The composer letters the three spots top to bottom, then left to
+      // right (tool/social_formats.py); a series asks for its answers mixed.
+      if (_quizLetter[_reel] case final want?) {
+        int key(List<List<int>> cells) =>
+            cells.map((e) => e[0]).reduce((a, b) => a < b ? a : b) *
+                Board.size +
+            cells.map((e) => e[1]).reduce((a, b) => a < b ? a : b);
+        final above = decoys.where((d) => key(d) < key(answer)).length;
+        if ('ABC'[above] != want) continue;
+      }
       _sceneFacts = {
         'piece': piece.id,
         'slot': slot,

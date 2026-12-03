@@ -562,7 +562,10 @@ bezahlter Test nein, CrazyGames im Januar, iOS nein (`ANLEITUNG.md` 15.4).
 - **Release:** 1.7.1 wurde nie hochgeladen und entfällt. **1.8.0 (Code 21)
   liegt seit 02.12. als Entwurf in der Produktion** (Lauf #44 von „Build
   Android Release", echte Anzeigen, hochgeladen mit `tool/play_publish.py
-  release … --commit`); ausrollen bis 11.12. (`ANLEITUNG.md` 1). Den
+  release … --commit`); **03.12. auf Wunsch des Nutzers auf 20 %
+  ausgerollt** (`play_publish.py rollout --fraction 0.2 --commit`, neu; im
+  Workflow „Play Store" Aktion `rollout`), 100 % bis 15.12. (`ANLEITUNG.md`
+  1). Den
   Schlüssel gibt es nur als Upload dieser Session, nie im Repo; der Nutzer
   ersetzt ihn durch einen neuen im GitHub-Geheimnis.
 - **Upload-Fallen:** Artefakte von GitHub Actions liegen auf

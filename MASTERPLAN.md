@@ -1102,7 +1102,8 @@ nein, CrazyGames ja (Januar), iOS nein.
       Tests für Kalender, Zeitraum, Ablauf und Abschneiden
 - [x] 1.8.0 hochladen: Entwurf (Code 21, Lauf #44, echte Anzeigen) liegt seit
       02.12. in der Produktion
-- [ ] 1.8.0 ausrollen (Nutzer) bis 11.12. (`ANLEITUNG.md` 1)
+- [ ] 1.8.0 ausrollen: 20 % seit 03.12. (ich, auf Wunsch des Nutzers, per
+      API), 100 % bis 15.12. (`ANLEITUNG.md` 1)
       (`ANLEITUNG.md` 1)
 - [ ] Daily-Ergebnis als Bild mit Mini-Brett teilen, „Schlag meinen
       Score"-Link auf dasselbe Brett

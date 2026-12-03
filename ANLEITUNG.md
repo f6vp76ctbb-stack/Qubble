@@ -387,16 +387,26 @@ Klickwege kenne ich nicht, schick einen Screenshot, wenn etwas anders aussieht.
   Theme-Wechsel, Combo zum Schluss, 2,6 s Logo. Eine Fassung je Sprache, weil
   Menütext zu sehen ist. **Erst hochladen, wenn die nächste Version (neues
   Design, Drehen ohne Knopf) bei allen ist** — das Video zeigt sie schon.
-  ✓ **Auf YouTube seit 16.11., nicht gelistet** (nur über den Link zu sehen):
+  ✓ **Auf YouTube seit 16.11.** (laut Buffer: en nicht gelistet, de/es/pt
+  öffentlich; Google erlaubt beides):
   en-US `https://www.youtube.com/watch?v=A6713uvvg4g`, de-DE
   `https://www.youtube.com/watch?v=cf_lFxchW0s`, es-419
   `https://www.youtube.com/watch?v=kTnDCXfITuU`, pt-BR
-  `https://www.youtube.com/watch?v=WDt0dsBvEMM`. **Jetzt eintragen**
-  (1.7.0 ist seit 16.11. bei 100 %): je Sprache den Link im Store-Eintrag. Wo: laut Google-Hilfe im Abschnitt „Graphics", Feld „preview
-  video" (Wortlaut der Hilfe vom 15.11.: „You can upload images and add a
-  preview video in the “Graphics” section", „entering a YouTube URL in the
-  "preview video" field"); wie es in deiner deutschen Console heißt, sehe ich
-  nicht. Ersetzt dort das Showreel.
+  `https://www.youtube.com/watch?v=WDt0dsBvEMM`.
+  **Stand 03.12. (per API gelesen):** en-US hat den Link, **de-DE, es-419,
+  pt-BR und es-ES haben kein Vorschauvideo** — laut Google-Hilfe braucht ein
+  Spiel es, um in manchen Bereichen von Play zu erscheinen („Your game
+  requires a preview video to be shown in certain parts of Google Play").
+  👤 **Sag mir „Videos rein"**, dann setze ich sie mit
+  `tool/play_publish.py videos --commit` (Links in
+  `store-assets/listing/<code>/video.txt`; Google hat die Änderung am 03.12.
+  geprüft und angenommen, veröffentlicht ist sie nicht: die
+  Sicherheitsprüfung dieser Sitzung lässt das nur mit deinem ausdrücklichen
+  OK zu). Oder selbst eintragen: laut Google-Hilfe im Abschnitt „Graphics",
+  Feld „preview video" (Wortlaut der Hilfe vom 15.11.: „You can upload
+  images and add a preview video in the “Graphics” section", „entering a
+  YouTube URL in the "preview video" field"); wie es in deiner deutschen
+  Console heißt, sehe ich nicht.
 - **`store-assets/video/qubble-showreel.mp4`** (17 s, hochkant, mit Ton,
   ohne Text): zwölf schnelle Szenen, jede ein anderes Design, ein anderer
   Effekt, ein anderes Qubbie. ✓ **Auf YouTube seit 15.11.:**

@@ -17,7 +17,7 @@ in der es sich lohnt. Unten steht kurz, was schon erledigt ist.
 | # | Was | Warum jetzt | Wer |
 |---|---|---|---|
 | 15 | [Dezember: Spieler holen, Weihnachts-Event](#15--dezember-spieler-holen-weihnachts-event) | 03.12.: Event-Karte **heute** einreichen (Punkt 5): Google prüft bis zu 4 Tage, Start dann Mo 07.12. Im Spiel läuft das Event ab 1.8.1 sofort | du |
-| 1 | [1.8.1 veröffentlichen: Weihnachts-Event ab sofort](#1--181-veröffentlichen-weihnachts-event-ab-sofort) | 03.12.: 1.8.0 für alle ausgerollt (ab Googles Freigabe). 1.8.1 startet das Event sofort statt am 18.12. und folgt heute, gleich für alle. Für dich nichts zu tun | ich |
+| 1 | [1.8.1 veröffentlichen: Weihnachts-Event ab sofort](#1--181-veröffentlichen-weihnachts-event-ab-sofort) | 03.12.: 1.8.1 für alle ausgerollt (ab Googles Freigabe); es startet das Event sofort statt am 18.12. und ersetzt 1.8.0. Für dich nichts zu tun | ich |
 | 14 | [Mehr Nutzer: Kategorie, Tags, KI-Label, Event, Play Shorts, Zahlen](#14--mehr-nutzer-kategorie-tags-ki-label-event-play-shorts-zahlen) | 20.11.: Play zeigt „10+ Downloads"; seit 09.10. hat sich kein neuer Spieler einen Namen gegeben. Qubble steht in „Casual" ohne Tags, jedes Store-Bild trägt das Label „AI" | du (15 Min.) → ich |
 | 13 | [Social: Link in Bio, YouTube neu verbinden](#13--social-link-in-bio-youtube-neu-verbinden) | 18.11.: ~14.000 Aufrufe, 0 Store-Besuche. Ohne klickbaren Link führt kein Reel in den Store | du |
 | 11 | [Zahlen festhalten](#11--zahlen-festhalten) | **Vor** dem neuen Store-Eintrag, sonst gibt es kein Vorher | du → ich |
@@ -209,13 +209,13 @@ Was zu tun ist:
    (`tool/play_publish.py rollout`), erst 20 %, dann für alle; nachgesehen:
    Produktion zeigt 1.8.0 „completed". Vorher prüft Google; wie lange das
    dauert, legt Google nicht fest.
-3. **1.8.1 (ich, 03.12.):** nach dem Merge bauen (Workflow „Build Android
-   Release (.aab)", echte Anzeigen), hochladen (`play_publish.py release
-   --commit`) und gleich für alle ausrollen (`rollout --complete`). Es
-   ersetzt 1.8.0, falls Google das bis dahin noch nicht freigegeben hat. Der
-   Schlüssel liegt nur in dieser Sitzung; sobald das GitHub-Geheimnis steht
-   (Schritt 9), geht es auch über den Workflow „Play Store", Aktion
-   `rollout`.
+3. ✅ **1.8.1 ausgerollt 03.12. (ich):** Lauf #45 von „Build Android
+   Release (.aab)" (echte Anzeigen), hochgeladen (`play_publish.py release
+   --commit`) und gleich für alle (`rollout --complete`); nachgesehen:
+   Produktion zeigt 1.8.1 (Code 22) „completed". Es ersetzt 1.8.0. Bei den
+   Spielern ist es erst nach Googles Prüfung. Der Schlüssel liegt nur in
+   dieser Sitzung; sobald das GitHub-Geheimnis steht (Schritt 9), geht es
+   auch über den Workflow „Play Store", Aktion `rollout`.
    *Optional, du:* Damit ich die Absturz- und ANR-Raten selbst lesen kann,
    die „Google Play Developer Reporting API" im Cloud-Projekt
    `108672510585` aktivieren. Googles Antwort am 03.12. (403) nannte dafür

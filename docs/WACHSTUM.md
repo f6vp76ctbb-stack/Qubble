@@ -170,9 +170,20 @@ Store-Besuche (§1a).
   Spiele-Downloads im Dezember 2025 +12 % gegenüber November
   ([Appfigures](https://appfigures.com/resources/insights/highest-earning-and-most-downloaded-mobile-games-december-2025)).
   → Ein Event muss über Neujahr laufen.
-- **Video im Store:** Für Spiele zeigt Play ein YouTube-Video nur, wenn es
-  höchstens 90 Tage alt ist, im Spiele-Tab nur bis 21 Tage; Shorts werden
-  nicht gezeigt ([15501235](https://support.google.com/googleplay/android-developer/answer/15501235)).
+- **Video im Store** (korrigiert 03.12. abends, beide Seiten selbst gelesen):
+  Das **Vorschauvideo** des Eintrags darf hoch- oder querformatig sein
+  („both orientations are supported", ohne schwarze Ränder), öffentlich oder
+  nicht gelistet, Werbung aus, ohne Altersgrenze, einbettbar; ein Alterslimit
+  nennt die Seite nicht, dafür: „Your game requires a preview video to be
+  shown in certain parts of Google Play" und „Time-bound content … should be
+  swapped in and out in a timely manner" ([9866151](https://support.google.com/googleplay/android-developer/answer/9866151)).
+  Die 90/21-Tage-Regel gilt nur für die **YouTube-Kanal-/Playlist-Einbindung**,
+  die Play Apps freigibt, die die Kriterien der „Premium growth tools"
+  erfüllen (Videos dort öffentlich, nicht gelistet geht nicht)
+  ([15501235](https://support.google.com/googleplay/android-developer/answer/15501235)).
+  Shorts erwähnt keine der beiden Seiten. Hier stand bis zum 03.12. abends,
+  die 21 Tage gälten fürs Vorschauvideo — daraus war der „Trailer quer" im
+  Plan geworden.
   **Play Shorts** bleibt ausgewählten Partnern in den USA vorbehalten
   ([17165227](https://support.google.com/googleplay/android-developer/answer/17165227)) — kein Hebel.
 - **Bezahlte Installationen**, Android-Puzzle Q3 2026: Brasilien 0,49 $,
@@ -218,7 +229,7 @@ Store-Besuche (§1a).
 |---|---|---|---|---|---|
 | 1 | **Store-Grundlagen** | Kategorie „Puzzle", fünf Tags, „AI"-Label weg (`ANLEITUNG.md` 14.1–14.2) | du, 15 Min. | 0 | sofort |
 | 2 | **Upload-Schlüssel** | `ANLEITUNG.md` 9; danach lade ich Versionen und Eintrag selbst hoch, auch das Weihnachts-Update | du, einmal | 0 | diese Woche |
-| 3 | **Weihnachts-Event** | Update „Winter mit den Qubbies" (Winter-Look, Mütze für alle Qubbies, Geschenk-Kalender, alles gratis), im Spiel 01.12.–14.01. (ab 1.8.1), Event-Karte vier Wochen ab Einreichtag + 4 Tage (03.12.: so früh wie möglich, damit ohne Featuring), Weihnachts-Screenshots, YouTube-Trailer quer (Spiele-Tab: höchstens 21 Tage alt), Reels/Shorts/TikToks | ich baue, du reichst ein | 0 | Karte **sofort** einreichen (Stand 03.12.) |
+| 3 | **Weihnachts-Event** | Update „Winter mit den Qubbies" (Winter-Look, Mütze für alle Qubbies, Geschenk-Kalender, alles gratis), im Spiel 01.12.–14.01. (ab 1.8.1), Event-Karte vier Wochen ab Einreichtag + 4 Tage (03.12.: so früh wie möglich, damit ohne Featuring), Weihnachts-Screenshots, Vorschauvideo in allen vier Einträgen (03.12.: de/es/pt fehlten), Reels/Shorts/TikToks | ich baue, du reichst ein | 0 | Karte **sofort** einreichen (Stand 03.12.) |
 | 4 | **Teilen in der App** | Daily-Ergebnis als Bild mit Mini-Brett (Wordle-Prinzip) und „Schlag meinen Score"-Link auf dasselbe Brett | ich | 0 | mit dem Update |
 | 5 | **Freunde einladen** | Einladungs-Link über den Play Install Referrer; beide bekommen ein Extra, nur Kosmetik (Regeln oben in `CLAUDE.md`) | ich | 0 | mit dem Update |
 | 6 | **Erste Bewertungen** | Leute, die wirklich spielen, um eine ehrliche Bewertung bitten — nichts dafür geben, keine Tauschringe (Richtlinie) | du | 0 | sofort |

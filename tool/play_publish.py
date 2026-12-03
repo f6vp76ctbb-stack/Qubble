@@ -7,6 +7,8 @@
     python3 tool/play_publish.py release app-release.aab --commit
     python3 tool/play_publish.py rollout --fraction 0.2   # check only
     python3 tool/play_publish.py rollout --complete --commit
+    python3 tool/play_publish.py videos                   # check only
+    python3 tool/play_publish.py videos --commit          # preview-video links go live
     python3 tool/play_publish.py reviews                  # the last week's reviews
     python3 tool/play_publish.py selftest                 # no network, no key
 
@@ -28,6 +30,10 @@ What it does, and what it deliberately does not:
   created that the export does not contain.
 * Texts are *patched*, not replaced: a listing's promo-video link stays as it
   is in the Console. A language the store does not have yet is created.
+* `videos` sets the preview-video link of each listing — the YouTube link in
+  store-assets/listing/<code>/video.txt; es-ES gets the es-419 one, as it
+  gets that text — and nothing else. A language without the file, or one the
+  store does not have, is left as it is.
 * Images of a kind are replaced together (all phone screenshots, the feature
   graphic). The icon is never uploaded from here.
 * `--clear-other-images` is the one exception to "never touched": it removes
@@ -75,6 +81,14 @@ AI_STATES = {
     "ai": "aiGeneratedStateAiGeneratedDeveloperAttested",
 }
 STATUSES = ("draft", "inProgress", "completed")
+LISTING_SOURCE = "store-assets/listing"
+# es-ES shows the Latin-American Spanish listing (tool/export_play_metadata.py
+# COPIES), so it shows that video too.
+VIDEO_COPIES = {"es-ES": "es-419"}
+# One video: Play takes no playlist or channel link (Play Console Help
+# 9866151, read 03.12.2026: "Use a video's YouTube URL, not a YouTube
+# playlist or channel URL").
+YOUTUBE_VIDEO = re.compile(r"https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}")
 
 
 def log(text: str = "") -> None:
@@ -229,6 +243,47 @@ def cmd_listing(service, args) -> int:
         log(f"  images removed from {len(others)} other languages: "
             f"{', '.join(others) or 'none'}")
 
+    finish(edits, edit_id, args.commit, not_sent_for_review=args.not_sent_for_review)
+    return 0
+
+
+def local_videos() -> dict[str, str]:
+    """Each listing's preview video, from store-assets/listing/<code>/video.txt."""
+    videos = {}
+    for path in sorted(glob.glob(os.path.join(LISTING_SOURCE, "*", "video.txt"))):
+        url = read(path)
+        if not YOUTUBE_VIDEO.fullmatch(url):
+            sys.exit(f"{path}: {url!r} is not the link of one YouTube video")
+        videos[os.path.basename(os.path.dirname(path))] = url
+    for target, source in VIDEO_COPIES.items():
+        if source in videos:
+            videos.setdefault(target, videos[source])
+    if not videos:
+        sys.exit(f"no video.txt under {LISTING_SOURCE}")
+    return videos
+
+
+def cmd_videos(service, args) -> int:
+    videos = local_videos()
+    edits = service.edits()
+    edit_id = edits.insert(packageName=PACKAGE, body={}).execute()["id"]
+    store = {
+        item["language"]: item.get("video", "")
+        for item in edits.listings()
+        .list(packageName=PACKAGE, editId=edit_id)
+        .execute()
+        .get("listings", [])
+    }
+    for code, url in videos.items():
+        if code not in store:
+            log(f"  {code}: not in the store, left out")
+        elif store[code] == url:
+            log(f"  {code}: already {url}")
+        else:
+            # A patch: the listing's texts stay as they are.
+            edits.listings().patch(packageName=PACKAGE, editId=edit_id, language=code,
+                                   body={"language": code, "video": url}).execute()
+            log(f"  {code}: {store[code] or 'no video'} -> {url}")
     finish(edits, edit_id, args.commit, not_sent_for_review=args.not_sent_for_review)
     return 0
 
@@ -480,6 +535,33 @@ def selftest() -> int:
             log("rollout sent:\n  " + "\n  ".join(seen))
             log("expected:\n  " + "\n  ".join(expected))
             return 1
+
+        # videos: en-US has its link already (no call), de-DE gets one, es-ES
+        # gets es-419's, and es-419 itself is not in this store.
+        global LISTING_SOURCE
+        LISTING_SOURCE = os.path.join(tmp, "listing")
+        link = "https://www.youtube.com/watch?v=A6713uvvg4g"
+        for code, vid in (("en-US", link), ("de-DE", link.replace("A67", "B67")),
+                          ("es-419", link.replace("A67", "C67"))):
+            os.makedirs(os.path.join(LISTING_SOURCE, code))
+            open(os.path.join(LISTING_SOURCE, code, "video.txt"), "w").write(vid + "\n")
+        seen.clear()
+        store = {"listings": [{"language": "en-US", "video": link},
+                              {"language": "de-DE"}, {"language": "es-ES"}]}
+        answers = [{"id": "e4"}, store, {}, {}, {}, {}]
+        cmd_videos(service(answers), parser.parse_args(["videos"]))
+        expected = [
+            "POST applications/com.thinkube.qubble/edits",
+            "GET applications/com.thinkube.qubble/edits/e4/listings",
+            "PATCH applications/com.thinkube.qubble/edits/e4/listings/de-DE",
+            "PATCH applications/com.thinkube.qubble/edits/e4/listings/es-ES",
+            "POST applications/com.thinkube.qubble/edits/e4:validate",
+            "DELETE applications/com.thinkube.qubble/edits/e4",
+        ]
+        if seen != expected:
+            log("videos sent:\n  " + "\n  ".join(seen))
+            log("expected:\n  " + "\n  ".join(expected))
+            return 1
     log("selftest passed: every call exists and builds, in the expected order.")
     return 0
 
@@ -526,6 +608,9 @@ def arguments() -> argparse.ArgumentParser:
     share.add_argument("--complete", action="store_true",
                        help="to all users")
 
+    videos = sub.add_parser("videos", help="the preview-video link of each listing")
+    publishing(videos)
+
     sub.add_parser("reviews", help="the last week's reviews, without names")
     sub.add_parser("selftest", help="replay the calls offline")
     return parser
@@ -536,8 +621,8 @@ def main() -> int:
     if args.command == "selftest":
         return selftest()
     service = connect()
-    return {"listing": cmd_listing, "release": cmd_release,
-            "rollout": cmd_rollout, "reviews": cmd_reviews}[args.command](service, args)
+    return {"listing": cmd_listing, "release": cmd_release, "rollout": cmd_rollout,
+            "videos": cmd_videos, "reviews": cmd_reviews}[args.command](service, args)
 
 
 if __name__ == "__main__":

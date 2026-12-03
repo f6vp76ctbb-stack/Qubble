@@ -1130,8 +1130,13 @@ es zulässt, dafür ohne Featuring.
       KI-generiert"
 - [ ] 14.01.2027 abends: normale Store-Bilder zurück (eingeplant;
       `ANLEITUNG.md` 15.9)
-- [ ] YouTube-Trailer quer
-      (für den Spiele-Tab höchstens 21 Tage alt), Reels/Shorts/TikToks —
+- [ ] Vorschauvideo in allen vier Store-Einträgen: en-US hat eins, de/es/pt
+      nicht (03.12. per API gelesen); die Links der 16.11.-Videos liegen in
+      `store-assets/listing/<code>/video.txt`, `tool/play_publish.py videos`
+      hat Google geprüft, Veröffentlichen wartet aufs OK (`ANLEITUNG.md` 3). Der „Trailer
+      quer" fällt weg: die 21-Tage-Regel betrifft nur die YouTube-Kanal-
+      Einbindung, nicht das Vorschauvideo (`docs/WACHSTUM.md` §1b)
+- [ ] Reels/Shorts/TikToks —
       begonnen 02.12.: sieben Winter-Teaser (je ein Qubbie mit Mütze,
       Instagram/X 04.–10.12.) und zwei Winter-Quiz (YouTube 09./10.12.),
       `store-assets/social/README.md` „Winter-Teaser"

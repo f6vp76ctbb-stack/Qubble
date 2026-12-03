@@ -584,8 +584,7 @@ alles so früh wie möglich" — Event ab sofort, Karte ohne Featuring.
   Winter-Look, `tool/generate_reels.dart` `winter-<qubbie>`), Winter-Quiz
   für YouTube ab 09.12. und die Winter-Serie 11.–24.12. (Combo und Rettung
   im Wechsel, `winterrescue-`/`wintercombo-`/`winterquiz2-<qubbie>`) stehen
-  in `plan.json`; ab 25.12. fehlt Nachschub (und der Trailer quer —
-  `MASTERPLAN.md` Phase 10). Winter-Quiz zeigen ab der Punktezeile, sonst
+  in `plan.json`; ab 25.12. fehlt Nachschub (`MASTERPLAN.md` Phase 10). Winter-Quiz zeigen ab der Punktezeile, sonst
   ist die Mütze abgeschnitten (`tool/social_formats.py` `quiz`).
   `tool/caption_screenshots.py` kennt `kWinterThemeId`, sonst starten die
   Bild-/Video-Tools nicht.

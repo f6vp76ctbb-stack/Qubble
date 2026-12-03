@@ -11,6 +11,9 @@
 /// afterwards by `tool/caption_screenshots.py`, which writes the finished
 /// `store-assets/screenshot-*.png`.
 ///
+/// `QUBBLE_SEASON=winter` renders the winter event's frames instead, into
+/// `store-assets/raw-winter/` (see [_winter]).
+///
 /// Boards, moves, scores and Qubbies are seeded, so re-running produces the
 /// same pictures — down to the sparks: the app scatters its particles (fever
 /// bar, fire, confetti) at random, and those few pixels differ from run to
@@ -31,9 +34,12 @@ import 'package:gridpop/game/block_skin.dart';
 import 'package:gridpop/game/board.dart';
 import 'package:gridpop/game/burst_style.dart';
 import 'package:gridpop/game/clear_effect.dart';
+import 'package:gridpop/game/daily.dart';
 import 'package:gridpop/game/pet.dart';
 import 'package:gridpop/game/piece.dart';
 import 'package:gridpop/game/quests.dart';
+import 'package:gridpop/game/seasonal.dart';
+import 'package:gridpop/game/winter_event.dart';
 import 'package:gridpop/l10n/app_localizations.dart';
 import 'package:gridpop/services/storage.dart';
 import 'package:gridpop/ui/format.dart';
@@ -43,14 +49,28 @@ import 'package:gridpop/ui/screens/game_screen.dart';
 import 'package:gridpop/ui/screens/home_screen.dart';
 import 'package:gridpop/ui/screens/qubbies_screen.dart';
 import 'package:gridpop/ui/screens/quests_screen.dart';
+import 'package:gridpop/ui/screens/winter_calendar_screen.dart';
 import 'package:gridpop/ui/state/game_controller.dart';
 import 'package:gridpop/ui/theme.dart';
 import 'package:gridpop/ui/widgets/board_view.dart';
 import 'package:gridpop/ui/widgets/qubbie_picture.dart';
+import 'package:gridpop/ui/widgets/qubbie_wardrobe.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+/// The winter event's set (01.12.–14.01., lib/game/winter_event.dart),
+/// asked for with `QUBBLE_SEASON=winter`: rendered on a day inside the
+/// event, with every Qubbie in the winter hat — as every player sees the
+/// app then. Only the frames that change are rendered; the rest of the set
+/// is the standard one's, which `tool/caption_screenshots.py --winter` takes
+/// from `store-assets/raw/`. Google: "Time-bound content (like
+/// holiday-specific updates) should be swapped in and out in a timely
+/// manner" (preview-assets page, read 03.12.2026) — the set goes up while
+/// the event runs and comes down after it (ANLEITUNG.md).
+final bool _winter = Platform.environment['QUBBLE_SEASON'] == 'winter';
+
 /// One directory per locale. English is the primary store listing.
-String _outDir(String locale) => 'store-assets/raw/$locale';
+String _outDir(String locale) =>
+    _winter ? 'store-assets/raw-winter/$locale' : 'store-assets/raw/$locale';
 
 /// Portrait phone at 3× — Play wants at least 1080 px on the short edge.
 const Size _logicalSize = Size(360, 640);
@@ -152,8 +172,10 @@ Future<Storage> _seededStorage({
   for (final id in ['gradient', 'outline', 'glossy', 'glow']) {
     await storage.addUnlockedSkin(id);
   }
-  // The look on show is one the player owns, as it would be in the app.
-  await storage.addUnlockedTheme(theme);
+  // The look on show is one the player owns, as it would be in the app —
+  // except the winter look, which everyone wears while the event runs
+  // without owning it (ThemeState.winterOpen).
+  if (theme != kWinterThemeId) await storage.addUnlockedTheme(theme);
   await storage.addUnlockedSkin(skin);
   await storage.setActiveTheme(theme);
   await storage.setActiveSkin(skin);
@@ -169,6 +191,19 @@ Future<Storage> _seededStorage({
     await storage.setPets(_petState(pet, xp: petXp));
   }
   await storage.setPuzzleStars({1: 3, 2: 3, 3: 2, 4: 3, 5: 1});
+  if (_winter) {
+    // A player a fortnight into the event who has played on five of its
+    // days: five doors open, and today's is waiting for the first run.
+    await storage.setWinterCalendar(
+      WinterCalendar(
+        year: _renderDay.year,
+        opened: 5,
+        lastDay: DailyChallenge.dateKey(
+          _renderDay.subtract(const Duration(days: 1)),
+        ),
+      ),
+    );
+  }
   // Onboarding coach marks would cover the board in a screenshot.
   await storage.setOnboardingDone(true);
   return storage;
@@ -199,6 +234,11 @@ Future<void> _capture(
           locale: localeFromCode(locale),
           localizationsDelegates: L10n.localizationsDelegates,
           supportedLocales: L10n.supportedLocales,
+          // As in lib/main.dart: the winter hat while the event runs.
+          builder: (context, child) => QubbieWardrobe(
+            winterHat: _winter,
+            child: child ?? const SizedBox.shrink(),
+          ),
           home: screen,
         ),
       ),
@@ -564,7 +604,12 @@ void _playSomeRuns(GameController c) {
 /// A Wednesday. Date-based rules follow the calendar the game reads, and on a
 /// weekend the home screen shows the double-coins banner — a set rendered on a
 /// Saturday would not match one rendered on a Monday.
-final _renderDay = DateTime(2026, 3, 11);
+///
+/// The winter set renders on a Wednesday in the event, the week before
+/// Christmas: the winter look with its snow, and the event's banner on the
+/// home screen.
+DateTime get _renderDay =>
+    _winter ? DateTime(2026, 12, 16) : DateTime(2026, 3, 11);
 
 ProviderContainer _container(Storage storage) => ProviderContainer(
   overrides: [
@@ -735,14 +780,65 @@ final _shots = <_Shot>[
   ),
 ];
 
+/// The frames that change while the winter event runs. The opener and the
+/// home screen in the winter look every player has then; the gift calendar,
+/// which only exists then; and the frames with a Qubbie in them again, for
+/// the hat. Quests, achievements and the design tiles have no Qubbie and no
+/// look of the event, so the standard captures serve; the Daily frame has
+/// no place in the winter set (tool/caption_screenshots.py).
+List<_Shot> get _winterShots => [
+  const _Shot(
+    name: 'qubbie',
+    screen: GameScreen(),
+    theme: kWinterThemeId,
+    skin: 'glossy',
+    burst: 'fire',
+    pet: 'funki',
+    petXp: PetRules.stage3Xp + 40,
+    arm: _armRowClear,
+    settle: _flightPeak,
+  ),
+  // The calendar half a week in: five doors open, today's waiting.
+  const _Shot(
+    name: 'calendar',
+    screen: WinterCalendarScreen(),
+    theme: kWinterThemeId,
+  ),
+  ..._shots.where((s) => s.name == 'clear' || s.name == 'combo'),
+  const _Shot(
+    name: 'nest',
+    screen: QubbiesScreen(),
+    theme: kWinterThemeId,
+    pets: _nestState,
+  ),
+  const _Shot(
+    name: 'home',
+    screen: HomeScreen(),
+    theme: kWinterThemeId,
+    pet: 'funki',
+    petXp: PetRules.stage3Xp + 40,
+  ),
+];
+
 /// One board in one look, no text: the tiles of the design mosaic.
 typedef _Tile = ({String name, String theme, String skin, String accessory});
 
 /// Board-only captures for the design mosaic, each a real board in that
 /// look; `caption_screenshots.py` crops and tiles them. (Until 16.11.2026
 /// every skin was captured too, for a frame of its own; that frame went into
-/// the mosaic, whose numbers count the skins.)
-List<_Tile> get _tiles => _looks;
+/// the mosaic, whose numbers count the skins.) The winter set takes the
+/// mosaic as it is and adds one board, in the winter look, for the winter
+/// feature graphic (tool/feature_graphic.py --winter).
+List<_Tile> get _tiles => _winter ? _winterLooks : _looks;
+
+const List<_Tile> _winterLooks = [
+  (
+    name: 'look-xmas',
+    theme: kWinterThemeId,
+    skin: 'glossy',
+    accessory: kNoAccessoryId,
+  ),
+];
 
 /// Whole looks — theme, skin and accessory together — for the mosaic that
 /// opens the gallery. Nothing seasonal: a Halloween design is for sale in
@@ -765,9 +861,13 @@ const List<_Tile> _looks = [
 Map<String, Object> _designFacts(String locale) {
   final l10n = lookupL10n(localeFromCode(locale));
   // Counted without the seasonal designs: a number in a store image is a
-  // promise, and a Halloween design is for sale one month a year. These are
-  // the numbers the listing text gives as well (test/store_listing_test.dart).
-  final themes = kThemeCatalog.where((t) => t.saleMonth == null).toList();
+  // promise, and a Halloween design is for sale one month a year — nor the
+  // winter look, which is the winter event's to give (eventReward). These
+  // are the numbers the listing text gives as well
+  // (test/store_listing_test.dart).
+  final themes = kThemeCatalog
+      .where((t) => t.saleMonth == null && !t.eventReward)
+      .toList();
   final skins = kSkinCatalog.where((s) => s.saleMonth == null).toList();
   return {
     'counts': {
@@ -780,6 +880,8 @@ Map<String, Object> _designFacts(String locale) {
       'bursts': kBurstCatalog.length,
       'pets': kPetCatalog.length,
       'firstEggAfterRuns': PetRules.firstEggAfterRuns,
+      // The calendar frame counts its doors.
+      if (_winter) 'doors': kWinterDoors,
     },
     'themes': {for (final e in kThemeCatalog) e.id: themeName(l10n, e.id)},
     'skins': {for (final s in kSkinCatalog) s.id: skinName(l10n, s.id)},
@@ -823,7 +925,7 @@ void main() {
           const JsonEncoder.withIndent('  ').convert(_designFacts(locale)),
         );
     });
-    for (final shot in _shots) {
+    for (final shot in _winter ? _winterShots : _shots) {
       testWidgets('${shot.name} ($locale)', (tester) async {
         tester.view.physicalSize = _logicalSize * _pixelRatio;
         tester.view.devicePixelRatio = _pixelRatio;
@@ -897,7 +999,10 @@ void main() {
           child: Center(
             child: Directionality(
               textDirection: TextDirection.ltr,
-              child: QubbiePicture(species: pet.species, width: side * 0.92),
+              child: QubbieWardrobe(
+                winterHat: _winter,
+                child: QubbiePicture(species: pet.species, width: side * 0.92),
+              ),
             ),
           ),
         ),

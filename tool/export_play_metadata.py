@@ -2,6 +2,7 @@
 """Lays out every store listing the way fastlane's `supply` reads it.
 
     python3 tool/export_play_metadata.py   # -> build/play-metadata/android/<code>/
+    python3 tool/export_play_metadata.py --winter   # the winter event's images
 
 Optional. The listings can be entered by hand in the Play Console, one
 language at a time; this writes the same texts, screenshots, feature graphic
@@ -52,6 +53,13 @@ APP_LANGUAGE = {
     "pt-BR": "pt",
 }
 
+# The images: the standard set, or with --winter the winter event's set
+# (tool/caption_screenshots.py WINTER_FRAMES, tool/feature_graphic.py), which
+# stands in for it while the event runs and comes down after it
+# (ANLEITUNG.md). Texts and "What's new" are the same either way.
+IMAGES = "store-assets"
+WINTER_IMAGES = "store-assets/winter"
+
 # Further Play languages that take a hand-written listing as it is: Spain
 # reads the same Spanish. Only laid out when asked for (--with-copies), so the
 # default upload touches exactly the four listings above.
@@ -62,6 +70,7 @@ COPIES = {
 
 def main() -> int:
     rows = list(csv.DictReader(open(CSV, encoding="utf-8")))
+    images = WINTER_IMAGES if "--winter" in sys.argv[1:] else IMAGES
     if "--with-copies" in sys.argv[1:]:
         by_code = {row["language_code"]: row for row in rows}
         for target, source in COPIES.items():
@@ -73,8 +82,8 @@ def main() -> int:
         if app is None:
             print(f"{code}: no image folder mapped in APP_LANGUAGE", file=sys.stderr)
             return 1
-        shots = sorted(glob.glob(f"store-assets/{app}/screenshot-*.png"))
-        banner = f"store-assets/{app}/feature-graphic-1024x500.png"
+        shots = sorted(glob.glob(f"{images}/{app}/screenshot-*.png"))
+        banner = f"{images}/{app}/feature-graphic-1024x500.png"
         notes = NOTES.format(app)
         missing = [p for p in (banner, notes) if not os.path.exists(p)]
         if len(shots) != 8 or missing:

@@ -1,0 +1,9 @@
+feature-graphic: Um tabuleiro do Qubble em vermelho, verde e dourado, com gata, dragão e pássaro-trovão de gorro e a frase: Um mascote no seu tabuleiro.
+screenshot-1-qubbie: Um dragão vermelho de gorro voa por uma fileira de um tabuleiro vermelho, verde e dourado e a queima. Abaixo, o dragão Funki.
+screenshot-2-calendar: O calendário de presentes: doze portas com moedas e diamantes, cinco abertas, a 6 marcada Hoje e a 12 com visual e gorro.
+screenshot-3-qubbies: A tela dos Qubbies: o dragão Funki no nível 3 de gorro, o botão do gorro de inverno e os outros mascotes.
+screenshot-4-clear: Uma fileira de blocos de gelatina explode em confete num tabuleiro rosa e uma gata de gorro passa voando. Abaixo, a gata Kiki.
+screenshot-5-designs: Nove tabuleiros em nove visuais diferentes e, abaixo, os números: 11 temas, 22 skins de blocos, 6 acessórios, 6 explosões.
+screenshot-6-combo: Um tabuleiro neon no meio de um combo: estrelas saem das fileiras, em cima combo x3 e passa um pássaro-trovão de gorro.
+screenshot-7-rewards: Duas partes da tela de missões: as de hoje, com duas concluídas, e uma conquista com 100 moedas para coletar.
+screenshot-8-offline: A tela inicial no visual de inverno: o recorde, o botão Jogar com um dragão de gorro, o aviso do evento e o desafio diário.

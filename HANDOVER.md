@@ -586,6 +586,17 @@ alles so früh wie möglich" — Event ab sofort, Karte ohne Featuring.
   noch Nachschub (Weihnachts-Videos, Trailer quer — `MASTERPLAN.md` Phase 10).
   `tool/caption_screenshots.py` kennt `kWinterThemeId`, sonst starten die
   Bild-/Video-Tools nicht.
+- **Store-Bilder im Winter:** eigener Satz in `store-assets/winter/`
+  (`QUBBLE_SEASON=winter` im Generator, `--winter` in Beschriftung,
+  Feature-Grafik und Export, `images: winter` im Workflow „Play Store");
+  03.12. hochgeladen. Am 14.01.2027 20:47 (Berlin) erinnert eine geplante
+  Nachricht diese Session daran, den normalen Satz zurückzuholen
+  (`images: standard`). Die Theme-Zahl in Store-Bildern zählt `xmas` nicht
+  mit (`eventReward`), wie der Beschreibungstext.
+- **Event-Karte, Sprachen:** der Nutzer hat sie 03.12. auf Englisch
+  angelegt. Google erlaubt keine „identical or very similar" Events
+  gleichzeitig; de/es/pt gehören ins selbe Event, solange es nicht
+  eingereicht ist (`ANLEITUNG.md` 15.5).
 
 ---
 

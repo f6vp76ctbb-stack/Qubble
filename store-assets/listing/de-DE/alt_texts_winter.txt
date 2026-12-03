@@ -1,0 +1,9 @@
+feature-graphic: Ein Qubble-Brett in Rot, Grün und Gold, davor Katze, Drache und Donnervogel mit Wintermützen, daneben: Ein Haustier auf deinem Brett.
+screenshot-1-qubbie: Ein roter Drache mit Wintermütze fliegt eine Reihe auf einem Brett in Rot, Grün und Gold entlang und brennt sie ab. Darunter Funki.
+screenshot-2-calendar: Der Geschenk-Kalender: zwölf Türchen mit Münzen und Diamanten, fünf offen, Türchen 6 heute dran, hinter Türchen 12 Look und Mütze.
+screenshot-3-qubbies: Der Qubbies-Bildschirm: der Drache Funki auf Level 3 mit Wintermütze, der Schalter für die Mütze und die anderen Haustiere.
+screenshot-4-clear: Eine Reihe Gelee-Blöcke zerplatzt auf einem rosa Brett zu Konfetti, eine Katze mit Wintermütze fliegt hindurch. Darunter Kiki.
+screenshot-5-designs: Neun Bretter in neun verschiedenen Looks, darunter die Zahlen: 11 Themes, 22 Block-Skins, 6 Zubehörteile, 6 Explosionen.
+screenshot-6-combo: Ein Neon-Brett mitten in einer Combo: Sterne sprühen aus den Reihen, oben Combo x3, ein Donnervogel mit Mütze fliegt vorbei.
+screenshot-7-rewards: Zwei Ausschnitte aus den Quests: die Tagesquests mit zwei Häkchen und ein Erfolg mit 100 Münzen zum Abholen.
+screenshot-8-offline: Der Startbildschirm im Winterlook: Bestwert, der Spielen-Knopf mit einem Drachen mit Mütze, das Winter-Banner und die Challenge.

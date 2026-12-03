@@ -4,6 +4,11 @@
     flutter test tool/generate_screenshots.dart   # writes store-assets/raw/<locale>/
     python3 tool/caption_screenshots.py           # writes store-assets/<locale>/
 
+The winter event's set (WINTER_FRAMES), from the captures the generator
+writes with QUBBLE_SEASON=winter:
+
+    python3 tool/caption_screenshots.py --winter  # writes store-assets/winter/<locale>/
+
 Four languages, the ones whose store listing is kept by hand (owner,
 09.11.2026): English, German, Spanish, Portuguese. Every other store language
 is translated by the Play Console and shows the English pictures.
@@ -58,6 +63,29 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 RAW_DIR = "store-assets/raw"
 OUT_DIR = "store-assets"
 PLATE_DIR = "store-assets/plates"
+
+# Where the captures are read from, first match wins. The winter set
+# (use_winter) renders only the frames that change for the event and takes
+# every other capture — the design tiles, quests and achievements — from the
+# standard set.
+_RAW_DIRS = [RAW_DIR]
+
+
+def use_winter() -> None:
+    """Switch to the winter event's set: its own captures first, the
+    finished frames to store-assets/winter/<locale>/."""
+    global OUT_DIR
+    _RAW_DIRS[:] = ["store-assets/raw-winter", RAW_DIR]
+    OUT_DIR = "store-assets/winter"
+
+
+def raw_path(locale: str, name: str) -> str:
+    """A capture of [locale], from the first set that has it."""
+    for base in _RAW_DIRS:
+        path = os.path.join(base, locale, name)
+        if os.path.exists(path):
+            return path
+    return os.path.join(_RAW_DIRS[0], locale, name)
 FONT = "assets/fonts/Nunito.ttf"
 
 # Play Store phone screenshot: 9:16, 1080 px on the short edge.
@@ -119,6 +147,39 @@ FRAMES = [
     ("7-daily", "hero", "glacier", "daily", True),
     ("8-offline", "screen", "classic", "home", False),
 ]
+
+# The winter event's set (01.12.–14.01., lib/game/winter_event.dart), up in
+# the store while the event runs and down after it (ANLEITUNG.md): Google
+# asks that "Time-bound content (like holiday-specific updates) should be
+# swapped in and out in a timely manner" (preview-assets page, read
+# 03.12.2026). Every player sees the app this way then — the winter look,
+# the winter hat on every Qubbie, the gift calendar — so this is the app as
+# it is, not a promise. No caption names a date: the same page asks to
+# "avoid time-sensitive tagline".
+#
+# What changes: the opener and the home screen in the winter look, the gift
+# calendar second — real UI, as Google wants in the first three — and the
+# hats wherever a Qubbie is. The Daily frame makes room for the calendar,
+# which is the reason to come back while the event runs. Every other frame
+# is the standard one, with the standard caption: the last field names the
+# frame whose caption, crop and Qubbie it takes.
+WINTER_FRAMES = [
+    ("1-qubbie", "hero", "xmas", "qubbie", False, "1-qubbie"),
+    ("2-calendar", "screen", "xmas", "calendar", False, "2-calendar"),
+    ("3-qubbies", "screen", "xmas", "nest", False, "3-qubbies"),
+    ("4-clear", "hero", "candy", "clear", False, "2-clear"),
+    ("5-designs", "mosaic", "sunset", None, False, "4-designs"),
+    ("6-combo", "hero", "neon", "combo", True, "5-combo"),
+    ("7-rewards", "duo", "sunset", None, False, "6-rewards"),
+    ("8-offline", "screen", "xmas", "home", False, "8-offline"),
+]
+
+# The winter look's block colour is snow white, the colour of the captions;
+# its gold (theme.dart, `fever`) carries the accent instead. The light
+# behind the board is the calendar's ice blue (winter_calendar_screen.dart):
+# gold there turned the night sky brown.
+ACCENT = {"xmas": (0xFF, 0xC9, 0x4D)}
+PLATE_GLOW = {"xmas": (0x8F, 0xD3, 0xFF)}
 
 # Top of the header band, in capture pixels: below the coin chip, above SCORE.
 HEADER_TOP = 125
@@ -216,12 +277,26 @@ CAPTIONS = {
     },
 }
 
+# The one frame only the winter set has. "{doors}" is the calendar's door
+# count (kWinterDoors), and every door holds a gift (kWinterGifts). The first
+# finished run of a day opens the next door — a day without a run loses
+# nothing, so the line says what opens a door, not that every day must be
+# played.
+WINTER_CAPTIONS = {
+    "en": {"2-calendar": ("{doors} doors,\n{doors} gifts", "One run a day opens the next door")},
+    "de": {"2-calendar": ("{doors} Türchen,\n{doors} Geschenke", "Eine Runde am Tag öffnet das nächste Türchen")},
+    "es": {"2-calendar": ("{doors} puertas,\n{doors} regalos", "Una partida al día abre la siguiente puerta")},
+    "pt": {"2-calendar": ("{doors} portas,\n{doors} presentes", "Uma partida por dia abre a próxima porta")},
+}
+
 # The numbers the captions were written for. They come from the catalogs
 # (designs.json); when one changes, a number word next to it may have to
 # change with it ("1 Qubbie" is not "1 Qubbies"), so the build stops until
 # the captions have been read again.
 WRITTEN_FOR = {"themes": 11, "skins": 22, "animated": 11, "accessories": 6,
                "bursts": 6, "pets": 9, "firstEggAfterRuns": 3}
+# The winter set counts the calendar's doors as well.
+WINTER_WRITTEN_FOR = {**WRITTEN_FOR, "doors": 12}
 
 
 def text_length(draw, text: str, font) -> float:
@@ -264,7 +339,7 @@ def _mix(a, b, t):
     return tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
 
-def plate(stem: str, theme: str) -> Image.Image:
+def plate(stem: str, theme: str, accent=None) -> Image.Image:
     """The background behind everything.
 
     A picture at `store-assets/plates/<stem>.png` wins; otherwise build one
@@ -277,7 +352,8 @@ def plate(stem: str, theme: str) -> Image.Image:
         img = Image.open(external).convert("RGB")
         return img.resize((W, H), Image.LANCZOS) if img.size != (W, H) else img
 
-    base, accent = PALETTE[theme]
+    base, placed = PALETTE[theme]
+    accent = PLATE_GLOW.get(theme, accent or placed)
     top = _mix(base, (0, 0, 0), 0.35)
     bottom = _mix(base, (255, 255, 255), 0.06)
     column = Image.new("RGB", (1, H))
@@ -298,7 +374,7 @@ def plate(stem: str, theme: str) -> Image.Image:
 
 def board_rect(locale: str, stem: str) -> tuple[int, int, int, int] | None:
     """The board's pixel rect, as measured by the generator."""
-    path = os.path.join(RAW_DIR, locale, f"{stem}.json")
+    path = raw_path(locale, f"{stem}.json")
     if not os.path.exists(path):
         return None
     r = json.load(open(path))
@@ -446,7 +522,7 @@ def place_y(top: int, floor: int, height: int) -> int:
 
 def portrait(pet_id: str) -> Image.Image:
     """A Qubbie drawn by the app, cut to its own outline."""
-    path = os.path.join(RAW_DIR, "en", f"pet-{pet_id}.png")
+    path = raw_path("en", f"pet-{pet_id}.png")
     if not os.path.exists(path):
         sys.exit(f"missing portrait {path} — run tool/generate_screenshots.dart")
     img = Image.open(path).convert("RGBA")
@@ -605,7 +681,7 @@ def mosaic(canvas, tiles, facts, accent, headline, subline):
 
 def design_facts(locale: str) -> dict:
     """Counts and app names, as the generator wrote them for [locale]."""
-    return json.load(open(os.path.join(RAW_DIR, locale, "designs.json"),
+    return json.load(open(raw_path(locale, "designs.json"),
                           encoding="utf-8"))
 
 
@@ -619,8 +695,12 @@ def _fill(text: str, facts: dict) -> str:
 
 
 def frame_captions(locale: str, facts: dict) -> dict[str, tuple[str, str]]:
-    """Headline and subline of every frame in FRAMES, filled in."""
+    """Headline and subline of every frame in FRAMES and WINTER_FRAMES,
+    filled in. The winter captions count the calendar's doors, which only
+    the winter set's facts carry."""
     captions = dict(CAPTIONS[locale])
+    if "doors" in facts["counts"]:
+        captions.update(WINTER_CAPTIONS[locale])
     # Frame 2 names the look it shows, in the app's own words.
     look = " · ".join(
         f"{{{kind}:{CLEAR_LOOK[kind]}}}" for kind in ("theme", "skin", "burst")
@@ -633,30 +713,33 @@ def frame_captions(locale: str, facts: dict) -> dict[str, tuple[str, str]]:
 
 def tile(stem: str) -> Image.Image:
     """A board-only capture, cropped to the board."""
-    path = os.path.join(RAW_DIR, "en", f"{stem}.png")
+    path = raw_path("en", f"{stem}.png")
     if not os.path.exists(path):
         sys.exit(f"missing design tile {path} — run tool/generate_screenshots.dart")
     img = Image.open(path).convert("RGB")
     return crop_board(img, board_rect("en", stem), pad_ratio=0.02)
 
 
-def build(locale: str) -> int:
-    raw = os.path.join(RAW_DIR, locale)
+def build(locale: str, winter: bool = False) -> int:
+    raw = os.path.join(_RAW_DIRS[0], locale)
     if not os.path.isdir(raw):
         print(f"skipping {locale}: no captures in {raw}")
         return 0
     facts = design_facts(locale)
-    if facts["counts"] != WRITTEN_FOR:
+    written_for = WINTER_WRITTEN_FOR if winter else WRITTEN_FOR
+    if facts["counts"] != written_for:
         sys.exit(f"the catalogs now have {facts['counts']}, the captions were "
-                 f"written for {WRITTEN_FOR}: read every CAPTIONS line whose "
+                 f"written for {written_for}: read every CAPTIONS line whose "
                  "wording depends on a number, then update WRITTEN_FOR")
     captions = frame_captions(locale, facts)
+    frames = (WINTER_FRAMES if winter
+              else [(*frame, frame[0]) for frame in FRAMES])
 
     made = 0
-    for stem, layout, theme, source, header in FRAMES:
-        headline, subline = captions[stem]
-        _, accent = PALETTE[theme]
-        canvas = plate(stem, theme).convert("RGBA")
+    for stem, layout, theme, source, header, key in frames:
+        headline, subline = captions[key]
+        accent = ACCENT.get(theme, PALETTE[theme][1])
+        canvas = plate(key, theme, accent).convert("RGBA")
         _TEXT_BOXES.clear()
 
         if layout == "mosaic":
@@ -664,15 +747,15 @@ def build(locale: str) -> int:
                             headline, subline)
         elif layout == "duo":
             pieces = []
-            for source, box in DUO[stem]:
-                path = os.path.join(raw, f"{source}.png")
+            for source, box in DUO[key]:
+                path = raw_path(locale, f"{source}.png")
                 if not os.path.exists(path):
                     print(f"  ! missing capture {path}", file=sys.stderr)
                     return 1
                 pieces.append(Image.open(path).convert("RGB").crop(box))
             canvas = duo(canvas, pieces, accent, headline, subline)
         else:
-            path = os.path.join(raw, f"{source}.png")
+            path = raw_path(locale, f"{source}.png")
             if not os.path.exists(path):
                 print(f"  ! missing capture {path}", file=sys.stderr)
                 return 1
@@ -682,7 +765,7 @@ def build(locale: str) -> int:
                 if rect is None:
                     print(f"  ! no board rect for {source}", file=sys.stderr)
                     return 1
-                pet = MASCOT.get(stem)
+                pet = MASCOT.get(key)
                 canvas = hero(
                     canvas, capture, rect, accent, headline, subline, header,
                     mascot=None if pet is None else (
@@ -706,18 +789,25 @@ def build(locale: str) -> int:
 
 
 def main() -> int:
-    if not os.path.isdir(RAW_DIR):
-        print(
-            f"{RAW_DIR} is missing — run "
-            "`flutter test tool/generate_screenshots.dart` first.",
-            file=sys.stderr,
-        )
-        return 1
+    args = sys.argv[1:]
+    winter = "--winter" in args
+    if winter:
+        args.remove("--winter")
+        use_winter()
+    for base in _RAW_DIRS:
+        if not os.path.isdir(base):
+            season = "QUBBLE_SEASON=winter " if "winter" in base else ""
+            print(
+                f"{base} is missing — run "
+                f"`{season}flutter test tool/generate_screenshots.dart` first.",
+                file=sys.stderr,
+            )
+            return 1
     # `python3 tool/caption_screenshots.py es` frames only that locale.
-    wanted = sys.argv[1:] or list(CAPTIONS)
+    wanted = args or list(CAPTIONS)
     for locale in wanted:
-        print(f"\nFraming {locale} screenshots …")
-        if build(locale):
+        print(f"\nFraming {locale} screenshots{' (winter)' if winter else ''} …")
+        if build(locale, winter):
             return 1
     return 0
 

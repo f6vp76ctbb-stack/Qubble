@@ -47,6 +47,15 @@ on:
           - texts
           - images
         default: both
+      images:
+        description: >-
+          Listing images: the standard set, or the winter event's set
+          (store-assets/winter/, only while the event runs — ANLEITUNG.md)
+        type: choice
+        options:
+          - standard
+          - winter
+        default: standard
       spain:
         description: 'Listing: also send the Spanish texts and images to Spanish (Spain)'
         type: boolean
@@ -147,12 +156,12 @@ jobs:
           env.ACTION != 'check-rollout' && env.ACTION != 'rollout'
         env:
           SPAIN: ${{ inputs.spain }}
+          IMAGES: ${{ inputs.images }}
         run: |
-          if [ "$SPAIN" = "true" ]; then
-            python3 tool/export_play_metadata.py --with-copies
-          else
-            python3 tool/export_play_metadata.py
-          fi
+          ARGS=()
+          if [ "$SPAIN" = "true" ]; then ARGS+=(--with-copies); fi
+          if [ "$IMAGES" = "winter" ]; then ARGS+=(--winter); fi
+          python3 tool/export_play_metadata.py "${ARGS[@]}"
 
       - name: Listing
         if: >-

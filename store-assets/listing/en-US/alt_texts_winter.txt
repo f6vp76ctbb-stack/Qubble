@@ -1,0 +1,9 @@
+feature-graphic: A Qubble board in red, green and gold, a cat, a dragon and a thunderbird in winter hats before it, beside: A pet on your board.
+screenshot-1-qubbie: A red dragon in a winter hat flies along a row of a red, green and gold board and burns it away. Below the board stands Funki.
+screenshot-2-calendar: The gift calendar: twelve doors with coins and diamonds, five open, door 6 marked Today, door 12 keeps the look and the hat.
+screenshot-3-qubbies: The Qubbies screen: the dragon Funki at level 3 in a winter hat, the winter hat switch, and the other pets in hats.
+screenshot-4-clear: A row of jelly blocks bursts into confetti on a pink board while a mint cat in a winter hat flies through it. Below it, Kiki.
+screenshot-5-designs: Nine boards in nine different looks, with the counts below: 11 themes, 22 block skins, 6 accessories, 6 explosions.
+screenshot-6-combo: A neon board in the middle of a combo: stars burst from the cleared lines, combo x3 above, a thunderbird in a winter hat flies by.
+screenshot-7-rewards: Two parts of the Quests screen: today's quests with two ticked off, and an achievement with 100 coins ready to collect.
+screenshot-8-offline: The home screen in the winter look: best score, the Play button with a dragon in a hat, the winter event banner and the Daily.

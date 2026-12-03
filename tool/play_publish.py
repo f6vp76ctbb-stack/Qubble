@@ -35,7 +35,8 @@ What it does, and what it deliberately does not:
   gets that text — and nothing else. A language without the file, or one the
   store does not have, is left as it is.
 * Images of a kind are replaced together (all phone screenshots, the feature
-  graphic). The icon is never uploaded from here.
+  graphic, and each tablet size's screenshots where the export has them —
+  tool/tablet_screenshots.py). The icon is never uploaded from here.
 * `--clear-other-images` is the one exception to "never touched": it removes
   the phone screenshots and the feature graphic of every *other* language, so
   that those show the default language's pictures instead of the ones typed
@@ -76,6 +77,12 @@ METADATA = "build/play-metadata/android"
 # test/release_notes_test.dart).
 LIMITS = {"title": 30, "short_description": 80, "full_description": 4000}
 NOTES_LIMIT = 500
+# The tablet slots, named as the API's imageType values (discovery document,
+# revision 20261026). Google, for "Chromebook and tablets": "a minimum of 4
+# screenshots"; for each device type, "up to 8" (Play Console Help 9866151,
+# read 03.12.2026). Chromebook screenshots have no imageType: those, if any,
+# go in by hand.
+TABLET_TYPES = ("sevenInchScreenshots", "tenInchScreenshots")
 AI_STATES = {
     "not-ai": "aiGeneratedStateNotAiGenerated",
     "ai": "aiGeneratedStateAiGeneratedDeveloperAttested",
@@ -157,8 +164,21 @@ def local_listings() -> dict[str, dict]:
         if not 0 < len(notes) <= NOTES_LIMIT:
             sys.exit(f"{code} release notes: {len(notes)} characters, "
                      f"allowed 1 to {NOTES_LIMIT}")
+        # Optional: a listing without tablet screenshots keeps whatever the
+        # store has in those slots.
+        tablets = {}
+        for image_type in TABLET_TYPES:
+            files = sorted(
+                glob.glob(os.path.join(folder, "images", image_type, "*.png")),
+                key=lambda p: int(os.path.splitext(os.path.basename(p))[0]),
+            )
+            if files and not 4 <= len(files) <= 8:
+                sys.exit(f"{code} {image_type}: {len(files)} screenshots "
+                         "(4 to 8 allowed)")
+            if files:
+                tablets[image_type] = files
         listings[code] = {"texts": texts, "shots": shots, "banner": banner,
-                          "notes": notes}
+                          "tablets": tablets, "notes": notes}
     if not listings:
         sys.exit(f"{METADATA} holds no listing")
     return listings
@@ -218,6 +238,7 @@ def cmd_listing(service, args) -> int:
             for image_type, files in (
                 ("phoneScreenshots", listing["shots"]),
                 ("featureGraphic", [listing["banner"]]),
+                *listing["tablets"].items(),
             ):
                 edits.images().deleteall(
                     packageName=PACKAGE, editId=edit_id, language=code,
@@ -460,15 +481,24 @@ def selftest() -> int:
                      "wb").write(png)
             open(os.path.join(base, "images", "featureGraphic.png"), "wb").write(png)
             open(os.path.join(base, "changelogs", "default.txt"), "w").write("notes")
+            if code == "en-US":
+                for image_type in TABLET_TYPES:
+                    os.makedirs(os.path.join(base, "images", image_type))
+                    for i in (1, 2, 3, 4):
+                        open(os.path.join(base, "images", image_type, f"{i}.png"),
+                             "wb").write(png)
         bundle = os.path.join(tmp, "app.aab")
         open(bundle, "wb").write(b"aab")
 
         parser = arguments()
         # listing: en-US exists (patch), xx-NEW does not (update); fr-FR is
-        # in the store but not sent, and loses its two kinds of images.
-        per_language = [{}, {}, {}, {}, {}, {}]  # texts, deleteall+2, deleteall+1
+        # in the store but not sent, and loses its two kinds of images. Only
+        # en-US has tablet screenshots, so only en-US's tablet slots change.
+        per_language = [{}] * 6  # texts, deleteall+2, deleteall+1
+        tablets = [{}] * 10  # deleteall+4, twice
         store = {"listings": [{"language": "en-US"}, {"language": "fr-FR"}]}
-        answers = [{"id": "e1"}, store] + per_language * 2 + [{}, {}] + [{}, {}]
+        answers = ([{"id": "e1"}, store] + per_language + tablets + per_language
+                   + [{}, {}] + [{}, {}])
         cmd_listing(service(answers),
                     parser.parse_args(["listing", "--clear-other-images"]))
         expected = (
@@ -480,7 +510,11 @@ def selftest() -> int:
                                   ("POST", "/phoneScreenshots"),
                                   ("POST", "/phoneScreenshots"),
                                   ("DELETE", "/featureGraphic"),
-                                  ("POST", "/featureGraphic"))]
+                                  ("POST", "/featureGraphic"))
+                                 + (tuple((verb, f"/{kind}")
+                                          for kind in TABLET_TYPES
+                                          for verb in ("DELETE",) + ("POST",) * 4)
+                                    if code == "en-US" else ())]
             + ["DELETE applications/com.thinkube.qubble/edits/e1/listings/fr-FR/phoneScreenshots",
                "DELETE applications/com.thinkube.qubble/edits/e1/listings/fr-FR/featureGraphic",
                "POST applications/com.thinkube.qubble/edits/e1:validate",

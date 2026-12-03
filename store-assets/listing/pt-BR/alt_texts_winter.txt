@@ -7,3 +7,11 @@ screenshot-5-designs: Nove tabuleiros em nove visuais diferentes e, abaixo, os n
 screenshot-6-combo: Um tabuleiro neon no meio de um combo: estrelas saem das fileiras, em cima combo x3 e passa um pássaro-trovão de gorro.
 screenshot-7-rewards: Duas partes da tela de missões: as de hoje, com duas concluídas, e uma conquista com 100 moedas para coletar.
 screenshot-8-offline: A tela inicial no visual de inverno: o recorde, o botão Jogar com um dragão de gorro, o aviso do evento e o desafio diário.
+tablet-1-qubbie: Um dragão vermelho de gorro voa por uma fileira de um tabuleiro vermelho, verde e dourado e a queima; abaixo, as próximas peças.
+tablet-2-calendar: O calendário de presentes: doze portas com moedas e diamantes, cinco abertas, a 6 marcada Hoje e a 12 com visual e gorro.
+tablet-3-nest: A tela dos Qubbies: o dragão Funki no nível 3 de gorro, o botão do gorro de inverno e os outros mascotes.
+tablet-4-clear: Uma fileira de blocos de gelatina explode em confete num tabuleiro rosa e uma gata verde-menta de gorro passa voando.
+tablet-5-combo: Um tabuleiro neon no meio de um combo: estrelas saem das fileiras, em cima combo x3 e passa um pássaro-trovão de gorro.
+tablet-6-quests: As missões: diárias, semanais e mensais, com barras de progresso e moedas de prêmio; duas das três de hoje concluídas.
+tablet-7-achievements: As conquistas: 16 de 40 desbloqueadas e uma lista com barras de progresso e prêmios prontos para coletar.
+tablet-8-home: A tela inicial no visual de inverno: o recorde, o botão Jogar com um dragão de gorro, o aviso do evento e o desafio diário.

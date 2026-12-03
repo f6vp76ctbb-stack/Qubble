@@ -12,11 +12,15 @@ Play Developer API in one go:
     <code>/title.txt, short_description.txt, full_description.txt
     <code>/images/featureGraphic.png
     <code>/images/phoneScreenshots/1.png … 8.png   (shown in filename order)
+    <code>/images/sevenInchScreenshots/1.png …     (tablets, where there are any)
+    <code>/images/tenInchScreenshots/1.png …
     <code>/changelogs/default.txt
 
 Field and folder names are fastlane's own (supply/lib/supply.rb:
 AVAILABLE_METADATA_FIELDS, IMAGES_TYPES, SCREENSHOT_TYPES, and the
-changelogs/default.txt fallback in its docs).
+changelogs/default.txt fallback in its docs). The two tablet folders are named
+after the API's imageType values (androidpublisher v3 discovery document,
+revision 20261026), which is what tool/play_publish.py sends.
 
 The language codes are the ones in store-assets/store-listing.csv. They are
 the usual Play codes but have not been checked against the console; the API
@@ -60,6 +64,12 @@ APP_LANGUAGE = {
 IMAGES = "store-assets"
 WINTER_IMAGES = "store-assets/winter"
 
+# The tablet screenshots (tool/tablet_screenshots.py): file prefix -> slot.
+TABLET_SLOTS = {
+    "tablet-7-": "sevenInchScreenshots",
+    "tablet-10-": "tenInchScreenshots",
+}
+
 # Further Play languages that take a hand-written listing as it is: Spain
 # reads the same Spanish. Only laid out when asked for (--with-copies), so the
 # default upload touches exactly the four listings above.
@@ -100,6 +110,21 @@ def main() -> int:
         for i, shot in enumerate(shots, start=1):
             shutil.copy(shot, os.path.join(base, "images", "phoneScreenshots", f"{i}.png"))
         shutil.copy(notes, os.path.join(base, "changelogs", "default.txt"))
+        for prefix, slot in TABLET_SLOTS.items():
+            tablets = sorted(
+                glob.glob(f"{images}/{app}/{prefix}*.png"),
+                key=lambda p: int(os.path.basename(p)[len(prefix):].split("-")[0]),
+            )
+            if not tablets:
+                continue
+            # Google, for "Chromebook and tablets": "a minimum of 4
+            # screenshots"; up to 8 per device type.
+            if not 4 <= len(tablets) <= 8:
+                print(f"{code}: {len(tablets)} {slot}, 4 to 8 allowed", file=sys.stderr)
+                return 1
+            os.makedirs(os.path.join(base, "images", slot))
+            for i, shot in enumerate(tablets, start=1):
+                shutil.copy(shot, os.path.join(base, "images", slot, f"{i}.png"))
         print(f"  ✓ {base}")
     return 0
 

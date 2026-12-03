@@ -7,3 +7,11 @@ screenshot-5-designs: Nine boards in nine different looks, with the counts below
 screenshot-6-combo: A neon board in the middle of a combo: stars burst from the cleared lines, combo x3 above, a thunderbird in a winter hat flies by.
 screenshot-7-rewards: Two parts of the Quests screen: today's quests with two ticked off, and an achievement with 100 coins ready to collect.
 screenshot-8-offline: The home screen in the winter look: best score, the Play button with a dragon in a hat, the winter event banner and the Daily.
+tablet-1-qubbie: A red dragon in a winter hat flies along a row of a red, green and gold board and burns it away; the next pieces wait below.
+tablet-2-calendar: The gift calendar: twelve doors with coins and diamonds, five open, door 6 marked Today, door 12 keeps the look and the hat.
+tablet-3-nest: The Qubbies screen: the dragon Funki at level 3 in a winter hat, the winter hat switch, and the other pets in hats.
+tablet-4-clear: A row of jelly blocks bursts into confetti on a pink board while a mint cat in a winter hat flies through it.
+tablet-5-combo: A neon board in the middle of a combo: stars burst from the cleared lines, combo x3 above, a thunderbird in a winter hat flies by.
+tablet-6-quests: The Quests screen: daily, weekly and monthly quests with progress bars and coin rewards, two of today's three ticked off.
+tablet-7-achievements: The Achievements tab: 16 of 40 unlocked, and a list of them with progress bars and rewards ready to collect.
+tablet-8-home: The home screen in the winter look: best score, the Play button with a dragon in a hat, the winter event banner and the Daily.

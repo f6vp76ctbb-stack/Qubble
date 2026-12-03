@@ -1128,8 +1128,18 @@ es zulässt, dafür ohne Featuring.
       (`store-assets/winter/`, `QUBBLE_SEASON=winter`, `--winter`): Kalender
       als Bild 2, Mützen, Winterlook; 03.12. hochgeladen, KI-Angabe „nicht
       KI-generiert"
-- [ ] 14.01.2027 abends: normale Store-Bilder zurück (eingeplant;
-      `ANLEITUNG.md` 15.9)
+- [x] Tablet-Screenshots 7 und 10 Zoll, je 8, Winter- und normaler Satz,
+      en/de/es/pt (`tool/tablet_screenshots.py`, `QUBBLE_DEVICE=tablet7|tablet10`):
+      echte Bildschirme hochkant ohne Bildzeile (Google: „Exclude additional
+      text …"). Entscheidung Nutzer 03.12. („Bilder für alle Varianten also
+      tablets etc"), hebt „keine Tablet-Screenshots vorerst" (02.10.) auf.
+      03.12. hochgeladen (Winter-Satz) in alle fünf Einträge, auch es-ES, das
+      bis dahin die normalen Handy-Bilder hatte; ersetzt alte, von Hand
+      hochgeladene Tablet-Bilder (en-US hatte 2 × 7 Zoll, Google: mindestens 4).
+      Chromebook und Foldables hat die API nicht — nur von Hand
+      (`ANLEITUNG.md` 15.10)
+- [ ] 14.01.2027 abends: normale Store-Bilder zurück, Tablets und es-ES
+      eingeschlossen (eingeplant; `ANLEITUNG.md` 15.9)
 - [ ] Vorschauvideo in allen vier Store-Einträgen: en-US hat eins, de/es/pt
       nicht (03.12. per API gelesen); die Links der 16.11.-Videos liegen in
       `store-assets/listing/<code>/video.txt`, `tool/play_publish.py videos`

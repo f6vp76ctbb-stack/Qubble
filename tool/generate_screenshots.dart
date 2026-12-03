@@ -14,6 +14,10 @@
 /// `QUBBLE_SEASON=winter` renders the winter event's frames instead, into
 /// `store-assets/raw-winter/` (see [_winter]).
 ///
+/// `QUBBLE_DEVICE=tablet7` or `tablet10` renders the same screens for Play's
+/// tablet slots, into `build/screenshots/`; `tool/tablet_screenshots.py`
+/// puts them in order (see [_tablet]).
+///
 /// Boards, moves, scores and Qubbies are seeded, so re-running produces the
 /// same pictures — down to the sparks: the app scatters its particles (fever
 /// bar, fire, confetti) at random, and those few pixels differ from run to
@@ -68,13 +72,43 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// the event runs and comes down after it (ANLEITUNG.md).
 final bool _winter = Platform.environment['QUBBLE_SEASON'] == 'winter';
 
-/// One directory per locale. English is the primary store listing.
-String _outDir(String locale) =>
-    _winter ? 'store-assets/raw-winter/$locale' : 'store-assets/raw/$locale';
+/// `QUBBLE_DEVICE=tablet7` or `tablet10` renders the frames for Play's
+/// large-screen slots, the 7- and the 10-inch tablet, instead of the phone's.
+/// Google, for "Chromebook and tablets" (preview-assets page, read
+/// 03.12.2026): "a minimum of 4 screenshots", "between 1,080 and 7,680px",
+/// "a 16:9 aspect ratio for landscape and a 9:16 aspect ratio for portrait",
+/// and "Exclude additional text that is not part of your core app
+/// experience" — so the tablet frames are the screens as they are, with no
+/// caption (`tool/tablet_screenshots.py` only orders and flattens
+/// them). Upright: the portrait lock holds on tablets up to Android 15, and
+/// from Android 16 on it is ignored there
+/// (test/widget/adaptive_layout_test.dart), so upright is the one view every
+/// tablet can show.
+final String _device = Platform.environment['QUBBLE_DEVICE'] ?? 'phone';
+final bool _tablet = _device != 'phone';
 
-/// Portrait phone at 3× — Play wants at least 1080 px on the short edge.
-const Size _logicalSize = Size(360, 640);
-const double _pixelRatio = 3;
+/// One directory per locale. English is the primary store listing. The
+/// tablet frames are final as rendered and are kept only as
+/// `tool/tablet_screenshots.py` writes them, not raw.
+String _outDir(String locale) => _tablet
+    ? 'build/screenshots/$_device${_winter ? '-winter' : ''}/$locale'
+    : _winter
+    ? 'store-assets/raw-winter/$locale'
+    : 'store-assets/raw/$locale';
+
+/// Every device at 1080 × 1920 pixels, 9:16 — Play wants at least 1080 px on
+/// the short edge, for the phone and the large screens alike. What differs is
+/// the width the app lays out for: 360 dp on the phone, a 7-inch tablet's
+/// 600 dp, a 10-inch tablet's 800 dp.
+const Size _physicalSize = Size(1080, 1920);
+final double _pixelRatio = switch (_device) {
+  'phone' => 3,
+  'tablet7' => 1.8,
+  'tablet10' => 1.35,
+  _ => throw ArgumentError(
+    'QUBBLE_DEVICE=$_device: phone, tablet7 or tablet10',
+  ),
+};
 
 Future<void> _loadFont(String family, String path) async {
   final bytes = File(path).readAsBytesSync();
@@ -918,16 +952,19 @@ void main() {
   // which only completes reliably before the test mounts its first widget —
   // so each capture gets a test of its own rather than sharing a binding.
   for (final locale in locales) {
-    test('design facts ($locale)', () {
-      File('${_outDir(locale)}/designs.json')
-        ..createSync(recursive: true)
-        ..writeAsStringSync(
-          const JsonEncoder.withIndent('  ').convert(_designFacts(locale)),
-        );
-    });
+    // The captions' numbers and names; the tablet frames have no caption.
+    if (!_tablet) {
+      test('design facts ($locale)', () {
+        File('${_outDir(locale)}/designs.json')
+          ..createSync(recursive: true)
+          ..writeAsStringSync(
+            const JsonEncoder.withIndent('  ').convert(_designFacts(locale)),
+          );
+      });
+    }
     for (final shot in _winter ? _winterShots : _shots) {
       testWidgets('${shot.name} ($locale)', (tester) async {
-        tester.view.physicalSize = _logicalSize * _pixelRatio;
+        tester.view.physicalSize = _physicalSize;
         tester.view.devicePixelRatio = _pixelRatio;
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
@@ -982,6 +1019,10 @@ void main() {
     }
   }
 
+  // Everything below goes into the phone set's captions, the design mosaic
+  // and the feature graphic, none of which the tablet set has.
+  if (_tablet) return;
+
   // The Qubbies, one portrait each, fully grown: the figure that stands
   // under the board in the first two frames and the three on the feature
   // graphic. Drawn by the app's own painter, on nothing.
@@ -1027,7 +1068,7 @@ void main() {
   // The design tiles: English only, since the board carries no text.
   for (final tile in _tiles) {
     testWidgets(tile.name, (tester) async {
-      tester.view.physicalSize = _logicalSize * _pixelRatio;
+      tester.view.physicalSize = _physicalSize;
       tester.view.devicePixelRatio = _pixelRatio;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);

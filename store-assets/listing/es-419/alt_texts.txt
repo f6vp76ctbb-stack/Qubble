@@ -7,3 +7,11 @@ screenshot-5-combo: Un tablero neón en plena combo: saltan estrellas de las fil
 screenshot-6-rewards: Dos partes de la pantalla de misiones: las de hoy, con dos completadas, y un logro con 100 monedas para recoger.
 screenshot-7-daily: El desafío diario en un tablero azul hielo, con la puntuación y el récord arriba; un pingüino posado en el borde del tablero.
 screenshot-8-offline: La pantalla de inicio: el récord, el botón Jugar con un dragón encima, el desafío diario y los demás modos.
+tablet-1-qubbie: Un dragón rojo recorre volando una fila de bloques en un tablero de 8×8 y la quema; arriba la puntuación y el récord, abajo las piezas.
+tablet-2-clear: Una fila de bloques de gelatina estalla en confeti en un tablero rosa mientras una gata menta la atraviesa; abajo, las piezas.
+tablet-3-nest: La pantalla de Qubbies: el dragón Funki en nivel 3, un huevo con 9 de 15 filas y tarjetas de las demás mascotas.
+tablet-4-combo: Un tablero neón en plena combo: saltan estrellas de las filas, arriba pone combo x3 y pasa volando un ave del trueno amarilla.
+tablet-5-quests: Las misiones: diarias, semanales y mensuales, con barras de progreso y monedas de premio; dos de las tres de hoy completadas.
+tablet-6-achievements: Los logros: 16 de 40 desbloqueados y una lista con barras de progreso y premios listos para recoger.
+tablet-7-daily: El desafío diario en un tablero azul hielo, con la puntuación y el récord arriba; un pingüino posado en el borde del tablero.
+tablet-8-home: La pantalla de inicio: el récord, el botón Jugar con un dragón encima, el desafío diario y los demás modos.

@@ -7,3 +7,11 @@ screenshot-5-designs: Neun Bretter in neun verschiedenen Looks, darunter die Zah
 screenshot-6-combo: Ein Neon-Brett mitten in einer Combo: Sterne sprühen aus den Reihen, oben Combo x3, ein Donnervogel mit Mütze fliegt vorbei.
 screenshot-7-rewards: Zwei Ausschnitte aus den Quests: die Tagesquests mit zwei Häkchen und ein Erfolg mit 100 Münzen zum Abholen.
 screenshot-8-offline: Der Startbildschirm im Winterlook: Bestwert, der Spielen-Knopf mit einem Drachen mit Mütze, das Winter-Banner und die Challenge.
+tablet-1-qubbie: Ein roter Drache mit Wintermütze fliegt eine Reihe auf einem Brett in Rot, Grün und Gold entlang und brennt sie ab; unten die Teile.
+tablet-2-calendar: Der Geschenk-Kalender: zwölf Türchen mit Münzen und Diamanten, fünf offen, Türchen 6 heute dran, hinter Türchen 12 Look und Mütze.
+tablet-3-nest: Der Qubbies-Bildschirm: der Drache Funki auf Level 3 mit Wintermütze, der Schalter für die Mütze und die anderen Haustiere.
+tablet-4-clear: Eine Reihe Gelee-Blöcke zerplatzt auf einem rosa Brett zu Konfetti, eine mintgrüne Katze mit Wintermütze fliegt hindurch.
+tablet-5-combo: Ein Neon-Brett mitten in einer Combo: Sterne sprühen aus den Reihen, oben Combo x3, ein Donnervogel mit Mütze fliegt vorbei.
+tablet-6-quests: Die Quests: tägliche, wöchentliche und monatliche Aufgaben mit Fortschrittsbalken und Münzen, zwei der drei heutigen erledigt.
+tablet-7-achievements: Die Erfolge: 16 von 40 freigeschaltet, darunter eine Liste mit Fortschrittsbalken und Belohnungen zum Abholen.
+tablet-8-home: Der Startbildschirm im Winterlook: Bestwert, der Spielen-Knopf mit einem Drachen mit Mütze, das Winter-Banner und die Challenge.

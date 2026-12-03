@@ -202,6 +202,11 @@ Was zu tun ist:
    --complete`). Der Schlüssel liegt nur in dieser Sitzung; sobald das
    GitHub-Geheimnis steht (Schritt 9), geht es auch über den Workflow
    „Play Store", Aktion `rollout`.
+   *Optional, du:* Damit ich die Absturz- und ANR-Raten selbst lesen kann,
+   die „Google Play Developer Reporting API" im Cloud-Projekt
+   `108672510585` aktivieren. Googles Antwort am 03.12. (403) nannte dafür
+   diese Seite:
+   https://console.developers.google.com/apis/api/playdeveloperreporting.googleapis.com/overview?project=108672510585
 4. **Datensicherheit:** nichts Neues. Ein weiteres Spiel-Ereignis in der
    Statistik (`winter_door_opened`), wie alle nur mit Zustimmung.
 

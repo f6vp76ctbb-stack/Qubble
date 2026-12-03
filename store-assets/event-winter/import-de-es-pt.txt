@@ -1,0 +1,30 @@
+Qubble - Google Play event "Winter with the Qubbies" 2026
+Languages in this file: German (de-DE), Spanish - Latin America (es-419), Portuguese - Brazil (pt-BR)
+Same event as the English one already created: same type, dates, countries and images.
+
+Event name (internal): Winter mit den Qubbies 2026 (DE/ES/PT)
+Event type: Major update - New content
+Countries/regions: all countries and regions
+Start: 2026-12-07 00:00
+End: 2027-01-03 (inclusive; major updates run a fixed 28 days)
+Preview: yes, from 2026-12-03 until the start
+Audience: everyone
+Featuring: not requested
+Deep link: none
+Video: none
+Images: the same as the English event (16:9 image winter-1920x1080.jpg, square image winter-1080x1080.jpg)
+
+
+German (de-DE)
+Tagline: Winter mit den Qubbies: Mützen, Schnee und jeden Spieltag ein Geschenk.
+Description: Winter in Qubble! Bis 14. Januar spielt jeder gratis im neuen Look „Weihnachtsnacht“, und jedes Qubbie trägt eine kuschelige Wintermütze. Öffne den Geschenk-Kalender: Jeder Tag, an dem du eine Runde beendest, öffnet das nächste Türchen, mit Münzen und Diamanten darin. Öffnest du alle 12, gehören Look und Mütze dir für immer. Alles gratis, kein Video nötig. Qubble ist ein Block-Puzzle, das offline läuft, mit einem kleinen Haustier, das schlüpft und mit jeder Reihe wächst.
+
+
+Spanish - Latin America (es-419)
+Tagline: Invierno con los Qubbies: gorros, nieve y un regalo cada día que juegas.
+Description: ¡El invierno llegó a Qubble! Hasta el 14 de enero, todos juegan gratis con el nuevo aspecto Noche de Navidad, y cada Qubbie lleva un gorro de invierno. Abre el calendario de regalos: cada día que terminas una partida abre la siguiente puerta, con monedas y diamantes. Abre las 12 puertas y el aspecto y el gorro son tuyos para siempre. Todo gratis, sin videos. Qubble es un puzzle de bloques que funciona sin conexión, con una mascota que nace y crece con cada línea que completas.
+
+
+Portuguese - Brazil (pt-BR)
+Tagline: Inverno com os Qubbies: gorros, neve e um presente a cada dia de jogo.
+Description: O inverno chegou ao Qubble! Até 14 de janeiro, todo mundo joga de graça no novo visual Noite de Natal, e cada Qubbie usa um gorro de inverno. Abra o calendário de presentes: cada dia em que você termina uma partida abre a próxima porta, com moedas e diamantes. Abra as 12 portas e o visual e o gorro ficam com você para sempre. Tudo grátis, sem vídeo. Qubble é um quebra-cabeça de blocos que funciona offline, com um bichinho que nasce e cresce a cada linha que você completa.

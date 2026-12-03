@@ -24,6 +24,8 @@ passiert, steht in `MASTERPLAN.md` Phase 10; einreichen: `ANLEITUNG.md` 15.5.
 
 Pro Sprache: **Tagline** (höchstens 80 Zeichen) und **Beschreibung** (höchstens 500 Zeichen; Google: die Tagline nicht wiederholen). Die Namen sind die aus der App.
 
+**Alle Sprachen in ein Event.** Google (12932541, gelesen 03.12.): „You cannot have events that are identical or very similar to each other live at the same time" — die Übersetzungen kommen im Schritt „Localize" ins selbe Event, vor dem Einreichen. Deutsch, Spanisch und Portugiesisch als Datei (auch für „Events mit KI importieren"): `import-de-es-pt.txt`.
+
 ## en-US
 
 Tagline: Winter with the Qubbies: hats, snow and a gift every day you play.

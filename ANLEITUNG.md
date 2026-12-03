@@ -16,7 +16,7 @@ in der es sich lohnt. Unten steht kurz, was schon erledigt ist.
 
 | # | Was | Warum jetzt | Wer |
 |---|---|---|---|
-| 15 | [Dezember: Spieler holen, Weihnachts-Event](#15--dezember-spieler-holen-weihnachts-event) | 03.12.: Event-Karte **heute** einreichen (Punkt 5): Google prüft bis zu 4 Tage, Start dann Mo 07.12. Im Spiel läuft das Event ab 1.8.1 sofort | du |
+| 15 | [Dezember: Spieler holen, Weihnachts-Event](#15--dezember-spieler-holen-weihnachts-event) | 03.12.: Event-Karte auf Englisch angelegt — Deutsch, Spanisch, Portugiesisch gehören ins **selbe** Event, kein zweites (Punkt 5). Winter-Bilder sind im Store (Punkt 9) | du |
 | 1 | [1.8.1 veröffentlichen: Weihnachts-Event ab sofort](#1--181-veröffentlichen-weihnachts-event-ab-sofort) | 03.12.: 1.8.1 für alle ausgerollt (ab Googles Freigabe); es startet das Event sofort statt am 18.12. und ersetzt 1.8.0. Für dich nichts zu tun | ich |
 | 14 | [Mehr Nutzer: Kategorie, Tags, KI-Label, Event, Play Shorts, Zahlen](#14--mehr-nutzer-kategorie-tags-ki-label-event-play-shorts-zahlen) | 20.11.: Play zeigt „10+ Downloads"; seit 09.10. hat sich kein neuer Spieler einen Namen gegeben. Qubble steht in „Casual" ohne Tags, jedes Store-Bild trägt das Label „AI" | du (15 Min.) → ich |
 | 13 | [Social: Link in Bio, YouTube neu verbinden](#13--social-link-in-bio-youtube-neu-verbinden) | 18.11.: ~14.000 Aufrufe, 0 Store-Besuche. Ohne klickbaren Link führt kein Reel in den Store | du |
@@ -73,6 +73,19 @@ In dieser Reihenfolge:
    Tabelle in `TEXTE.md` sagt, was in welches Feld gehört. Nach dem
    Einreichen lässt sich nichts mehr ändern — sieht ein Feld anders aus,
    vorher Screenshot an mich.
+
+   **Sprachen (03.12.):** Du hast die Karte auf Englisch angelegt. Google
+   (12932541, gelesen 03.12.): Übersetzungen gehören ins selbe Event
+   (Schritt „Localize": „select the additional languages you'd like to
+   provide for your event"); „You cannot have events that are identical or
+   very similar to each other live at the same time"; „You can't edit your
+   event after you submit it". Also:
+   - **Noch nicht eingereicht:** Deutsch, Spanisch und Portugiesisch in
+     genau diesem Event ergänzen. Texte: `store-assets/event-winter/import-de-es-pt.txt`
+     (auch als Datei für „Events mit KI importieren").
+   - **Schon eingereicht:** kein zweites Event mit denselben Inhalten in
+     anderen Sprachen. Sag mir Bescheid, dann suche ich einen Weg, der
+     nicht gegen die Regel verstößt.
 6. **TikTok in Buffer wieder verbinden** und X dafür abwählen. Buffer erlaubt
    drei Kanäle; X hatte bei jedem Post 0 Impressionen, TikTok ist die
    Plattform der Block-Puzzles.
@@ -86,6 +99,15 @@ In dieser Reihenfolge:
    Tech-Blogs, ein LinkedIn-Post zum Feierabend Rechner. Big Indie Pitch
    (Mobile, London 18.01.2027): Einsendung bis 05.01.2027, braucht ein
    Konferenz-Ticket — nur, wenn du hinfahren willst.
+9. **Winter-Bilder im Store — erledigt (03.12., ich):** Screenshots und
+   Feature-Grafik im Winterlook, en/de/es/pt (`store-assets/winter/`),
+   KI-Angabe „nicht KI-generiert". Google will zeitgebundene Bilder
+   rechtzeitig rein- und wieder rausnehmen; **am 14.01.2027 abends** setze
+   ich die normalen zurück (eingeplant). Ohne mich: Workflow „Play Store
+   (listing, release, reviews)" mit `publish-listing`, part `images`, images
+   `standard`, ai_state `not-ai` (braucht den Upload-Schlüssel, Schritt 9).
+   Für dich optional: Alt-Texte zu den neuen Bildern von Hand,
+   `store-assets/listing/<Code>/alt_texts_winter.txt`.
 
 ---
 

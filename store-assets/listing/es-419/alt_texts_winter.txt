@@ -1,0 +1,9 @@
+feature-graphic: Un tablero de Qubble rojo, verde y dorado con una gata, un dragón y un ave del trueno con gorro, y la frase: Una mascota en tu tablero.
+screenshot-1-qubbie: Un dragón rojo con gorro de invierno recorre volando una fila de un tablero rojo, verde y dorado y la quema. Debajo, Funki.
+screenshot-2-calendar: El calendario de regalos: doce puertas con monedas y diamantes, cinco abiertas, la 6 marcada Hoy y la 12 con aspecto y gorro.
+screenshot-3-qubbies: La pantalla de Qubbies: el dragón Funki en nivel 3 con gorro, el interruptor del gorro de invierno y las demás mascotas.
+screenshot-4-clear: Una fila de bloques de gelatina estalla en confeti en un tablero rosa y la atraviesa una gata con gorro. Debajo, la gata Kiki.
+screenshot-5-designs: Nueve tableros con nueve estilos distintos y, debajo, las cifras: 11 temas, 22 skins de bloques, 6 accesorios, 6 explosiones.
+screenshot-6-combo: Un tablero neón en plena combo: saltan estrellas de las filas, arriba combo x3 y pasa volando un ave del trueno con gorro.
+screenshot-7-rewards: Dos partes de la pantalla de misiones: las de hoy, con dos completadas, y un logro con 100 monedas para recoger.
+screenshot-8-offline: La pantalla de inicio en invierno: el récord, el botón Jugar con un dragón con gorro, el aviso del evento y el desafío diario.

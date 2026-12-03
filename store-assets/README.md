@@ -13,9 +13,10 @@ anderen Store-Sprachen übersetzt die Play Console; für sie liegt hier nichts.
 
 | Datei | Verwendung | Format |
 |---|---|---|
-| `listing/<Play-Code>/` | Titel, Kurz- und Vollbeschreibung (`en-US`, `de-DE`, `es-419`, `pt-BR`); dasselbe in `store-listing.csv`. Dazu `alt_texts.txt`: ein Satz je Grafik für Screenreader (≤ 140 Zeichen), von Hand in die Console einzutragen | Text |
+| `listing/<Play-Code>/` | Titel, Kurz- und Vollbeschreibung (`en-US`, `de-DE`, `es-419`, `pt-BR`); dasselbe in `store-listing.csv`. Dazu `alt_texts.txt`: ein Satz je Grafik für Screenreader (≤ 140 Zeichen), von Hand in die Console einzutragen; `alt_texts_winter.txt` dasselbe für den Winter-Satz | Text |
 | `en/`, `de/`, `es/`, `pt/` → `screenshot-*.png` | 8 Telefon-Screenshots je Sprache | 1080×1920, ohne Alpha |
 | `en/`, `de/`, `es/`, `pt/` → `feature-graphic-1024x500.png` | Feature-Grafik je Sprache (sie trägt Text) | 1024×500, ohne Alpha |
+| `winter/<sprache>/` | Winter-Satz: 8 Screenshots + Feature-Grafik, nur während des Winter-Events im Store (unten „Winter-Satz") | wie oben |
 | `app-icon-512.png` | das ausgelieferte App-Symbol | 512×512 |
 | `icon-variant/` | zwei Kandidaten für ein Store-Experiment (Blockteil; Qubbie) — **nicht** ausgeliefert, siehe dort `README.md` | 512 / 1024 |
 | `video/qubble-showreel.mp4` | Schnellschnitt: zwölf Szenen, je ein anderes Design, anderer Effekt, anderes Qubbie; ohne Text | 1080×1920, 30 fps, 17 s, H.264 + AAC |
@@ -59,6 +60,8 @@ Zahl, bricht `caption_screenshots.py` ab, bis die Bildtexte neu gelesen sind
 Aufnahmen der echten Oberfläche; dazu kommen nur Hintergrund, Überschrift
 und Anordnung. Nichts Saisonales, nichts, was nur Käufer bekommen — außer
 den Qubbies selbst, und die sind mit Namen und Preisweg im Text erklärt.
+Saisonal ist nur der Winter-Satz, und der steht nur im Store, solange das
+Event läuft.
 
 **Googles Vorgaben sind eingebaut** (Wortlaut und Quelle:
 `docs/STORE-LISTING.md`, „Was Google verlangt"):
@@ -114,6 +117,45 @@ streut die App zufällig, sie liegen bei jedem Lauf etwas anders (nachgemessen
 15.11.: nur dort unterscheiden sich zwei Läufe).
 
 `store-assets/raw/` ist ein Zwischenergebnis und wird nicht eingecheckt.
+
+## Winter-Satz (Event 01.12.–14.01.)
+
+Während des Winter-Events spielt jeder im Look „Weihnachtsnacht", jedes
+Qubbie trägt die Wintermütze, und es gibt den Geschenk-Kalender
+(`lib/game/winter_event.dart`). Der Winter-Satz zeigt genau das und steht
+nur dann im Store. Google: „Time-bound content (like holiday-specific
+updates) should be swapped in and out in a timely manner" und „Avoid
+time-sensitive tagline" (Preview-Assets-Seite 9866151, gelesen 03.12.2026)
+— darum nennt keine Bildzeile ein Datum. **Hochgeladen 03.12.2026** (KI-Angabe
+„nicht KI-generiert"); zurück auf den normalen Satz am 14.01.2027 abends
+(`ANLEITUNG.md` 15.9).
+
+| # | Datei | Zeigt | Überschrift |
+|---|---|---|---|
+| 1 | `screenshot-1-qubbie` | der Drache mit Mütze fliegt eine Reihe auf dem Weihnachtsbrett entlang | wie Standard 1 |
+| 2 | `screenshot-2-calendar` | der Geschenk-Kalender: fünf Türchen offen, das sechste „Heute" | 12 doors, 12 gifts / 12 Türchen, 12 Geschenke |
+| 3 | `screenshot-3-qubbies` | Qubbies-Bildschirm, alle mit Mütze, dazu der Mützen-Schalter | wie Standard 3 |
+| 4 | `screenshot-4-clear` | Standard 2, die Katze mit Mütze | wie Standard 2 |
+| 5 | `screenshot-5-designs` | Standard 4 | wie Standard 4 |
+| 6 | `screenshot-6-combo` | Standard 5, der Donnervogel mit Mütze | wie Standard 5 |
+| 7 | `screenshot-7-rewards` | Standard 6 | wie Standard 6 |
+| 8 | `screenshot-8-offline` | Startbildschirm im Winterlook mit dem Event-Banner | wie Standard 8 |
+
+Die tägliche Challenge (Standard 7) macht dem Kalender Platz; der ist im
+Event der Grund, jeden Tag wiederzukommen. Feature-Grafik: dieselben Worte
+wie die normale, das Brett im Winterlook, die Qubbies mit Mützen, Blau mit
+Schnee.
+
+```bash
+QUBBLE_SEASON=winter flutter test tool/generate_screenshots.dart  # -> store-assets/raw-winter/<sprache>/
+python3 tool/caption_screenshots.py --winter                      # -> store-assets/winter/<sprache>/
+python3 tool/feature_graphic.py --winter
+python3 tool/export_play_metadata.py --winter                     # Upload-Layout mit den Winterbildern
+```
+
+Mosaik, Quests und Erfolge nimmt der Winter-Satz aus den normalen Aufnahmen
+in `store-assets/raw/`; die müssen vorher da sein. Im Workflow „Play Store"
+wählt `images: winter` diesen Satz, `standard` den normalen.
 
 ## Videos neu erzeugen
 

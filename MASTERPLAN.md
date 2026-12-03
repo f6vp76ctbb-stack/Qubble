@@ -1110,9 +1110,13 @@ es zulässt, dafür ohne Featuring.
 - [x] 1.8.1 (Code 22): Event ab sofort (01.12.–14.01.); 03.12. gebaut (Lauf
       #45), hochgeladen und gleich 100 % (ich, per API; `ANLEITUNG.md` 1)
 - [ ] Event-Karte einreichen (Nutzer): Start = Einreichtag + 4 Tage, fest 28
-      Tage, ohne Featuring (`ANLEITUNG.md` 15.5)
-- [ ] Social: „Winter update coming soon" → „out now", sobald 1.8.1 im Store
-      ist (`plan.json`, geplante Buffer-Posts, Markenzeile der Winter-Reels)
+      Tage, ohne Featuring (`ANLEITUNG.md` 15.5). 03.12.: auf Englisch
+      angelegt; de/es/pt gehören ins selbe Event — Google: keine „identical
+      or very similar" Events gleichzeitig (Texte:
+      `store-assets/event-winter/import-de-es-pt.txt`)
+- [x] Social: Winter-Texte ohne „coming soon"/„out now" — sie stimmen vor
+      und nach Googles Freigabe (03.12.; `plan.json`, Buffer-Posts,
+      Markenzeile der Winter-Reels)
 - [ ] Daily-Ergebnis als Bild mit Mini-Brett teilen, „Schlag meinen
       Score"-Link auf dasselbe Brett
 - [ ] Freunde einladen über den Play Install Referrer; Extra für beide, nur
@@ -1120,7 +1124,13 @@ es zulässt, dafür ohne Featuring.
 - [x] Event-Karte: Bilder 1920×1080 + quadratisch ohne Text, Texte en/de/es/pt,
       Feldwerte (`store-assets/event-winter/`, `tool/generate_winter_event_images.dart`);
       Winter-Look `xmas` (nie verkäuflich) und Wintermütze für alle Qubbies gezeichnet
-- [ ] Weihnachts-Screenshots, Feature-Grafik, YouTube-Trailer quer
+- [x] Weihnachts-Screenshots + Feature-Grafik, en/de/es/pt
+      (`store-assets/winter/`, `QUBBLE_SEASON=winter`, `--winter`): Kalender
+      als Bild 2, Mützen, Winterlook; 03.12. hochgeladen, KI-Angabe „nicht
+      KI-generiert"
+- [ ] 14.01.2027 abends: normale Store-Bilder zurück (eingeplant;
+      `ANLEITUNG.md` 15.9)
+- [ ] YouTube-Trailer quer
       (für den Spiele-Tab höchstens 21 Tage alt), Reels/Shorts/TikToks —
       begonnen 02.12.: sieben Winter-Teaser (je ein Qubbie mit Mütze,
       Instagram/X 04.–10.12.) und zwei Winter-Quiz (YouTube 09./10.12.),

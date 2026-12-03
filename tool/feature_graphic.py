@@ -3,6 +3,7 @@
 
     python3 tool/feature_graphic.py     # -> store-assets/<locale>/feature-graphic-1024x500.png
     python3 tool/feature_graphic.py og  # -> web/og-image.png (link preview, 1200x630)
+    python3 tool/feature_graphic.py --winter  # -> store-assets/winter/<locale>/…
 
 Four languages, as for the screenshots: the listings kept by hand (owner,
 09.11.2026).
@@ -40,6 +41,7 @@ Requires Pillow and the app font in assets/fonts.
 from __future__ import annotations
 
 import os
+import random
 import sys
 
 from PIL import Image, ImageDraw, ImageFilter
@@ -54,6 +56,7 @@ from caption_screenshots import (
     rounded,
     text_length,
     tile,
+    use_winter,
 )
 
 W, H = 1024, 500
@@ -81,6 +84,17 @@ EYEBROW = (0xFF, 0xD3, 0x6B)  # a lighter cut of theme.dart's Classic `fever`
 FIELD_FROM = (0x7A, 0x5C, 0xF0)
 FIELD_TO = (0x45, 0x2A, 0xB8)
 FIELD_GLOW = (0xFF, 0x6F, 0xA8)
+
+# The winter event's banner (--winter), up while the event runs and down
+# after it, like the winter screenshots (caption_screenshots.py
+# WINTER_FRAMES; Google: "Time-bound content (like holiday-specific
+# updates) should be swapped in and out in a timely manner", preview-assets
+# page, read 03.12.2026). The same words — none of them is time-bound — over
+# the winter look: its board, the Qubbies in their winter hats, a winter
+# blue field with snow. Blue, not navy: the page asks for vibrant colours.
+WINTER_BOARD = "look-xmas"
+WINTER_FIELD = ((0x2F, 0x6B, 0xE6), (0x1B, 0x35, 0x9E), (0x8F, 0xD3, 0xFF))
+WINTER_OUT = "store-assets/winter/{locale}/feature-graphic-1024x500.png"
 DOT = (0x5E, 0xEA, 0xD4)  # the icon's mint, for the wordmark's full stop
 
 # locale -> (eyebrow, tagline, second line). Each must survive a reading of
@@ -96,9 +110,10 @@ COPY = {
 }
 
 
-def scene(canvas: Image.Image, cx: float, cy: float, size: int) -> Image.Image:
+def scene(canvas: Image.Image, cx: float, cy: float, size: int,
+          board_stem: str = BOARD) -> Image.Image:
     """The board, a little tilted, and the three Qubbies standing before it."""
-    board = rounded(tile(BOARD).resize((size, size), Image.LANCZOS), size // 9)
+    board = rounded(tile(board_stem).resize((size, size), Image.LANCZOS), size // 9)
     board = board.rotate(-6, resample=Image.BICUBIC, expand=True)
     bx = round(cx - board.width / 2)
     by = round(cy - board.height / 2 - size * 0.06)
@@ -135,12 +150,15 @@ def scene(canvas: Image.Image, cx: float, cy: float, size: int) -> Image.Image:
     return canvas
 
 
-def background(w: int = W, h: int = H) -> Image.Image:
-    """A saturated violet field with a warm light behind the scene."""
+def background(w: int = W, h: int = H,
+               field=(FIELD_FROM, FIELD_TO, FIELD_GLOW)) -> Image.Image:
+    """A saturated field — violet unless [field] says otherwise — with a
+    light behind the scene."""
+    field_from, field_to, field_glow = field
     row = Image.new("RGB", (w, 1))
     px = row.load()
     for x in range(w):
-        px[x, 0] = _mix(FIELD_FROM, FIELD_TO, x / (w - 1))
+        px[x, 0] = _mix(field_from, field_to, x / (w - 1))
     canvas = row.resize((w, h), Image.BILINEAR)
     # A little darker towards the bottom, so the Qubbies have ground to stand
     # on and the field is not a flat poster colour.
@@ -149,17 +167,38 @@ def background(w: int = W, h: int = H) -> Image.Image:
     for y in range(h):
         spx[0, y] = round(70 * (y / (h - 1)) ** 1.6)
     canvas = Image.composite(
-        Image.new("RGB", (w, h), _mix(FIELD_TO, (0, 0, 0), 0.45)), canvas,
+        Image.new("RGB", (w, h), _mix(field_to, (0, 0, 0), 0.45)), canvas,
         shade.resize((w, h), Image.BILINEAR),
     )
 
     glow = Image.new("RGB", (w, h), (0, 0, 0))
     ImageDraw.Draw(glow).ellipse(
-        [(-0.08 * w, 0.02 * h), (0.52 * w, 1.05 * h)], fill=FIELD_GLOW
+        [(-0.08 * w, 0.02 * h), (0.52 * w, 1.05 * h)], fill=field_glow
     )
     glow = glow.filter(ImageFilter.GaussianBlur(round(w * 0.11)))
     mask = glow.convert("L").point(lambda v: round(v * 0.42))
-    return Image.composite(Image.new("RGB", (w, h), FIELD_GLOW), canvas, mask)
+    return Image.composite(Image.new("RGB", (w, h), field_glow), canvas, mask)
+
+
+def snow(canvas: Image.Image, clear: Image.Image | None = None,
+         seed: int = 2026) -> Image.Image:
+    """Flakes over the field, as the winter look's snow over the board.
+    Seeded, so a rebuild draws the same sky; under the scene and the text,
+    thin, and none where [clear] is set."""
+    rng = random.Random(seed)
+    w, h = canvas.size
+    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(layer)
+    for _ in range(round(w * h / 4200)):
+        x, y = rng.uniform(0, w), rng.uniform(0, h)
+        r = rng.choice([1.5, 2, 2.5, 3, 4])
+        draw.ellipse([(x - r, y - r), (x + r, y + r)],
+                     fill=(255, 255, 255, rng.randint(80, 190)))
+    layer = layer.filter(ImageFilter.GaussianBlur(0.6))
+    if clear is not None:
+        alpha = layer.split()[3]
+        layer.putalpha(Image.composite(Image.new("L", canvas.size, 0), alpha, clear))
+    return Image.alpha_composite(canvas, layer)
 
 
 def fit_text(draw, text: str, weight: int, size: int, max_width: int, floor: int):
@@ -182,16 +221,16 @@ def fit_text(draw, text: str, weight: int, size: int, max_width: int, floor: int
     return font
 
 
-def build(locale: str, w: int = W, h: int = H, out: str | None = None) -> str:
+def build(locale: str, w: int = W, h: int = H, out: str | None = None,
+          winter: bool = False) -> str:
     eyebrow, tagline, second = COPY[locale]
     safe_l, safe_r = SAFE_L, w - (W - SAFE_R)
-    canvas = background(w, h).convert("RGBA")
+    canvas = background(w, h, WINTER_FIELD if winter else
+                        (FIELD_FROM, FIELD_TO, FIELD_GLOW)).convert("RGBA")
+    draw = ImageDraw.Draw(canvas)
 
     # The scene on the left, inside the safe area; the text block beside it.
     slot = round(300 * h / H)
-    canvas = scene(canvas, safe_l + slot / 2 + 10, h / 2, round(slot * 0.84))
-    draw = ImageDraw.Draw(canvas)
-
     x = safe_l + slot + 78
     avail = safe_r - x
 
@@ -204,24 +243,41 @@ def build(locale: str, w: int = W, h: int = H, out: str | None = None) -> str:
     block_h = 26 + 18 + word_h + 46 + 40 + 20 + 27
     y = (h - block_h) // 2
 
+    # The text, laid out first and drawn last: (position, text, font, colour).
+    lines = []
     # Letterspaced eyebrow — Pillow has no tracking, so step the glyphs.
     cx = x
     for ch in eyebrow:
-        draw_text(draw, (cx, y), ch, eyebrow_font, EYEBROW)
+        lines.append(((cx, y), ch, eyebrow_font, EYEBROW))
         cx += text_length(draw, ch, eyebrow_font) + 3
     y += 26 + 18
-
     # Wordmark, with the full stop in the accent colour.
-    draw.text((x, y), "Qubble", font=word_font, fill=TEXT)
-    dot_x = x + draw.textlength("Qubble", font=word_font)
-    draw.text((dot_x, y), ".", font=word_font, fill=DOT)
+    lines.append(((x, y), "Qubble", word_font, TEXT))
+    lines.append(((x + draw.textlength("Qubble", font=word_font), y), ".",
+                  word_font, DOT))
     y += word_h + 46
-
-    draw_text(draw, (x, y), tagline, tag_font, TEXT)
+    lines.append(((x, y), tagline, tag_font, TEXT))
     y += 40 + 20
-    draw_text(draw, (x, y), second, second_font, MUTED)
+    lines.append(((x, y), second, second_font, MUTED))
 
-    out = out or OUT.format(locale=locale)
+    if winter:
+        # No flake next to a letter, where it would read as a stray full stop.
+        clear = Image.new("L", canvas.size, 0)
+        clear_draw = ImageDraw.Draw(clear)
+        for xy, text, font, _ in lines:
+            clear_draw.text(xy, text, font=font, fill=255)
+        canvas = snow(canvas, clear.filter(ImageFilter.MaxFilter(29)))
+
+    canvas = scene(canvas, safe_l + slot / 2 + 10, h / 2, round(slot * 0.84),
+                   WINTER_BOARD if winter else BOARD)
+    draw = ImageDraw.Draw(canvas)
+    for xy, text, font, fill in lines:
+        if text in ("Qubble", "."):
+            draw.text(xy, text, font=font, fill=fill)
+        else:
+            draw_text(draw, xy, text, font, fill)
+
+    out = out or (WINTER_OUT if winter else OUT).format(locale=locale)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     # Play rejects an alpha channel here too.
     canvas.convert("RGB").save(out, "PNG", optimize=True)
@@ -238,12 +294,18 @@ OG_W, OG_H = 1200, 630
 
 def main() -> int:
     # `python3 tool/feature_graphic.py es` builds only that locale;
-    # `og` builds the web link preview.
-    for locale in sys.argv[1:] or COPY:
+    # `og` builds the web link preview; `--winter` the winter event's banners
+    # (from the captures of QUBBLE_SEASON=winter tool/generate_screenshots.dart).
+    args = sys.argv[1:]
+    winter = "--winter" in args
+    if winter:
+        args.remove("--winter")
+        use_winter()
+    for locale in args or COPY:
         if locale == "og":
             print(f"  ✓ {build('en', OG_W, OG_H, OG_OUT)}")
         else:
-            print(f"  ✓ {build(locale)}")
+            print(f"  ✓ {build(locale, winter=winter)}")
     return 0
 
 

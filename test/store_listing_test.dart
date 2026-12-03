@@ -550,36 +550,47 @@ void main() {
       r'imagem) (of|von|vom|de|da|do)\b',
       caseSensitive: false,
     );
-    for (final entry in _appLanguage.entries) {
-      final lines = File(
-        'store-assets/listing/${entry.key}/alt_texts.txt',
-      ).readAsLinesSync().where((l) => l.trim().isNotEmpty).toList();
-      final alt = {
-        for (final line in lines)
-          line.substring(0, line.indexOf(': ')): line.substring(
-            line.indexOf(': ') + 2,
-          ),
-      };
-      final graphics = Directory('store-assets/${entry.value}')
-          .listSync()
-          .whereType<File>()
-          .map((f) => f.uri.pathSegments.last)
-          .where((n) => n.endsWith('.png'))
-          .map(
-            (n) => n.startsWith('feature-graphic')
-                ? 'feature-graphic'
-                : n.substring(0, n.length - 4),
-          )
-          .toSet();
-      expect(alt.keys.toSet(), graphics, reason: entry.key);
-      alt.forEach((name, text) {
-        expect(
-          text.length,
-          inInclusiveRange(20, 140),
-          reason: '${entry.key} $name',
-        );
-        expect(opener.hasMatch(text), isFalse, reason: '${entry.key} $name');
-      });
+    // The standard set, and the winter event's set that stands in for it
+    // while the event runs (tool/caption_screenshots.py WINTER_FRAMES).
+    for (final (file, dir) in [
+      ('alt_texts.txt', 'store-assets'),
+      ('alt_texts_winter.txt', 'store-assets/winter'),
+    ]) {
+      for (final entry in _appLanguage.entries) {
+        final lines = File(
+          'store-assets/listing/${entry.key}/$file',
+        ).readAsLinesSync().where((l) => l.trim().isNotEmpty).toList();
+        final alt = {
+          for (final line in lines)
+            line.substring(0, line.indexOf(': ')): line.substring(
+              line.indexOf(': ') + 2,
+            ),
+        };
+        final graphics = Directory('$dir/${entry.value}')
+            .listSync()
+            .whereType<File>()
+            .map((f) => f.uri.pathSegments.last)
+            .where((n) => n.endsWith('.png'))
+            .map(
+              (n) => n.startsWith('feature-graphic')
+                  ? 'feature-graphic'
+                  : n.substring(0, n.length - 4),
+            )
+            .toSet();
+        expect(alt.keys.toSet(), graphics, reason: '${entry.key} $file');
+        alt.forEach((name, text) {
+          expect(
+            text.length,
+            inInclusiveRange(20, 140),
+            reason: '${entry.key} $file $name',
+          );
+          expect(
+            opener.hasMatch(text),
+            isFalse,
+            reason: '${entry.key} $file $name',
+          );
+        });
+      }
     }
   });
 
@@ -587,8 +598,12 @@ void main() {
     // Requirements of the preview-assets page: screenshots as JPEG or 24-bit
     // PNG without alpha; three or more at 1080×1920 for the formats that
     // recommend games; the feature graphic exactly 1024×500.
-    for (final app in _appLanguage.values) {
-      final dir = Directory('store-assets/$app');
+    for (final dir in [
+      for (final app in _appLanguage.values) ...[
+        Directory('store-assets/$app'),
+        Directory('store-assets/winter/$app'),
+      ],
+    ]) {
       for (final file in dir.listSync().whereType<File>()) {
         final name = file.uri.pathSegments.last;
         if (!name.endsWith('.png')) continue;

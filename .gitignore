@@ -66,6 +66,7 @@ lib/firebase_options.dart
 # Intermediate screenshot captures (regenerate with tool/generate_screenshots.dart);
 # the finished, captioned versions in store-assets/<lang>/ are checked in.
 store-assets/raw/
+store-assets/raw-winter/
 
 # Firestore rules test (firebase/rules-test)
 node_modules/

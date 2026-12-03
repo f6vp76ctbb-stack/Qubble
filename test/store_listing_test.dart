@@ -551,7 +551,10 @@ void main() {
       caseSensitive: false,
     );
     // The standard set, and the winter event's set that stands in for it
-    // while the event runs (tool/caption_screenshots.py WINTER_FRAMES).
+    // while the event runs (tool/caption_screenshots.py WINTER_FRAMES). The
+    // 7- and the 10-inch tablet show the same screens in the same order
+    // (tool/tablet_screenshots.py), so one alt text serves both:
+    // tablet-7-1-qubbie and tablet-10-1-qubbie read tablet-1-qubbie.
     for (final (file, dir) in [
       ('alt_texts.txt', 'store-assets'),
       ('alt_texts_winter.txt', 'store-assets/winter'),
@@ -574,6 +577,8 @@ void main() {
             .map(
               (n) => n.startsWith('feature-graphic')
                   ? 'feature-graphic'
+                  : n.startsWith('tablet-')
+                  ? 'tablet-${n.substring(0, n.length - 4).split('-').skip(2).join('-')}'
                   : n.substring(0, n.length - 4),
             )
             .toSet();
@@ -597,20 +602,30 @@ void main() {
   test('the graphics have the sizes Play takes, without transparency', () {
     // Requirements of the preview-assets page: screenshots as JPEG or 24-bit
     // PNG without alpha; three or more at 1080×1920 for the formats that
-    // recommend games; the feature graphic exactly 1024×500.
+    // recommend games; the feature graphic exactly 1024×500. Tablets
+    // ("Chromebook and tablets", read 03.12.2026): "between 1,080 and
+    // 7,680px", 9:16 upright — 1080×1920 too, four to eight per size.
     for (final dir in [
       for (final app in _appLanguage.values) ...[
         Directory('store-assets/$app'),
         Directory('store-assets/winter/$app'),
       ],
     ]) {
+      for (final size in ['7', '10']) {
+        final count = dir
+            .listSync()
+            .whereType<File>()
+            .where((f) => f.uri.pathSegments.last.startsWith('tablet-$size-'))
+            .length;
+        expect(count, inInclusiveRange(4, 8), reason: '${dir.path} $size-inch');
+      }
       for (final file in dir.listSync().whereType<File>()) {
         final name = file.uri.pathSegments.last;
         if (!name.endsWith('.png')) continue;
         final png = _pngHeader(file.path);
         // Colour type 2 is RGB; 6 would be RGB with alpha.
         expect(png.colourType, 2, reason: '${file.path} has an alpha channel');
-        if (name.startsWith('screenshot-')) {
+        if (name.startsWith('screenshot-') || name.startsWith('tablet-')) {
           expect((png.width, png.height), (1080, 1920), reason: file.path);
         } else {
           expect((png.width, png.height), (1024, 500), reason: file.path);

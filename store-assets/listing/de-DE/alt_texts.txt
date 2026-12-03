@@ -7,3 +7,11 @@ screenshot-5-combo: Ein Neon-Brett mitten in einer Combo: Sterne sprühen aus de
 screenshot-6-rewards: Zwei Ausschnitte aus den Quests: die Tagesquests mit zwei Häkchen und ein Erfolg mit 100 Münzen zum Abholen.
 screenshot-7-daily: Die tägliche Challenge auf einem eisblauen Brett, darüber Punkte und Bestwert; ein Pinguin sitzt auf der Brettkante.
 screenshot-8-offline: Der Startbildschirm: Bestwert, der Spielen-Knopf mit einem Drachen darauf, die tägliche Challenge und die anderen Modi.
+tablet-1-qubbie: Ein roter Drache fliegt auf einem 8×8-Brett eine Reihe entlang und brennt sie ab; oben Punkte und Bestwert, unten die nächsten Teile.
+tablet-2-clear: Eine Reihe Gelee-Blöcke zerplatzt auf einem rosa Brett zu Konfetti, eine mintgrüne Katze fliegt hindurch; unten die nächsten Teile.
+tablet-3-nest: Der Qubbies-Bildschirm: der Drache Funki auf Level 3, ein Ei bei 9 von 15 Reihen und Karten für die anderen Haustiere.
+tablet-4-combo: Ein Neon-Brett mitten in einer Combo: Sterne sprühen aus den Reihen, oben steht Combo x3, ein gelber Donnervogel fliegt vorbei.
+tablet-5-quests: Die Quests: tägliche, wöchentliche und monatliche Aufgaben mit Fortschrittsbalken und Münzen, zwei der drei heutigen erledigt.
+tablet-6-achievements: Die Erfolge: 16 von 40 freigeschaltet, darunter eine Liste mit Fortschrittsbalken und Belohnungen zum Abholen.
+tablet-7-daily: Die tägliche Challenge auf einem eisblauen Brett, darüber Punkte und Bestwert; ein Pinguin sitzt auf der Brettkante.
+tablet-8-home: Der Startbildschirm: Bestwert, der Spielen-Knopf mit einem Drachen darauf, die tägliche Challenge und die anderen Modi.

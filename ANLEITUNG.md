@@ -101,13 +101,31 @@ In dieser Reihenfolge:
    Konferenz-Ticket — nur, wenn du hinfahren willst.
 9. **Winter-Bilder im Store — erledigt (03.12., ich):** Screenshots und
    Feature-Grafik im Winterlook, en/de/es/pt (`store-assets/winter/`),
-   KI-Angabe „nicht KI-generiert". Google will zeitgebundene Bilder
-   rechtzeitig rein- und wieder rausnehmen; **am 14.01.2027 abends** setze
-   ich die normalen zurück (eingeplant). Ohne mich: Workflow „Play Store
-   (listing, release, reviews)" mit `publish-listing`, part `images`, images
-   `standard`, ai_state `not-ai` (braucht den Upload-Schlüssel, Schritt 9).
-   Für dich optional: Alt-Texte zu den neuen Bildern von Hand,
-   `store-assets/listing/<Code>/alt_texts_winter.txt`.
+   KI-Angabe „nicht KI-generiert". **Seit 03.12. abends auch für Tablets**
+   (dein „Bilder für alle Varianten also tablets"): je 8 Bilder für 7 und
+   für 10 Zoll, echte Bildschirme ohne Bildzeile (Google, „Chromebook and
+   tablets": „Exclude additional text that is not part of your core app
+   experience"), in allen fünf Einträgen — auch es-ES, das bis dahin die
+   normalen Handy-Bilder zeigte. Sie ersetzen alte, von Hand hochgeladene
+   Tablet-Bilder (en-US hatte nur 2 für 7 Zoll; Google: „a minimum of 4").
+   Google will zeitgebundene Bilder rechtzeitig rein- und wieder rausnehmen;
+   **am 14.01.2027 abends** setze ich die normalen zurück, Tablets und es-ES
+   eingeschlossen (eingeplant). Ohne mich: Workflow „Play Store (listing,
+   release, reviews)" mit `publish-listing`, part `images`, images
+   `standard`, ai_state `not-ai`, spain an (braucht den Upload-Schlüssel,
+   Schritt 9). Für dich optional: Alt-Texte zu den neuen Bildern von Hand,
+   `store-assets/listing/<Code>/alt_texts_winter.txt` (Zeilen `tablet-…`:
+   ein Text gilt für das 7- und das 10-Zoll-Bild mit derselben Nummer).
+10. **Optional: Chromebook und Foldables — nur von Hand.** Die Play-API hat
+   dafür keinen Bildtyp (nur Handy, 7 und 10 Zoll, TV, Wear), ich kann sie
+   nicht hochladen. Chromebook hat laut Google dieselben Vorgaben wie
+   Tablets („For Chromebook and tablets …"); die 10-Zoll-Bilder erfüllen
+   sie: `store-assets/<Sprache>/tablet-10-*.png` (normaler Satz, gilt auch
+   nach dem Event). Foldables brauchen eigene Formate (mindestens je ein
+   Bild 1:1, 3:4 und 10:16; Google: „add screenshots in the "Foldable
+   Screenshots" section on the Main store listing page") — die baue ich,
+   wenn du sie willst. Wie die Felder in deiner Console heißen, sehe ich
+   nicht.
 
 ---
 

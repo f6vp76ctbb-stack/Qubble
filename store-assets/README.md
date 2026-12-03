@@ -157,6 +157,46 @@ Mosaik, Quests und Erfolge nimmt der Winter-Satz aus den normalen Aufnahmen
 in `store-assets/raw/`; die müssen vorher da sein. Im Workflow „Play Store"
 wählt `images: winter` diesen Satz, `standard` den normalen.
 
+## Tablets (7 und 10 Zoll)
+
+Google, „Chromebook and tablets" (Preview-Assets-Seite 9866151, gelesen
+03.12.2026): „a minimum of 4 screenshots", „between 1,080 and 7,680px", 16:9
+quer oder 9:16 hochkant, und „Exclude additional text that is not part of
+your core app experience, as this can get cut off on Play homepages". Darum
+keine Bildzeile und keine Montage: acht echte Bildschirme, 1080 × 1920,
+hochkant — die Hochformat-Sperre gilt auf Tablets bis Android 15, ab
+Android 16 wird sie dort ignoriert (`test/widget/adaptive_layout_test.dart`);
+hochkant zeigt also jedes Tablet. `tablet-7-*` ist für 600 dp Breite
+gezeichnet, `tablet-10-*` für 800 dp. **Hochgeladen 03.12.2026** (Winter-Satz,
+alle fünf Einträge mit es-ES); Alt-Texte: Zeilen `tablet-<Nr>-<Name>` in
+`listing/<Code>/alt_texts*.txt`, eine für beide Größen.
+
+| # | Normal | Winter |
+|---|---|---|
+| 1 | `qubbie`: der Drache brennt eine Reihe ab | dasselbe mit Mütze, Weihnachtsbrett |
+| 2 | `clear`: Konfetti auf dem Candy-Brett | `calendar`: der Geschenk-Kalender |
+| 3 | `nest`: Qubbies-Bildschirm | `nest` mit Mützen und Mützen-Schalter |
+| 4 | `combo`: Neon, Combo x3 | `clear` mit Mütze |
+| 5 | `quests` | `combo` mit Mütze |
+| 6 | `achievements` | `quests` |
+| 7 | `daily`: tägliche Challenge | `achievements` |
+| 8 | `home`: Startbildschirm | `home` im Winterlook mit Event-Banner |
+
+```bash
+QUBBLE_DEVICE=tablet7  flutter test tool/generate_screenshots.dart   # -> build/screenshots/tablet7/<sprache>/
+QUBBLE_DEVICE=tablet10 flutter test tool/generate_screenshots.dart   # -> build/screenshots/tablet10/<sprache>/
+python3 tool/tablet_screenshots.py                                   # -> store-assets/<sprache>/tablet-*.png
+QUBBLE_SEASON=winter QUBBLE_DEVICE=tablet7  flutter test tool/generate_screenshots.dart
+QUBBLE_SEASON=winter QUBBLE_DEVICE=tablet10 flutter test tool/generate_screenshots.dart
+python3 tool/tablet_screenshots.py --winter                          # -> store-assets/winter/<sprache>/tablet-*.png
+```
+
+`tool/export_play_metadata.py` legt sie als `sevenInchScreenshots` und
+`tenInchScreenshots` ab, `tool/play_publish.py listing` lädt sie mit hoch.
+Chromebook, Foldables und Android XR kennt die Play-API nicht als Bildtyp
+(androidpublisher v3: Handy, 7 und 10 Zoll, TV, Wear) — die gehen nur von
+Hand (`ANLEITUNG.md` 15.10).
+
 ## Videos neu erzeugen
 
 ```bash

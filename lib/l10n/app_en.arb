@@ -815,7 +815,7 @@
   "themePumpkin": "Pumpkin",
   "@themeXmas": {"description": "Name of the winter event board theme (snow white, holly red, fir green, candle gold on a winter night); same kind as themePumpkin"},
   "themeXmas": "Christmas Night",
-  "@winterTitle": {"description": "Banner on the home screen during the winter event (18 Dec to 14 Jan): its name, as in the Play Store event card"},
+  "@winterTitle": {"description": "Banner on the home screen during the winter event (1 Dec to 14 Jan): its name, as in the Play Store event card"},
   "winterTitle": "Winter with the Qubbies",
   "@winterBannerNext": {"description": "Home banner, winter event: finishing a run today opens the gift calendar's next door; door is its number (1 to 12)", "placeholders": {"door": {"type": "int"}}},
   "winterBannerNext": "Finish a run today to open door {door} of 12.",

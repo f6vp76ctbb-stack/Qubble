@@ -218,7 +218,7 @@ Store-Besuche (§1a).
 |---|---|---|---|---|---|
 | 1 | **Store-Grundlagen** | Kategorie „Puzzle", fünf Tags, „AI"-Label weg (`ANLEITUNG.md` 14.1–14.2) | du, 15 Min. | 0 | sofort |
 | 2 | **Upload-Schlüssel** | `ANLEITUNG.md` 9; danach lade ich Versionen und Eintrag selbst hoch, auch das Weihnachts-Update | du, einmal | 0 | diese Woche |
-| 3 | **Weihnachts-Event** | Update „Winter mit den Qubbies" (Winter-Look, Mütze für alle Qubbies, Geschenk-Kalender, alles gratis), Event-Karte über Neujahr (18.12.–14.01., vier Wochen), Featuring-Antrag, Weihnachts-Screenshots, YouTube-Trailer quer (Spiele-Tab: höchstens 21 Tage alt), Reels/Shorts/TikToks | ich baue, du reichst ein | 0 | Antrag **bis Fr 04.12.** (Featuring), sonst bis 14.12. |
+| 3 | **Weihnachts-Event** | Update „Winter mit den Qubbies" (Winter-Look, Mütze für alle Qubbies, Geschenk-Kalender, alles gratis), im Spiel 01.12.–14.01. (ab 1.8.1), Event-Karte vier Wochen ab Einreichtag + 4 Tage (03.12.: so früh wie möglich, damit ohne Featuring), Weihnachts-Screenshots, YouTube-Trailer quer (Spiele-Tab: höchstens 21 Tage alt), Reels/Shorts/TikToks | ich baue, du reichst ein | 0 | Karte **sofort** einreichen (Stand 03.12.) |
 | 4 | **Teilen in der App** | Daily-Ergebnis als Bild mit Mini-Brett (Wordle-Prinzip) und „Schlag meinen Score"-Link auf dasselbe Brett | ich | 0 | mit dem Update |
 | 5 | **Freunde einladen** | Einladungs-Link über den Play Install Referrer; beide bekommen ein Extra, nur Kosmetik (Regeln oben in `CLAUDE.md`) | ich | 0 | mit dem Update |
 | 6 | **Erste Bewertungen** | Leute, die wirklich spielen, um eine ehrliche Bewertung bitten — nichts dafür geben, keine Tauschringe (Richtlinie) | du | 0 | sofort |

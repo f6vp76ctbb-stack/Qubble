@@ -2696,7 +2696,7 @@ abstract class L10n {
   /// **'Christmas Night'**
   String get themeXmas;
 
-  /// Banner on the home screen during the winter event (18 Dec to 14 Jan): its name, as in the Play Store event card
+  /// Banner on the home screen during the winter event (1 Dec to 14 Jan): its name, as in the Play Store event card
   ///
   /// In en, this message translates to:
   /// **'Winter with the Qubbies'**

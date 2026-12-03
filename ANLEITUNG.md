@@ -17,7 +17,7 @@ in der es sich lohnt. Unten steht kurz, was schon erledigt ist.
 | # | Was | Warum jetzt | Wer |
 |---|---|---|---|
 | 15 | [Dezember: Spieler holen, Weihnachts-Event](#15--dezember-spieler-holen-weihnachts-event) | 02.12.: beide Apps weiter bei „10+“. Für ein Weihnachts-Event mit Featuring muss die Event-Karte bis **Fr 04.12.** eingereicht sein | du → ich |
-| 1 | [1.8.0 veröffentlichen: Weihnachts-Update](#1--180-veröffentlichen-weihnachts-update) | **Entwurf liegt seit 02.12. in der Produktion;** muss vor dem Event-Start 18.12. bei allen sein, **ausrollen bis 11.12.** Enthält den Banner-Fix, 1.7.1 entfällt | du rollst aus |
+| 1 | [1.8.0 veröffentlichen: Weihnachts-Update](#1--180-veröffentlichen-weihnachts-update) | **Ausgerollt 03.12. auf 20 %** (ab Googles Freigabe); 100 % nach einem Tag ohne Auffälligkeiten, spätestens 15.12. Für dich nichts zu tun. Enthält den Banner-Fix, 1.7.1 entfällt | ich |
 | 14 | [Mehr Nutzer: Kategorie, Tags, KI-Label, Event, Play Shorts, Zahlen](#14--mehr-nutzer-kategorie-tags-ki-label-event-play-shorts-zahlen) | 20.11.: Play zeigt „10+ Downloads"; seit 09.10. hat sich kein neuer Spieler einen Namen gegeben. Qubble steht in „Casual" ohne Tags, jedes Store-Bild trägt das Label „AI" | du (15 Min.) → ich |
 | 13 | [Social: Link in Bio, YouTube neu verbinden](#13--social-link-in-bio-youtube-neu-verbinden) | 18.11.: ~14.000 Aufrufe, 0 Store-Besuche. Ohne klickbaren Link führt kein Reel in den Store | du |
 | 11 | [Zahlen festhalten](#11--zahlen-festhalten) | **Vor** dem neuen Store-Eintrag, sonst gibt es kein Vorher | du → ich |
@@ -193,11 +193,20 @@ Was zu tun ist:
    (Code 21)** in der Produktion, mit „Was ist neu" aus
    `docs/release-notes/1.8.0-*.txt` (de-DE, en-US, es-419, es-ES, pt-BR).
    Per API nachgesehen: Produktion zeigt „1.8.0 draft" neben 1.7.0.
-2. **Du: den Entwurf ausrollen, spätestens Freitag, 11.12.** Wie lange
-   Googles Prüfung dauert, legt Google nicht fest; deshalb eine Woche Puffer
-   vor dem 18.12.
-3. **Rollout:** 20 %, nach einem Tag Android Vitals und Crashlytics ansehen,
-   dann 100 % — spätestens 15.12.
+2. ✅ **Ausgerollt 03.12. (ich, auf deinen Wunsch „Kannst du den nicht
+   ausrollen?"):** 20 % über die API (`tool/play_publish.py rollout`),
+   nachgesehen: Produktion zeigt 1.8.0 „inProgress" bei 20 %, 1.7.0 für den
+   Rest. Vorher prüft Google; wie lange das dauert, legt Google nicht fest.
+3. **100 % (ich):** nach einem Tag bei 20 % ohne Auffälligkeiten in Android
+   Vitals und Crashlytics, spätestens 15.12. (`play_publish.py rollout
+   --complete`). Der Schlüssel liegt nur in dieser Sitzung; sobald das
+   GitHub-Geheimnis steht (Schritt 9), geht es auch über den Workflow
+   „Play Store", Aktion `rollout`.
+   *Optional, du:* Damit ich die Absturz- und ANR-Raten selbst lesen kann,
+   die „Google Play Developer Reporting API" im Cloud-Projekt
+   `108672510585` aktivieren. Googles Antwort am 03.12. (403) nannte dafür
+   diese Seite:
+   https://console.developers.google.com/apis/api/playdeveloperreporting.googleapis.com/overview?project=108672510585
 4. **Datensicherheit:** nichts Neues. Ein weiteres Spiel-Ereignis in der
    Statistik (`winter_door_opened`), wie alle nur mit Zustimmung.
 

@@ -7,8 +7,10 @@ name: Play Store (listing, release, reviews)
 # Started by hand: Actions → "Play Store (listing, release, reviews)" →
 # "Run workflow". The `check-…` actions change nothing: Google validates the
 # edit and it is thrown away. `publish-listing` puts texts and images live;
-# `draft-release` leaves a release in the Console ready to roll out — a
-# person presses that button, never this workflow.
+# `draft-release` leaves a release in the Console ready to roll out.
+# `rollout` presses that button for the release of main's version code (to
+# 20 %, 50 % or everyone) — run it only when the owner says so (owner,
+# 03.12.2026: "Kannst du den nicht ausrollen?").
 #
 # Required repository secret:
 #   PLAY_SERVICE_ACCOUNT_JSON   the full JSON key of a Google Cloud service
@@ -26,13 +28,15 @@ on:
       action:
         description: >-
           check-… changes nothing. publish-listing goes live. draft-release
-          leaves a draft in the Console.
+          leaves a draft in the Console. rollout sends main's version out.
         type: choice
         options:
           - check-listing
           - publish-listing
           - check-release
           - draft-release
+          - check-rollout
+          - rollout
           - reviews
         default: check-listing
       part:
@@ -72,6 +76,14 @@ on:
           that run's URL) whose PRODUCTION-ads bundle to upload
         type: string
         default: ''
+      rollout_to:
+        description: 'Rollout: the share of users the release of main''s version goes to'
+        type: choice
+        options:
+          - '20 %'
+          - '50 %'
+          - everyone
+        default: '20 %'
   schedule:
     # Mondays, early. Off the full hour on purpose.
     - cron: '17 5 * * 1'
@@ -130,7 +142,9 @@ jobs:
         run: python3 tool/play_publish.py selftest
 
       - name: Lay out the listings
-        if: steps.key.outputs.present == 'true' && env.ACTION != 'reviews'
+        if: >-
+          steps.key.outputs.present == 'true' && env.ACTION != 'reviews' &&
+          env.ACTION != 'check-rollout' && env.ACTION != 'rollout'
         env:
           SPAIN: ${{ inputs.spain }}
         run: |
@@ -180,6 +194,23 @@ jobs:
           ARGS=(--track production --status draft)
           if [ "$ACTION" = "draft-release" ]; then ARGS+=(--commit); fi
           python3 tool/play_publish.py release bundle/app-release.aab "${ARGS[@]}"
+
+      - name: Rollout
+        if: >-
+          steps.key.outputs.present == 'true' &&
+          (env.ACTION == 'check-rollout' || env.ACTION == 'rollout')
+        env:
+          TO: ${{ inputs.rollout_to }}
+        run: |
+          set -euo pipefail
+          case "$TO" in
+            '20 %') ARGS=(--fraction 0.2) ;;
+            '50 %') ARGS=(--fraction 0.5) ;;
+            everyone) ARGS=(--complete) ;;
+            *) echo "::error::unknown share: $TO"; exit 1 ;;
+          esac
+          if [ "$ACTION" = "rollout" ]; then ARGS+=(--commit); fi
+          python3 tool/play_publish.py rollout --track production "${ARGS[@]}"
 
       - name: Reviews of the last week
         if: steps.key.outputs.present == 'true' && env.ACTION == 'reviews'

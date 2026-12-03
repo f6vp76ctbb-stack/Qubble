@@ -1107,8 +1107,8 @@ es zulässt, dafür ohne Featuring.
       02.12. in der Produktion
 - [x] 1.8.0 ausrollen: 03.12. erst 20 %, dann 100 % (ich, auf Wunsch des
       Nutzers, per API)
-- [ ] 1.8.1 (Code 22): Event ab sofort (01.12.–14.01.); bauen, hochladen,
-      gleich 100 % (ich, `ANLEITUNG.md` 1)
+- [x] 1.8.1 (Code 22): Event ab sofort (01.12.–14.01.); 03.12. gebaut (Lauf
+      #45), hochgeladen und gleich 100 % (ich, per API; `ANLEITUNG.md` 1)
 - [ ] Event-Karte einreichen (Nutzer): Start = Einreichtag + 4 Tage, fest 28
       Tage, ohne Featuring (`ANLEITUNG.md` 15.5)
 - [ ] Social: „Winter update coming soon" → „out now", sobald 1.8.1 im Store

@@ -570,13 +570,13 @@ alles so früh wie möglich" — Event ab sofort, Karte ohne Featuring.
   release … --commit`); **03.12. auf Wunsch des Nutzers ausgerollt**, erst
   20 %, dann 100 % (`play_publish.py rollout --fraction 0.2 | --complete
   --commit`, neu; im Workflow „Play Store" Aktion `rollout`). **1.8.1 (Code
-  22)** ändert nur den Zeitraum (Event ab sofort) und geht gleich auf 100 %
-  (`ANLEITUNG.md` 1). Den
+  22)** ändert nur den Zeitraum (Event ab sofort); 03.12. gebaut (Lauf #45),
+  hochgeladen und gleich auf 100 % (`ANLEITUNG.md` 1). Den
   Schlüssel gibt es nur als Upload dieser Session, nie im Repo; der Nutzer
   ersetzt ihn durch einen neuen im GitHub-Geheimnis.
 - **Upload-Fallen:** Artefakte von GitHub Actions liegen auf
-  `productionresultssa14.blob.core.windows.net` (für die Umgebung
-  „Standard" freigegeben, 02.12.). Ein 76-MB-Bundle braucht beim Upload
+  `productionresultssa14.blob.core.windows.net` oder `…sa15…` (der Host
+  wechselt; beide für die Umgebung „Standard" freigegeben, 02. und 03.12.). Ein 76-MB-Bundle braucht beim Upload
   länger als die 60 s Standard-Timeout des Clients: `play_publish.py` lädt
   jetzt in 16-MB-Teilen mit 900 s Timeout, und 308 gilt nicht als
   Weiterleitung (sonst „RedirectMissingLocation").

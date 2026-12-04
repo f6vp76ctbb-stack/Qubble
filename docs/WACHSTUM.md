@@ -235,7 +235,7 @@ Store-Besuche (§1a).
 | 6 | **Erste Bewertungen** | Leute, die wirklich spielen, um eine ehrliche Bewertung bitten — nichts dafür geben, keine Tauschringe (Richtlinie) | du | 0 | sofort |
 | 7 | **TikTok** | in Buffer wieder verbinden (seit 17.11. getrennt) und X dafür abwählen (0 Impressionen) — Buffer erlaubt drei Kanäle | du, 2 Min. | 0 | sofort |
 | 8 | **Social nach Zahlen** | Instagram: Qubbie-Spielszenen um 18:00; YouTube: Quiz-Serie; neu: **Entwickler-Tagebuch** („Tag 1: Mein Spiel hat 10 Downloads"), ehrlich, als Serie — der Entwickler-Clip hatte die längste Sehdauer (6,1 s) | ich; deine Stimme/dein Gesicht optional | 0 | ab sofort |
-| 9 | **Presse & Communities** | Pressemappe (DE/EN), Mails an deutsche Tech-Blogs, Reddit-Posts (r/AndroidGaming mit [DEV], r/playmygame, r/IndieGaming), Big Indie Pitch | ich schreibe, du schickst/postest | 0 (Ticket) | Dez.; Pitch bis 05.01. |
+| 9 | **Presse & Communities** | Pressemappe (DE/EN), Mails an deutsche Tech-Blogs, Reddit-Posts (r/AndroidGaming mit [DEV], r/playmygame, r/IndieGaming), Big Indie Pitch | ich schreibe, du schickst/postest | 0 (Ticket) | Texte und Pressemappe fertig 04.12. (`docs/PRESSE.md`); Pitch bis 05.01. |
 | 10 | **Bezahlter Test** | Google-App-Kampagne Android in Brasilien + Mexiko (Eintrag auf pt/es vorhanden), um 20 $/Tag, 26.12.–08.01.; bringt Installationstempo und echte Bindungszahlen | du (Budget), ich (Videos, Auswertung) | ≈ 280 € | nach Weihnachten |
 | 11 | **Web-Portal** | CrazyGames „Basic Launch" mit dem vorhandenen Web-Build; ob ein Store-Link im Spiel erlaubt ist, ist offen | ich baue, du Konto | 0 | Januar, wenn du willst |
 | 12 | **iOS** | App Store über Codemagic | du Konto, ich Build | 99 $/Jahr | Januar, wenn du willst |

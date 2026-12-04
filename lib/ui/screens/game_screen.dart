@@ -1,6 +1,7 @@
 /// The main play screen: score header, board, tray and game-over overlay.
 library;
 
+import 'package:flutter/foundation.dart' show Uint8List;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -25,10 +26,13 @@ import '../effects.dart';
 import '../format.dart';
 import '../l10n_maps.dart';
 import '../rewarded_action.dart';
+import '../share_card.dart';
+import '../state/cosmetic_controller.dart';
 import '../state/game_controller.dart';
 import '../state/notifications_controller.dart';
 import '../state/pet_controller.dart';
 import '../state/settings_controller.dart';
+import '../state/skin_controller.dart';
 import '../state/stats_consent_controller.dart';
 import '../state/theme_controller.dart';
 import '../theme.dart';
@@ -1764,25 +1768,23 @@ class _GameOverOverlay extends ConsumerWidget {
                                   final messenger = ScaffoldMessenger.maybeOf(
                                     context,
                                   );
-                                  final outcome =
-                                      await ref.read(sharerProvider)(
-                                        snap.isDaily
-                                            ? buildDailyShareText(
-                                                l10n: l10n,
-                                                board: snap.board,
-                                                score: snap.score,
-                                                bestCombo: snap.runBestCombo,
-                                                date: DateTime.now(),
-                                                stars: DailyGoal.starsFor(
-                                                  snap.score,
-                                                ),
-                                                rank: controller.knownDailyRank,
-                                              )
-                                            : buildBestShareText(
-                                                l10n: l10n,
-                                                score: snap.score,
-                                              ),
-                                      );
+                                  final outcome = snap.isDaily
+                                      ? await shareDailyResult(
+                                          context: context,
+                                          ref: ref,
+                                          l10n: l10n,
+                                          board: snap.board,
+                                          score: snap.score,
+                                          bestCombo: snap.runBestCombo,
+                                          date: DateTime.now(),
+                                          rank: controller.knownDailyRank,
+                                        )
+                                      : await ref.read(sharerProvider)(
+                                          buildBestShareText(
+                                            l10n: l10n,
+                                            score: snap.score,
+                                          ),
+                                        );
                                   // Only the clipboard route needs saying: a share sheet
                                   // that opened is its own feedback, and a cancel was the
                                   // player's own decision.
@@ -2386,6 +2388,10 @@ class _StarterCard extends ConsumerWidget {
 /// place, once known), the board as emoji, and where to play it. Built here
 /// rather than in an ARB string so the URL lives in one place instead of once
 /// per language.
+///
+/// Without [withGrid] it is the caption under the result card
+/// (lib/ui/share_card.dart): the picture already shows the board, so the
+/// eight rows of emoji would only repeat it.
 String buildDailyShareText({
   required L10n l10n,
   required Board board,
@@ -2394,6 +2400,7 @@ String buildDailyShareText({
   required DateTime date,
   required int stars,
   ({int rank, int total})? rank,
+  bool withGrid = true,
 }) {
   return [
     l10n.dailyShareHeadline(DailyChallenge.dateKey(date)),
@@ -2403,10 +2410,72 @@ String buildDailyShareText({
       if (rank != null) l10n.dailyRank(rank.rank, rank.total),
     ].join(' · '),
     '',
-    DailyShare.grid(board),
-    '',
+    if (withGrid) ...[DailyShare.grid(board), ''],
     l10n.dailySharePlay(kQubblePlayShareUrl),
   ].join('\n');
+}
+
+/// Shares a finished Daily: the result card as a picture, with the text
+/// (without its emoji grid) as the caption. If the card cannot be drawn, the
+/// text goes alone, grid and all, and nothing is lost but the picture.
+///
+/// Everything taken from [context] and [ref] is taken before the first
+/// await: the game-over panel may be gone by the time the card is ready.
+Future<ShareOutcome> shareDailyResult({
+  required BuildContext context,
+  required WidgetRef ref,
+  required L10n l10n,
+  required Board board,
+  required int score,
+  required int bestCombo,
+  required DateTime date,
+  ({int rank, int total})? rank,
+}) async {
+  final stars = DailyGoal.starsFor(score);
+  final direction = Directionality.of(context);
+  final theme = ref.read(activeThemeProvider);
+  final skin = ref.read(activeSkinProvider);
+  final accessory = ref.read(activeAccessoryProvider);
+  final shareText = ref.read(sharerProvider);
+  final shareImage = ref.read(imageSharerProvider);
+  String text({required bool withGrid}) => buildDailyShareText(
+    l10n: l10n,
+    board: board,
+    score: score,
+    bestCombo: bestCombo,
+    date: date,
+    stars: stars,
+    rank: rank,
+    withGrid: withGrid,
+  );
+
+  final Uint8List png;
+  try {
+    png = await DailyShareCard.render(
+      text: DailyCardText.of(
+        l10n,
+        score: score,
+        bestCombo: bestCombo,
+        date: date,
+        rank: rank,
+      ),
+      board: board,
+      stars: stars,
+      theme: theme,
+      skin: skin,
+      accessory: accessory,
+      direction: direction,
+    );
+  } catch (e) {
+    debugPrint('result card failed, sharing the text alone: $e');
+    return shareText(text(withGrid: true));
+  }
+  return shareImage(
+    png: png,
+    fileName: 'qubble-daily-${DailyChallenge.dateKey(date)}.png',
+    caption: text(withGrid: false),
+    fallbackText: text(withGrid: true),
+  );
 }
 
 /// A new endless best, as a score for a friend to beat, and where to play.

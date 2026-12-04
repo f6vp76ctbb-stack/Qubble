@@ -16,7 +16,7 @@ in der es sich lohnt. Unten steht kurz, was schon erledigt ist.
 
 | # | Was | Warum jetzt | Wer |
 |---|---|---|---|
-| 15 | [Dezember: Spieler holen, Weihnachts-Event](#15--dezember-spieler-holen-weihnachts-event) | 03.12.: Event-Karte auf Englisch angelegt — Deutsch, Spanisch, Portugiesisch gehören ins **selbe** Event, kein zweites (Punkt 5). Winter-Bilder sind im Store (Punkt 9) | du |
+| 15 | [Dezember: Spieler holen, Weihnachts-Event](#15--dezember-spieler-holen-weihnachts-event) | 04.12.: Event-Karte veröffentlicht, nur Englisch — bleibt so (Punkt 5). Winter-Bilder für Handy und Tablet (Punkt 9) und die Vorschauvideos (Schritt 3) sind in allen Einträgen | du |
 | 1 | [1.8.1 veröffentlichen: Weihnachts-Event ab sofort](#1--181-veröffentlichen-weihnachts-event-ab-sofort) | 03.12.: 1.8.1 für alle ausgerollt (ab Googles Freigabe); es startet das Event sofort statt am 18.12. und ersetzt 1.8.0. Für dich nichts zu tun | ich |
 | 14 | [Mehr Nutzer: Kategorie, Tags, KI-Label, Event, Play Shorts, Zahlen](#14--mehr-nutzer-kategorie-tags-ki-label-event-play-shorts-zahlen) | 20.11.: Play zeigt „10+ Downloads"; seit 09.10. hat sich kein neuer Spieler einen Namen gegeben. Qubble steht in „Casual" ohne Tags, jedes Store-Bild trägt das Label „AI" | du (15 Min.) → ich |
 | 13 | [Social: Link in Bio, YouTube neu verbinden](#13--social-link-in-bio-youtube-neu-verbinden) | 18.11.: ~14.000 Aufrufe, 0 Store-Besuche. Ohne klickbaren Link führt kein Reel in den Store | du |
@@ -58,34 +58,34 @@ In dieser Reihenfolge:
    möglich" — das Event läuft im Spiel ab 1.8.1 sofort (01.12.–14.01.), die
    Event-Karte startet so früh, wie Google es zulässt. Featuring entfällt
    damit (Punkt 5).
-5. **Event-Karte einreichen, so bald wie möglich — am besten heute.** Ich
-   kann sie nicht hochladen: Die Play-API hat dafür keine Schnittstelle, und
-   die Console sehe ich nicht. Google prüft bis zu 4 Tage und empfiehlt,
-   mindestens 4 Tage vor dem Start einzureichen. Also **Start = Tag des
-   Einreichens + 4 Tage, 00:00** — heute eingereicht: **Mo 07.12.2026**.
-   Ein „Major update" läuft fest 28 Tage, bei Start 07.12. also bis
-   einschließlich 03.01. **Kein Featuring:** Google verlangt dafür 14 Tage
-   Vorlauf (heute eingereicht: Start frühestens 17.12.) und bietet es nur
-   Titeln, die die Kriterien für „Premium growth tools" erfüllen. Vorschau:
-   ja, so viele Tage, wie bis zum Start bleiben. Alles steht so in Googles
-   Hilfe (12929029, 12932541, gelesen 03.12.). Alle Werte, beide Bilder und
-   die Texte in en/de/es/pt liegen in **`store-assets/event-winter/`**; die
-   Tabelle in `TEXTE.md` sagt, was in welches Feld gehört. Nach dem
-   Einreichen lässt sich nichts mehr ändern — sieht ein Feld anders aus,
-   vorher Screenshot an mich.
+5. **Event-Karte — veröffentlicht (du, 04.12.: „Event ist schon
+   veröffentlicht"), nur auf Englisch.** Ich kann Event-Karten nicht
+   hochladen: Die Play-API hat dafür keine Schnittstelle. Google prüft bis
+   zu 4 Tage; ein „Major update" läuft höchstens 28 Tage; kein Featuring
+   (dafür 14 Tage Vorlauf und die Kriterien für „Premium growth tools").
+   Alles steht so in Googles Hilfe (12929029, 12932541, gelesen 03.12.).
+   Werte, Bilder und Texte (en/de/es/pt): **`store-assets/event-winter/`**,
+   Feldzuordnung in `TEXTE.md`.
 
-   **Sprachen (03.12.):** Du hast die Karte auf Englisch angelegt. Google
-   (12932541, gelesen 03.12.): Übersetzungen gehören ins selbe Event
-   (Schritt „Localize": „select the additional languages you'd like to
-   provide for your event"); „You cannot have events that are identical or
-   very similar to each other live at the same time"; „You can't edit your
-   event after you submit it". Also:
-   - **Noch nicht eingereicht:** Deutsch, Spanisch und Portugiesisch in
-     genau diesem Event ergänzen. Texte: `store-assets/event-winter/import-de-es-pt.txt`
-     (auch als Datei für „Events mit KI importieren").
-   - **Schon eingereicht:** kein zweites Event mit denselben Inhalten in
-     anderen Sprachen. Sag mir Bescheid, dann suche ich einen Weg, der
-     nicht gegen die Regel verstößt.
+   **Sprachen: bleibt Englisch — meine Empfehlung.** Google (12932541,
+   12932229, gelesen 04.12.):
+   - „You can't edit your event after you submit it" — Sprachen lassen
+     sich nicht nachtragen.
+   - „You cannot have events that are identical or very similar to each
+     other live at the same time" — ein zweites Event mit denselben
+     Inhalten auf Deutsch, Spanisch, Portugiesisch darf nicht parallel
+     laufen; eine Ausnahme für andere Sprachen nennt Google nicht.
+   - Was Nutzer mit anderer Gerätesprache sehen, schreibt Google nicht.
+   - Regelkonform ginge nur: „Copy event" („an exact replica of the event
+     saved with a new event name and event ID"), dort die Sprachen
+     ergänzen, einreichen und das Original mit „Stop event" beenden, bevor
+     die Kopie startet. Die Prüfung dauert bis zu 4 Tage, und ob ein
+     beendetes Event wiederkommt, steht nirgends — Lücke oder Überschneidung
+     sind möglich. Der Gewinn: Text auf Deutsch, Spanisch, Portugiesisch
+     statt Englisch, für knapp vier Wochen. Das lohnt das Risiko nicht.
+
+   **Beim nächsten Event:** alle vier Sprachen vor dem Einreichen eintragen
+   (Muster: `store-assets/event-winter/import-de-es-pt.txt`).
 6. **TikTok in Buffer wieder verbinden** und X dafür abwählen. Buffer erlaubt
    drei Kanäle; X hatte bei jedem Post 0 Impressionen, TikTok ist die
    Plattform der Block-Puzzles.
@@ -411,20 +411,14 @@ Klickwege kenne ich nicht, schick einen Screenshot, wenn etwas anders aussieht.
   `https://www.youtube.com/watch?v=cf_lFxchW0s`, es-419
   `https://www.youtube.com/watch?v=kTnDCXfITuU`, pt-BR
   `https://www.youtube.com/watch?v=WDt0dsBvEMM`.
-  **Stand 03.12. (per API gelesen):** en-US hat den Link, **de-DE, es-419,
-  pt-BR und es-ES haben kein Vorschauvideo** — laut Google-Hilfe braucht ein
-  Spiel es, um in manchen Bereichen von Play zu erscheinen („Your game
-  requires a preview video to be shown in certain parts of Google Play").
-  👤 **Sag mir „Videos rein"**, dann setze ich sie mit
-  `tool/play_publish.py videos --commit` (Links in
-  `store-assets/listing/<code>/video.txt`; Google hat die Änderung am 03.12.
-  geprüft und angenommen, veröffentlicht ist sie nicht: die
-  Sicherheitsprüfung dieser Sitzung lässt das nur mit deinem ausdrücklichen
-  OK zu). Oder selbst eintragen: laut Google-Hilfe im Abschnitt „Graphics",
-  Feld „preview video" (Wortlaut der Hilfe vom 15.11.: „You can upload
-  images and add a preview video in the “Graphics” section", „entering a
-  YouTube URL in the "preview video" field"); wie es in deiner deutschen
-  Console heißt, sehe ich nicht.
+  ✓ **Im Store seit 04.12. (ich, auf dein „Mach weiter"):** Bis dahin hatte
+  nur en-US den Link; de-DE, es-419, pt-BR und es-ES hatten kein
+  Vorschauvideo — laut Google-Hilfe braucht ein Spiel es, um in manchen
+  Bereichen von Play zu erscheinen („Your game requires a preview video to
+  be shown in certain parts of Google Play"). Jetzt hat jeder der fünf
+  Einträge seins (per API nachgelesen; es-ES zeigt das spanische).
+  Gesetzt mit `tool/play_publish.py videos --commit` aus
+  `store-assets/listing/<code>/video.txt`.
 - **`store-assets/video/qubble-showreel.mp4`** (17 s, hochkant, mit Ton,
   ohne Text): zwölf schnelle Szenen, jede ein anderes Design, ein anderer
   Effekt, ein anderes Qubbie. ✓ **Auf YouTube seit 15.11.:**

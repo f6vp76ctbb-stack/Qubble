@@ -1109,11 +1109,11 @@ es zulässt, dafür ohne Featuring.
       Nutzers, per API)
 - [x] 1.8.1 (Code 22): Event ab sofort (01.12.–14.01.); 03.12. gebaut (Lauf
       #45), hochgeladen und gleich 100 % (ich, per API; `ANLEITUNG.md` 1)
-- [ ] Event-Karte einreichen (Nutzer): Start = Einreichtag + 4 Tage, fest 28
-      Tage, ohne Featuring (`ANLEITUNG.md` 15.5). 03.12.: auf Englisch
-      angelegt; de/es/pt gehören ins selbe Event — Google: keine „identical
-      or very similar" Events gleichzeitig (Texte:
-      `store-assets/event-winter/import-de-es-pt.txt`)
+- [x] Event-Karte einreichen (Nutzer): Start = Einreichtag + 4 Tage, höchstens
+      28 Tage, ohne Featuring. 04.12. veröffentlicht, nur auf Englisch —
+      bleibt so: nicht mehr änderbar, und ein zweites, gleiches Event in
+      de/es/pt darf nicht parallel laufen (`ANLEITUNG.md` 15.5). Nächstes
+      Event: alle vier Sprachen vor dem Einreichen
 - [x] Social: Winter-Texte ohne „coming soon"/„out now" — sie stimmen vor
       und nach Googles Freigabe (03.12.; `plan.json`, Buffer-Posts,
       Markenzeile der Winter-Reels)
@@ -1140,10 +1140,10 @@ es zulässt, dafür ohne Featuring.
       (`ANLEITUNG.md` 15.10)
 - [ ] 14.01.2027 abends: normale Store-Bilder zurück, Tablets und es-ES
       eingeschlossen (eingeplant; `ANLEITUNG.md` 15.9)
-- [ ] Vorschauvideo in allen vier Store-Einträgen: en-US hat eins, de/es/pt
-      nicht (03.12. per API gelesen); die Links der 16.11.-Videos liegen in
-      `store-assets/listing/<code>/video.txt`, `tool/play_publish.py videos`
-      hat Google geprüft, Veröffentlichen wartet aufs OK (`ANLEITUNG.md` 3). Der „Trailer
+- [x] Vorschauvideo in allen Store-Einträgen: bis 03.12. hatte nur en-US
+      eins; seit 04.12. auch de-DE, es-419, pt-BR und es-ES (die Links der
+      16.11.-Videos, `store-assets/listing/<code>/video.txt`,
+      `tool/play_publish.py videos`; per API nachgelesen). Der „Trailer
       quer" fällt weg: die 21-Tage-Regel betrifft nur die YouTube-Kanal-
       Einbindung, nicht das Vorschauvideo (`docs/WACHSTUM.md` §1b)
 - [ ] Reels/Shorts/TikToks —

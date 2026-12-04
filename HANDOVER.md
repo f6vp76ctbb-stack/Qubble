@@ -598,10 +598,13 @@ alles so früh wie möglich" — Event ab sofort, Karte ohne Featuring.
   geplante Nachricht diese Session daran, den normalen Satz zurückzuholen
   (`images: standard`, `spain: true`). Die Theme-Zahl in Store-Bildern zählt `xmas` nicht
   mit (`eventReward`), wie der Beschreibungstext.
-- **Event-Karte, Sprachen:** der Nutzer hat sie 03.12. auf Englisch
-  angelegt. Google erlaubt keine „identical or very similar" Events
-  gleichzeitig; de/es/pt gehören ins selbe Event, solange es nicht
-  eingereicht ist (`ANLEITUNG.md` 15.5).
+- **Event-Karte, Sprachen:** der Nutzer hat sie am 04.12. nur auf Englisch
+  veröffentlicht. Google: nach dem Einreichen nicht änderbar, keine
+  „identical or very similar" Events gleichzeitig; der einzige
+  regelkonforme Weg (Kopie mit Sprachen, Original stoppen) lohnt das
+  Risiko nicht — bleibt so, nächstes Event vor dem Einreichen in allen vier
+  Sprachen (`ANLEITUNG.md` 15.5). Vorschauvideos: seit 04.12. in allen fünf
+  Einträgen (`tool/play_publish.py videos`).
 
 ---
 

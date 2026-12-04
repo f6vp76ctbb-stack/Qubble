@@ -493,5 +493,8 @@
   "allClearBanner": "¡Tablero limpio!",
   "gameBeatLabel": "A SUPERAR",
   "dailyBeatWon": "¡Superaste {score} puntos!",
-  "dailyBeatMissed": "Había que superar {score} puntos."
+  "dailyBeatMissed": "Había que superar {score} puntos.",
+  "homeInviteFriends": "Invitar amigos",
+  "inviteShareText": "¡Juega Qubble conmigo! Un puzzle de bloques con un desafío nuevo cada día.",
+  "inviteCopied": "Invitación copiada al portapapeles"
 }

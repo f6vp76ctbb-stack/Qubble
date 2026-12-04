@@ -55,6 +55,7 @@ void main() {
       ('an empty one', ''),
       ('a search on Play', 'utm_source=google-play&utm_medium=organic'),
       ('a shared best score', 'utm_source=qubble&utm_medium=best_share'),
+      ('an invitation from the menu', 'utm_source=qubble&utm_medium=invite'),
       (
         'a Daily shared before 1.9.0',
         'utm_source=qubble&utm_medium=daily_share',

@@ -1712,4 +1712,14 @@ class L10nDe extends L10n {
   String dailyBeatMissed(String score) {
     return 'Zu schlagen waren $score Punkte.';
   }
+
+  @override
+  String get homeInviteFriends => 'Freunde einladen';
+
+  @override
+  String get inviteShareText =>
+      'Spiel Qubble mit mir! Ein Block-Puzzle, jeden Tag mit neuer Challenge.';
+
+  @override
+  String get inviteCopied => 'Einladung in die Zwischenablage kopiert';
 }

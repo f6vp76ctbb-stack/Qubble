@@ -1832,4 +1832,14 @@ class L10nAr extends L10n {
   String dailyBeatMissed(String score) {
     return 'The score to beat was $score points.';
   }
+
+  @override
+  String get homeInviteFriends => 'Invite friends';
+
+  @override
+  String get inviteShareText =>
+      'Play Qubble with me! A block puzzle with a new challenge every day.';
+
+  @override
+  String get inviteCopied => 'Invitation copied to the clipboard';
 }

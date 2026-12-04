@@ -493,5 +493,8 @@
   "allClearBanner": "Blitzblank!",
   "gameBeatLabel": "ZU SCHLAGEN",
   "dailyBeatWon": "Du hast {score} Punkte geschlagen!",
-  "dailyBeatMissed": "Zu schlagen waren {score} Punkte."
+  "dailyBeatMissed": "Zu schlagen waren {score} Punkte.",
+  "homeInviteFriends": "Freunde einladen",
+  "inviteShareText": "Spiel Qubble mit mir! Ein Block-Puzzle, jeden Tag mit neuer Challenge.",
+  "inviteCopied": "Einladung in die Zwischenablage kopiert"
 }

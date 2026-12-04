@@ -1136,8 +1136,14 @@ es zulässt, dafür ohne Featuring.
       der Startseite (keine App Links). Messbar nur über die Play-Berichte
       (UTM `daily_share`): Ereignisse vor der Statistik-Einwilligung
       verwirft die App
-- [ ] Freunde einladen über den Play Install Referrer; Extra für beide, nur
-      Kosmetik
+- [x] Freunde einladen (04.12., kommt mit 1.9.0): Knopf „Freunde einladen"
+      im Hauptmenü teilt eine Zeile übers Spiel und den Play-Link (UTM
+      `invite`). Entscheidung Nutzer 04.12.: **ohne Belohnung** für beide —
+      Google: „We prohibit any manipulation of ratings, reviews, or install
+      counts" (support.google.com/googleplay/android-developer/answer/9898684);
+      die Seite nennt „incentivized reviews and ratings", Belohnungen fürs
+      Einladen erwähnt sie nicht — nach der früheren Sperre kein Risiko.
+      Kein Server nötig
 - [x] Event-Karte: Bilder 1920×1080 + quadratisch ohne Text, Texte en/de/es/pt,
       Feldwerte (`store-assets/event-winter/`, `tool/generate_winter_event_images.dart`);
       Winter-Look `xmas` (nie verkäuflich) und Wintermütze für alle Qubbies gezeichnet

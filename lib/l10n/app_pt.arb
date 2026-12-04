@@ -493,5 +493,8 @@
   "allClearBanner": "Tabuleiro limpo!",
   "gameBeatLabel": "PARA BATER",
   "dailyBeatWon": "Você bateu {score} pontos!",
-  "dailyBeatMissed": "Era preciso bater {score} pontos."
+  "dailyBeatMissed": "Era preciso bater {score} pontos.",
+  "homeInviteFriends": "Convidar amigos",
+  "inviteShareText": "Jogue Qubble comigo! Um jogo de blocos com um desafio novo todo dia.",
+  "inviteCopied": "Convite copiado para a área de transferência"
 }

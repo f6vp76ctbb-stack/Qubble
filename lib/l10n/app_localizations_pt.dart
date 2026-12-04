@@ -1745,4 +1745,14 @@ class L10nPt extends L10n {
   String dailyBeatMissed(String score) {
     return 'Era preciso bater $score pontos.';
   }
+
+  @override
+  String get homeInviteFriends => 'Convidar amigos';
+
+  @override
+  String get inviteShareText =>
+      'Jogue Qubble comigo! Um jogo de blocos com um desafio novo todo dia.';
+
+  @override
+  String get inviteCopied => 'Convite copiado para a área de transferência';
 }

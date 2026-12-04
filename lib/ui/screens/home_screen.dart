@@ -15,6 +15,7 @@ import '../../game/streak.dart';
 import '../../l10n/app_localizations.dart';
 import '../../monetization/ads.dart';
 import '../../monetization/iap.dart';
+import '../../services/sharing.dart';
 import '../format.dart';
 import '../l10n_maps.dart';
 import '../rewarded_action.dart';
@@ -75,6 +76,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ),
     );
     return false;
+  }
+
+  /// Shares an invitation: a line about the game and the Play link. Only
+  /// the clipboard route needs saying, as on the game over: a share sheet
+  /// that opened is its own feedback.
+  Future<void> _inviteFriends() async {
+    final l10n = L10n.of(context);
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final outcome = await ref.read(sharerProvider)(
+      buildInviteShareText(l10n: l10n),
+    );
+    if (outcome != ShareOutcome.copied) return;
+    messenger?.showSnackBar(SnackBar(content: Text(l10n.inviteCopied)));
   }
 
   void _openGame(BuildContext context) {
@@ -738,6 +752,31 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                   ),
                                 ),
                               ],
+                            ),
+                            const SizedBox(height: 8),
+                            // Shares the Play link; no reward for anyone
+                            // (owner, 04.12.2026; buildInviteShareText).
+                            TextButton.icon(
+                              key: const ValueKey('home-invite'),
+                              onPressed: _inviteFriends,
+                              style: TextButton.styleFrom(
+                                foregroundColor: GridColors.textPrimary,
+                              ),
+                              icon: const Icon(
+                                Icons.person_add_alt_1_rounded,
+                                size: 20,
+                              ),
+                              label: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  l10n.homeInviteFriends,
+                                  maxLines: 1,
+                                  style: const TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
                             ),
                             const Spacer(),
                           ],

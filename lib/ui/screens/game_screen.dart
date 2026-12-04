@@ -2504,6 +2504,21 @@ Future<ShareOutcome> shareDailyResult({
   );
 }
 
+/// An invitation from the menu: a line about the game, and where to get it.
+///
+/// It brings no reward, to the one inviting or the one invited (owner,
+/// 04.12.2026). Google: "We prohibit any manipulation of ratings, reviews,
+/// or install counts" (support.google.com/googleplay/android-developer/
+/// answer/9898684). The page names incentivized reviews and ratings and
+/// says nothing about rewards for an invitation; none is given.
+String buildInviteShareText({required L10n l10n}) {
+  return [
+    l10n.inviteShareText,
+    '',
+    l10n.dailySharePlay(kQubbleInviteUrl),
+  ].join('\n');
+}
+
 /// A new endless best, as a score for a friend to beat, and where to play.
 String buildBestShareText({required L10n l10n, required int score}) {
   return [
@@ -2649,6 +2664,11 @@ String dailyShareUrl({required DateTime date, required int score}) =>
 const String kQubbleBestShareUrl =
     '$kQubblePlayListingUrl'
     '&referrer=utm_source%3Dqubble%26utm_medium%3Dbest_share';
+
+/// The same listing for an invitation from the menu (owner, 04.12.2026).
+const String kQubbleInviteUrl =
+    '$kQubblePlayListingUrl'
+    '&referrer=utm_source%3Dqubble%26utm_medium%3Dinvite';
 
 /// Game over: the winter calendar door this run opened, and what was in it
 /// (lib/game/winter_event.dart). Paid already; nothing to tap.

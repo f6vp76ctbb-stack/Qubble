@@ -972,5 +972,11 @@
   "@dailyBeatWon": {"description": "Game over of a Daily a friend shared: this run scored more than they did; {score} is their score, formatted", "placeholders": {"score": {"type": "String"}}},
   "dailyBeatWon": "You beat {score} points!",
   "@dailyBeatMissed": {"description": "Game over of a Daily a friend shared: this run did not score more than they did; {score} is their score, formatted", "placeholders": {"score": {"type": "String"}}},
-  "dailyBeatMissed": "The score to beat was {score} points."
+  "dailyBeatMissed": "The score to beat was {score} points.",
+  "@homeInviteFriends": {"description": "Main menu: a text button under the tiles that shares an invitation (a line about the game and the Play link). Nobody gets a reward for it"},
+  "homeInviteFriends": "Invite friends",
+  "@inviteShareText": {"description": "First line of the invitation shared from the main menu; the Play link follows on its own line"},
+  "inviteShareText": "Play Qubble with me! A block puzzle with a new challenge every day.",
+  "@inviteCopied": {"description": "Snackbar when the device has no share menu (a browser) and the invitation went to the clipboard instead"},
+  "inviteCopied": "Invitation copied to the clipboard"
 }

@@ -3169,6 +3169,24 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'The score to beat was {score} points.'**
   String dailyBeatMissed(String score);
+
+  /// Main menu: a text button under the tiles that shares an invitation (a line about the game and the Play link). Nobody gets a reward for it
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get homeInviteFriends;
+
+  /// First line of the invitation shared from the main menu; the Play link follows on its own line
+  ///
+  /// In en, this message translates to:
+  /// **'Play Qubble with me! A block puzzle with a new challenge every day.'**
+  String get inviteShareText;
+
+  /// Snackbar when the device has no share menu (a browser) and the invitation went to the clipboard instead
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation copied to the clipboard'**
+  String get inviteCopied;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

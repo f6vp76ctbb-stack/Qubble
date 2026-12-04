@@ -627,7 +627,17 @@ alles so früh wie möglich" — Event ab sofort, Karte ohne Featuring.
   Analytics-Ereignis: vor der Statistik-Frage (erstes Spielende) verwirft
   `ConsentGatedAnalytics` alles. Tests: `test/game/daily_invite_test.dart`,
   `test/widget/daily_invite_flow_test.dart`. Kotlin kompiliert nur in der
-  CI (kein Android-SDK in der Cloud-Session).
+  CI (kein Android-SDK in der Cloud-Session); Build #46 auf dem Branch war
+  grün.
+- **Freunde einladen (04.12., kommt mit 1.9.0):** Text-Knopf unter den
+  Kacheln des Hauptmenüs (`home-invite`) teilt `buildInviteShareText`
+  (`game_screen.dart`): `inviteShareText` und der Play-Link
+  `kQubbleInviteUrl` (UTM `invite`, öffnet kein Daily). Entscheidung
+  Nutzer: **keine Belohnung**, für niemanden — Googles Richtlinie zu
+  Bewertungen und Installationen verbietet jede Manipulation der
+  Installationszahlen; Belohnungen fürs Einladen erwähnt sie nicht
+  ausdrücklich (Zitat und Quelle in `MASTERPLAN.md` Phase 10). Nicht wieder einführen ohne neue Entscheidung.
+  Test: `test/widget/invite_friends_test.dart`.
 - **Event-Karte, Sprachen:** der Nutzer hat sie am 04.12. nur auf Englisch
   veröffentlicht. Google: nach dem Einreichen nicht änderbar, keine
   „identical or very similar" Events gleichzeitig; der einzige

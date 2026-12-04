@@ -1732,4 +1732,17 @@ class L10nPt extends L10n {
 
   @override
   String get allClearBanner => 'Tabuleiro limpo!';
+
+  @override
+  String get gameBeatLabel => 'PARA BATER';
+
+  @override
+  String dailyBeatWon(String score) {
+    return 'Você bateu $score pontos!';
+  }
+
+  @override
+  String dailyBeatMissed(String score) {
+    return 'Era preciso bater $score pontos.';
+  }
 }

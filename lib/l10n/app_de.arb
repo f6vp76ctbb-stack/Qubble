@@ -490,5 +490,8 @@
   "petEffectOwn": "Bringt seinen eigenen Reihen-Effekt mit",
   "petEffectYours": "Fliegt mit deinem Reihen-Effekt",
   "petGrows": "Wächst mit jeder Reihe, die ihr zusammen räumt.",
-  "allClearBanner": "Blitzblank!"
+  "allClearBanner": "Blitzblank!",
+  "gameBeatLabel": "ZU SCHLAGEN",
+  "dailyBeatWon": "Du hast {score} Punkte geschlagen!",
+  "dailyBeatMissed": "Zu schlagen waren {score} Punkte."
 }

@@ -21,6 +21,7 @@ import 'services/analytics.dart';
 import 'services/audio.dart';
 import 'services/crash_reporter.dart';
 import 'services/firebase_boot.dart';
+import 'services/install_referrer.dart';
 import 'services/notifications.dart';
 import 'services/play_games.dart';
 import 'services/review.dart';
@@ -183,6 +184,10 @@ Future<void> main() async {
         // with the App Store.
         if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
           playGamesProvider.overrideWithValue(const GooglePlayGames()),
+        // A shared Daily's day and score, carried through the Play install
+        // (lib/game/daily_invite.dart).
+        if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+          installReferrerProvider.overrideWithValue(readInstallReferrer),
       ],
       child: const QubbleApp(),
     ),

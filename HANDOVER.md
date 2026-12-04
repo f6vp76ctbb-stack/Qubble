@@ -598,7 +598,7 @@ alles so früh wie möglich" — Event ab sofort, Karte ohne Featuring.
   geplante Nachricht diese Session daran, den normalen Satz zurückzuholen
   (`images: standard`, `spain: true`). Die Theme-Zahl in Store-Bildern zählt `xmas` nicht
   mit (`eventReward`), wie der Beschreibungstext.
-- **Daily teilen als Bild (04.12., auf main, noch in keinem Release):**
+- **Daily teilen als Bild (04.12., kommt mit 1.9.0):**
   `lib/ui/share_card.dart` malt die Ergebniskarte (1080 × 1350, 4:5) direkt
   auf einen Canvas: Titel im Verlauf der Theme-Farben, „Tägliche Challenge ·
   Datum", das Endbrett im Look des Spielers (Theme, Block-Skin als
@@ -610,8 +610,24 @@ alles so früh wie möglich" — Event ab sofort, Karte ohne Featuring.
   Zwischenablage (`shareImage`, `imageSharerProvider`). Tests:
   `test/widget/daily_share_card_test.dart` (Pixel, Sterne-Reihenfolge RTL,
   Textbreite mit echter Nunito in allen Web-Sprachen),
-  `test/widget/daily_share_test.dart`. Der „Schlag meinen Score"-Link wartet
-  auf eine Entscheidung des Nutzers (gefragt 04.12.; `MASTERPLAN.md` Phase 10).
+  `test/widget/daily_share_test.dart`.
+- **„Schlag meinen Score" (04.12., kommt mit 1.9.0):** Entscheidung Nutzer:
+  nur neue Spieler; ist der Tag vorbei, startet das Spiel normal. `dailyShareUrl`
+  (`game_screen.dart`) hängt Tag und Punkte an den `referrer` des
+  Play-Links (`DailyInvite.referrer`, `lib/game/daily_invite.dart`, UTM
+  bleibt). `MainActivity.kt` liest den Install Referrer über den Kanal
+  `qubble/install_referrer` (Bibliothek 2.2, Keep-Regeln in
+  `proguard-rules.pro`); `installReferrerProvider` ist sonst ein No-op,
+  `main.dart` setzt ihn nur auf Android. `AppBootstrap` fragt nur bei 0
+  beendeten Runden und nur, bis Play einmal geantwortet hat
+  (`invite.referrerRead`); die Frage läuft parallel zum Start, höchstens
+  2 s. Gilt die Einladung heute und ist das Daily noch offen, speichert sie
+  `invite.daily` und öffnet das Daily; der Kopf zeigt „ZU SCHLAGEN"
+  (`gameBeatLabel`), das Spielende `DailyInviteResult`. Kein
+  Analytics-Ereignis: vor der Statistik-Frage (erstes Spielende) verwirft
+  `ConsentGatedAnalytics` alles. Tests: `test/game/daily_invite_test.dart`,
+  `test/widget/daily_invite_flow_test.dart`. Kotlin kompiliert nur in der
+  CI (kein Android-SDK in der Cloud-Session).
 - **Event-Karte, Sprachen:** der Nutzer hat sie am 04.12. nur auf Englisch
   veröffentlicht. Google: nach dem Einreichen nicht änderbar, keine
   „identical or very similar" Events gleichzeitig; der einzige

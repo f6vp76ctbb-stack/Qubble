@@ -119,6 +119,8 @@ class Storage {
   static const _kWinterLookYear = 'winter.lookYear';
   static const _kWinterPreviousTheme = 'winter.previousTheme';
   static const _kWinterHatOff = 'winter.hatOff';
+  static const _kInstallReferrerRead = 'invite.referrerRead';
+  static const _kDailyInvite = 'invite.daily';
   static const _kSchemaVersion = 'schemaVersion';
 
   static const int startingCoins = 100;
@@ -827,6 +829,21 @@ class Storage {
   int get appOpenCount => _prefs.getInt(_kAppOpenCount) ?? 0;
   Future<void> setAppOpenCount(int value) =>
       _prefs.setInt(_kAppOpenCount, value);
+
+  /// Play has answered the question for the install referrer
+  /// (lib/services/install_referrer.dart), which Google asks to be put once.
+  /// Neither progress nor a purchase: a reset does not make the install new.
+  bool get installReferrerRead =>
+      _prefs.getBool(_kInstallReferrerRead) ?? false;
+  Future<void> setInstallReferrerRead(bool value) =>
+      _prefs.setBool(_kInstallReferrerRead, value);
+
+  /// The friend's Daily this install came through, as
+  /// `DailyInvite.encode` wrote it (lib/game/daily_invite.dart); null for
+  /// nearly everyone.
+  String? get dailyInvite => _prefs.getString(_kDailyInvite);
+  Future<void> setDailyInvite(String value) =>
+      _prefs.setString(_kDailyInvite, value);
 
   /// The metrics achievements are evaluated against, as stored now.
   AchievementProgress get achievementProgress {

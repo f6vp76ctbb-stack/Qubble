@@ -8,17 +8,20 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../game/daily_invite.dart';
 import '../game/first_session.dart';
 import '../l10n/app_localizations.dart';
 import '../monetization/iap.dart';
 import '../monetization/purchase_delivery.dart';
 import '../services/analytics.dart';
+import '../services/install_referrer.dart';
 import '../services/notification_planner.dart';
 import 'daily_link.dart';
 import 'l10n_maps.dart';
 import 'screens/game_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/how_to_play_screen.dart';
+import 'state/daily_invite_provider.dart';
 import 'state/game_controller.dart';
 import 'state/notifications_controller.dart';
 import 'state/settings_controller.dart';
@@ -43,7 +46,8 @@ class _AppBootstrapState extends ConsumerState<AppBootstrap>
 
   PurchaseDelivery? _purchaseDelivery;
 
-  /// Set when this launch came through a shared Daily link and opened it.
+  /// Set when this launch opened a shared Daily: through the web link, or
+  /// for a new player who installed from a shared result.
   bool _openedSharedDaily = false;
 
   /// Set when this launch put a new player straight onto the board.
@@ -111,6 +115,14 @@ class _AppBootstrapState extends ConsumerState<AppBootstrap>
     final storage = ref.read(storageProvider);
     final finishedRuns = storage.lifetimeStats.games;
     final earlierLaunches = storage.appOpenCount;
+    // A new player may have installed from a friend's shared Daily
+    // (lib/game/daily_invite.dart). Play is asked now, so that its answer
+    // arrives alongside the rest of start-up rather than before the board.
+    final referrer =
+        FirstSession.opensBoard(finishedRuns: finishedRuns) &&
+            !storage.installReferrerRead
+        ? ref.read(installReferrerProvider)().catchError((Object _) => null)
+        : null;
     if (FirstSession.asksStatsAtLaunch(
       finishedRuns: finishedRuns,
       earlierLaunches: earlierLaunches,
@@ -125,6 +137,9 @@ class _AppBootstrapState extends ConsumerState<AppBootstrap>
     );
     await _runSafely('session housekeeping', _sessionStartHousekeeping);
     await _runSafely('shared daily link', _openSharedDaily);
+    if (referrer != null) {
+      await _runSafely('daily invite', () => _openInvitedDaily(referrer));
+    }
     if (FirstSession.opensBoard(finishedRuns: finishedRuns)) {
       await _runSafely('first board', _openFirstBoard);
     }
@@ -239,6 +254,40 @@ class _AppBootstrapState extends ConsumerState<AppBootstrap>
     if (!mounted || !isDailyLink(ref.read(launchUriProvider))) return;
     final snap = ref.read(gameControllerProvider);
     if (snap.dailyPlayedToday) return;
+    if (!(snap.runActive && snap.isDaily)) {
+      ref.read(gameControllerProvider.notifier).startDaily();
+    }
+    _openedSharedDaily = true;
+    // Not awaited: the rest of start-up must not wait for the run to end.
+    unawaited(
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const GameScreen()),
+      ),
+    );
+  }
+
+  /// Opens a friend's Daily for a new player who installed from their shared
+  /// result (lib/game/daily_invite.dart): the same board, with the friend's
+  /// score to beat beside the run.
+  ///
+  /// Owner, 04.12.2026: new players only (Play is asked only for them), and
+  /// a day that is over by this phone's calendar starts the game as usual.
+  Future<void> _openInvitedDaily(Future<String?> referrer) async {
+    final answer = await referrer;
+    // No answer from Play: asked again on the next launch, while still new.
+    if (answer == null || !mounted) return;
+    final storage = ref.read(storageProvider);
+    await storage.setInstallReferrerRead(true);
+    final invite = DailyInvite.parse(answer);
+    if (invite == null || !invite.isFor(DateTime.now()) || !mounted) return;
+    if (_openedSharedDaily ||
+        ref.read(gameControllerProvider).dailyPlayedToday) {
+      return;
+    }
+    await storage.setDailyInvite(invite.encode());
+    if (!mounted) return;
+    ref.invalidate(dailyInviteProvider);
+    final snap = ref.read(gameControllerProvider);
     if (!(snap.runActive && snap.isDaily)) {
       ref.read(gameControllerProvider.notifier).startDaily();
     }

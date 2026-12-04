@@ -19,7 +19,7 @@ class AppInfo {
   );
 
   /// Mirror of the `version:` line in pubspec.yaml. Pinned by a test.
-  static const String _pubspecVersion = '1.8.1+22';
+  static const String _pubspecVersion = '1.9.0+23';
 
   /// Marketing version without the build number ("1.0.0").
   static String get versionName => version.split('+').first;

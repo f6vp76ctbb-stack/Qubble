@@ -638,6 +638,14 @@ alles so früh wie möglich" — Event ab sofort, Karte ohne Featuring.
   Installationszahlen; Belohnungen fürs Einladen erwähnt sie nicht
   ausdrücklich (Zitat und Quelle in `MASTERPLAN.md` Phase 10). Nicht wieder einführen ohne neue Entscheidung.
   Test: `test/widget/invite_friends_test.dart`.
+- **Pressemappe und Presse-Texte (04.12.):** `web/presse.html` (DE) und
+  `web/press.html` (EN) gehen mit der Website raus (Pages); Bilder kommen
+  direkt aus `store-assets/` über raw.githubusercontent.com, ein Test in
+  `test/published_links_test.dart` prüft jeden Pfad. Mail an Tech-Blogs und
+  drei Reddit-Beiträge in `docs/PRESSE.md`, jeder Kanal mit eigenem
+  UTM-Play-Link. Blog-Seiten und Reddit sind aus der Cloud-Umgebung nicht
+  erreichbar: Adressen und Subreddit-Regeln sind deshalb ausdrücklich nicht
+  geprüft. Schicken und posten: Nutzer (`ANLEITUNG.md` 8).
 - **Event-Karte, Sprachen:** der Nutzer hat sie am 04.12. nur auf Englisch
   veröffentlicht. Google: nach dem Einreichen nicht änderbar, keine
   „identical or very similar" Events gleichzeitig; der einzige

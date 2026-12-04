@@ -1180,10 +1180,17 @@ es zulässt, dafür ohne Featuring.
 - [ ] Social 25.12. bis Event-Ende (14.01.): nach den ersten Winter-Zahlen
 - [ ] Social nach Zahlen: Instagram Qubbie-Spielszenen 18:00, YouTube
       Quiz-Serie, Entwickler-Tagebuch; X raus, sobald TikTok verbunden ist
-- [ ] Pressemappe DE/EN, Mails an Tech-Blogs, Reddit- und LinkedIn-Entwürfe
+- [x] Pressemappe DE/EN, Mail an Tech-Blogs, Reddit-Entwürfe (04.12.):
+      Pressemappe als Seiten der Website (`web/presse.html`, `web/press.html`,
+      Bilder aus `store-assets/`), Texte mit UTM-Links je Kanal in
+      `docs/PRESSE.md`. Blog-Adressen und Subreddit-Regeln waren von hier
+      nicht abrufbar und sind als ungeprüft markiert. Schicken und posten:
+      Nutzer (`ANLEITUNG.md` 8). Der LinkedIn-Post gehört zum Feierabend
+      Rechner (Punkt unten)
 - [ ] CrazyGames Basic Launch (Januar; bezahlter Test und iOS: nein, zu teuer)
 - [ ] Feierabend Rechner (eigenes Repo): Texte mit „Arbeitszeit",
-      Heiligabend/Silvester-Event, Teilen und Widget, Web-Rechner-Seite
+      Heiligabend/Silvester-Event, Teilen und Widget, Web-Rechner-Seite,
+      LinkedIn-Post
 - [ ] Wöchentlich messen (`docs/WACHSTUM.md` §1b „Woran wir es messen")
 
 ### KPI-Ziele (Soft Launch)

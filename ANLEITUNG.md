@@ -93,10 +93,22 @@ In dieser Reihenfolge:
    nutzen, um eine ehrliche Bewertung bitten. Nichts dafür anbieten:
    belohnte Bewertungen verstoßen gegen die Richtlinien, und das Konto war
    schon einmal gesperrt.
-8. **Posten und schicken, was ich schreibe:** Reddit (vorher die Regeln der
-   jeweiligen Seite lesen; r/AndroidGaming verlangt laut Verzeichnissen
-   „[DEV]" im Titel und ein Mindestalter und Karma des Kontos), Mails an
-   Tech-Blogs, ein LinkedIn-Post zum Feierabend Rechner. Big Indie Pitch
+8. **Posten und schicken, was ich geschrieben habe** — fertig zum Kopieren in
+   **`docs/PRESSE.md`** (seit 04.12.):
+   - **Mail an Tech-Blogs**, einzeln schicken, am besten vor dem 14.01.
+     (Winter-Event). Wohin, steht dort; die Adressen auf den Seiten der Blogs
+     nachsehen — sie waren von hier aus nicht abrufbar.
+   - **Drei Reddit-Beiträge** (r/AndroidGaming, r/playmygame, r/IndieGaming),
+     nicht alle am selben Tag. Vorher die Regeln der jeweiligen Seite lesen:
+     Reddit ist von hier aus nicht prüfbar; r/AndroidGaming verlangt laut
+     Verzeichnissen „[DEV]" im Titel und ein Mindestalter und Karma des
+     Kontos.
+   - Die **Pressemappe** mit Bildern, auf die die Mail verweist:
+     <https://f6vp76ctbb-stack.github.io/Qubble/presse.html> (englisch:
+     `press.html`).
+
+   Dazu ein LinkedIn-Post zum Feierabend Rechner (kommt mit dessen Punkt in
+   `MASTERPLAN.md` Phase 10). Big Indie Pitch
    (Mobile, London 18.01.2027): Einsendung bis 05.01.2027, braucht ein
    Konferenz-Ticket — nur, wenn du hinfahren willst.
 9. **Winter-Bilder im Store — erledigt (03.12., ich):** Screenshots und

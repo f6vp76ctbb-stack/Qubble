@@ -598,6 +598,20 @@ alles so früh wie möglich" — Event ab sofort, Karte ohne Featuring.
   geplante Nachricht diese Session daran, den normalen Satz zurückzuholen
   (`images: standard`, `spain: true`). Die Theme-Zahl in Store-Bildern zählt `xmas` nicht
   mit (`eventReward`), wie der Beschreibungstext.
+- **Daily teilen als Bild (04.12., auf main, noch in keinem Release):**
+  `lib/ui/share_card.dart` malt die Ergebniskarte (1080 × 1350, 4:5) direkt
+  auf einen Canvas: Titel im Verlauf der Theme-Farben, „Tägliche Challenge ·
+  Datum", das Endbrett im Look des Spielers (Theme, Block-Skin als
+  Standbild, Accessoire), Sterne als Pfade (keine ★-Glyphe nötig), Punkte,
+  Platz. Nur Texte, die es schon gibt — alle 57 Sprachen ohne neuen String.
+  `shareDailyResult` (`game_screen.dart`) teilt Bild + Text ohne
+  Emoji-Gitter (`buildDailyShareText(withGrid: false)`); kann das Gerät kein
+  Bild teilen (Browser), kommt der ganze Text mit Gitter in die
+  Zwischenablage (`shareImage`, `imageSharerProvider`). Tests:
+  `test/widget/daily_share_card_test.dart` (Pixel, Sterne-Reihenfolge RTL,
+  Textbreite mit echter Nunito in allen Web-Sprachen),
+  `test/widget/daily_share_test.dart`. Der „Schlag meinen Score"-Link wartet
+  auf eine Entscheidung des Nutzers (gefragt 04.12.; `MASTERPLAN.md` Phase 10).
 - **Event-Karte, Sprachen:** der Nutzer hat sie am 04.12. nur auf Englisch
   veröffentlicht. Google: nach dem Einreichen nicht änderbar, keine
   „identical or very similar" Events gleichzeitig; der einzige

@@ -3,6 +3,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gridpop/game/board.dart';
@@ -126,6 +127,154 @@ void main() {
     // a "not found" page).
     final gradle = File('android/app/build.gradle.kts').readAsStringSync();
     expect(gradle, contains('applicationId = "${link.queryParameters['id']}"'));
+  });
+
+  testWidgets('the caption under the picture leaves the grid to the picture', (
+    tester,
+  ) async {
+    late L10n l10n;
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: Builder(
+          builder: (context) {
+            l10n = L10n.of(context);
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    String text({required bool withGrid}) => buildDailyShareText(
+      l10n: l10n,
+      board: Board.empty()
+          .place(buildCatalog().firstWhere((p) => p.id == 'square2'), const Cell(0, 0))
+          .board,
+      score: 4213,
+      bestCombo: 7,
+      date: DateTime(2026, 9, 2),
+      stars: 2,
+      withGrid: withGrid,
+    );
+    final caption = text(withGrid: false);
+    expect(caption, isNot(contains(DailyShare.filledCell)));
+    expect(caption, isNot(contains(DailyShare.emptyCell)));
+    // Everything else stays, the link above all: a link inside a picture
+    // cannot be tapped.
+    expect(caption, contains('2026-09-02'));
+    expect(caption, contains('4,213'));
+    expect(caption, contains('★★☆'));
+    expect(caption, contains(kQubblePlayShareUrl));
+    expect(text(withGrid: true), contains(DailyShare.filledCell));
+  });
+
+  testWidgets('a Daily goes out as the result card with its caption', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final storage = await Storage.create();
+    Uint8List? sentPng;
+    String? sentName;
+    String? sentCaption;
+    String? sentFallback;
+    var textShares = 0;
+    late BuildContext context;
+    late WidgetRef ref;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          storageProvider.overrideWithValue(storage),
+          sharerProvider.overrideWithValue((_) async {
+            textShares++;
+            return ShareOutcome.shared;
+          }),
+          imageSharerProvider.overrideWithValue(({
+            required png,
+            required fileName,
+            required caption,
+            required fallbackText,
+          }) async {
+            (sentPng, sentName, sentCaption, sentFallback) =
+                (png, fileName, caption, fallbackText);
+            return ShareOutcome.shared;
+          }),
+        ],
+        child: MaterialApp(
+          theme: buildGridTheme(),
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: Consumer(
+            builder: (c, r, _) {
+              (context, ref) = (c, r);
+              return const SizedBox();
+            },
+          ),
+        ),
+      ),
+    );
+
+    final outcome = await tester.runAsync(
+      () => shareDailyResult(
+        context: context,
+        ref: ref,
+        l10n: L10n.of(context),
+        board: Board.empty()
+            .place(buildCatalog().firstWhere((p) => p.id == 'square2'), const Cell(0, 0))
+            .board,
+        score: 4213,
+        bestCombo: 7,
+        date: DateTime(2026, 9, 2),
+        rank: (rank: 4, total: 23),
+      ),
+    );
+
+    expect(outcome, ShareOutcome.shared);
+    expect(textShares, 0);
+    // A PNG (its signature), named after the day.
+    expect(sentPng!.sublist(0, 8), [137, 80, 78, 71, 13, 10, 26, 10]);
+    expect(sentName, 'qubble-daily-2026-09-02.png');
+    // The caption leaves the board to the picture; the clipboard, where no
+    // picture can go, gets the whole result.
+    expect(sentCaption, contains(kQubblePlayShareUrl));
+    expect(sentCaption, contains('Place 4 of 23 today'));
+    expect(sentCaption, isNot(contains(DailyShare.filledCell)));
+    expect(sentFallback, contains(DailyShare.filledCell));
+    expect(sentFallback, contains(kQubblePlayShareUrl));
+  });
+
+  testWidgets('no share sheet for a picture: the whole result is copied', (
+    tester,
+  ) async {
+    // The test machine has no share sheet, as most desktop browsers have
+    // no file sharing: the text with its grid goes to the clipboard.
+    String? copied;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map)['text'] as String?;
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+
+    final outcome = await tester.runAsync(
+      () => shareImage(
+        png: Uint8List.fromList([137, 80, 78, 71, 13, 10, 26, 10]),
+        fileName: 'qubble-daily-2026-09-02.png',
+        caption: 'caption',
+        fallbackText: 'the whole result',
+      ),
+    );
+    expect(outcome, ShareOutcome.copied);
+    expect(copied, 'the whole result');
   });
 
   testWidgets('a copy is confirmed, a share and a cancel are not', (

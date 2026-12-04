@@ -1117,8 +1117,23 @@ es zulässt, dafür ohne Featuring.
 - [x] Social: Winter-Texte ohne „coming soon"/„out now" — sie stimmen vor
       und nach Googles Freigabe (03.12.; `plan.json`, Buffer-Posts,
       Markenzeile der Winter-Reels)
-- [ ] Daily-Ergebnis als Bild mit Mini-Brett teilen, „Schlag meinen
-      Score"-Link auf dasselbe Brett
+- [x] Daily-Ergebnis als Bild mit Mini-Brett teilen (04.12., kommt mit dem
+      nächsten Release): Ergebniskarte 1080 × 1350 (`lib/ui/share_card.dart`)
+      im Look des Spielers — Titel, „Tägliche Challenge · Datum", Endbrett,
+      Sterne, Punkte, Platz; nur vorhandene Texte, also alle 57 Sprachen.
+      Der Text mit Link geht als Bildunterschrift mit (ohne Emoji-Gitter);
+      wo kein Bild geteilt werden kann (Browser), kommt der ganze Text in
+      die Zwischenablage
+- [ ] „Schlag meinen Score"-Link auf dasselbe Brett: wartet auf die
+      Entscheidung des Nutzers (gefragt 04.12.). Fakten: Der Link führt seit
+      30.09. zum Play-Eintrag; dessen `referrer` kommt nach der Installation
+      in der App an (Install-Referrer-Bibliothek, 90 Tage lesbar; Google:
+      „included in the referrer query parameter of the Google Play URL",
+      developer.android.com/games/playgames/user-acquisition). Wer Qubble
+      schon hat, landet über den Play-Link auf der Startseite; direkt aufs
+      Brett ginge nur mit App Links, deren Datei an der Wurzel der Domain
+      liegen muss („https://domain.name/.well-known/assetlinks.json") — die
+      Webseite liegt unter `/Qubble/`
 - [ ] Freunde einladen über den Play Install Referrer; Extra für beide, nur
       Kosmetik
 - [x] Event-Karte: Bilder 1920×1080 + quadratisch ohne Text, Texte en/de/es/pt,

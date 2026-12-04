@@ -54,7 +54,58 @@ Future<ShareOutcome> shareText(String text) async {
   } catch (e) {
     debugPrint('share failed, falling back to the clipboard: $e');
   }
+  return _copy(text);
+}
 
+/// A picture with [caption] as its text, as the Daily result card is shared
+/// (lib/ui/share_card.dart).
+///
+/// Where no share sheet can take a picture (most desktop browsers have no
+/// file sharing), [fallbackText] goes to the clipboard instead. It is the
+/// whole result as text, because the picture it would have gone with is
+/// not coming along.
+typedef ImageSharer =
+    Future<ShareOutcome> Function({
+      required Uint8List png,
+      required String fileName,
+      required String caption,
+      required String fallbackText,
+    });
+
+Future<ShareOutcome> shareImage({
+  required Uint8List png,
+  required String fileName,
+  required String caption,
+  required String fallbackText,
+}) async {
+  try {
+    final result = await SharePlus.instance.share(
+      ShareParams(
+        text: caption,
+        files: [XFile.fromData(png, mimeType: 'image/png', name: fileName)],
+        fileNameOverrides: [fileName],
+        // A browser that cannot share files would download the picture
+        // instead. A file turning up in Downloads is not what "share" means;
+        // the clipboard below is.
+        downloadFallbackEnabled: false,
+        mailToFallbackEnabled: false,
+      ),
+    );
+    switch (result.status) {
+      case ShareResultStatus.success:
+        return ShareOutcome.shared;
+      case ShareResultStatus.dismissed:
+        return ShareOutcome.dismissed;
+      case ShareResultStatus.unavailable:
+        break;
+    }
+  } catch (e) {
+    debugPrint('picture share failed, falling back to the clipboard: $e');
+  }
+  return _copy(fallbackText);
+}
+
+Future<ShareOutcome> _copy(String text) async {
   try {
     await Clipboard.setData(ClipboardData(text: text));
     return ShareOutcome.copied;
@@ -66,3 +117,6 @@ Future<ShareOutcome> shareText(String text) async {
 
 /// Overridden in tests with a recorder.
 final sharerProvider = Provider<Sharer>((ref) => shareText);
+
+/// Overridden in tests with a recorder.
+final imageSharerProvider = Provider<ImageSharer>((ref) => shareImage);

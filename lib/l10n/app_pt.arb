@@ -490,5 +490,8 @@
   "petEffectOwn": "Traz o próprio efeito de linha",
   "petEffectYours": "Voa com o seu efeito de linha",
   "petGrows": "Cresce a cada fileira que vocês limpam juntos.",
-  "allClearBanner": "Tabuleiro limpo!"
+  "allClearBanner": "Tabuleiro limpo!",
+  "gameBeatLabel": "PARA BATER",
+  "dailyBeatWon": "Você bateu {score} pontos!",
+  "dailyBeatMissed": "Era preciso bater {score} pontos."
 }

@@ -3151,6 +3151,24 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'All clear!'**
   String get allClearBanner;
+
+  /// Game header label, in place of the best score, on a Daily a friend shared: their score, which this run tries to beat. In capitals like the other header labels
+  ///
+  /// In en, this message translates to:
+  /// **'TO BEAT'**
+  String get gameBeatLabel;
+
+  /// Game over of a Daily a friend shared: this run scored more than they did; {score} is their score, formatted
+  ///
+  /// In en, this message translates to:
+  /// **'You beat {score} points!'**
+  String dailyBeatWon(String score);
+
+  /// Game over of a Daily a friend shared: this run did not score more than they did; {score} is their score, formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The score to beat was {score} points.'**
+  String dailyBeatMissed(String score);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

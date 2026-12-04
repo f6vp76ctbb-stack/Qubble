@@ -120,4 +120,8 @@ dependencies {
     // Play Games Services v2: QubbleApplication initializes the SDK. Same
     // version the games_services plugin compiles against.
     implementation("com.google.android.gms:play-services-games-v2:21.0.0")
+    // Play Install Referrer: MainActivity reads the referrer of the listing
+    // link a new player installed from (a shared Daily, 1.9.0). Version as in
+    // developer.android.com/google/play/installreferrer/library.
+    implementation("com.android.installreferrer:installreferrer:2.2")
 }

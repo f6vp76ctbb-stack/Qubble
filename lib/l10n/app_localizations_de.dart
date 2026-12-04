@@ -1699,4 +1699,17 @@ class L10nDe extends L10n {
 
   @override
   String get allClearBanner => 'Blitzblank!';
+
+  @override
+  String get gameBeatLabel => 'ZU SCHLAGEN';
+
+  @override
+  String dailyBeatWon(String score) {
+    return 'Du hast $score Punkte geschlagen!';
+  }
+
+  @override
+  String dailyBeatMissed(String score) {
+    return 'Zu schlagen waren $score Punkte.';
+  }
 }

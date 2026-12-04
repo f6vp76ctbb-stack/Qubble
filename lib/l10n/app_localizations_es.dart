@@ -1731,4 +1731,17 @@ class L10nEs extends L10n {
 
   @override
   String get allClearBanner => '¡Tablero limpio!';
+
+  @override
+  String get gameBeatLabel => 'A SUPERAR';
+
+  @override
+  String dailyBeatWon(String score) {
+    return '¡Superaste $score puntos!';
+  }
+
+  @override
+  String dailyBeatMissed(String score) {
+    return 'Había que superar $score puntos.';
+  }
 }

@@ -18,6 +18,13 @@
 -keep class com.google.firebase.** { *; }
 -dontwarn com.google.firebase.**
 
+# Play Install Referrer (MainActivity, since 1.9.0). Kept whole, like the
+# other Google libraries here: a read that fails after shrinking would not
+# crash, it would only open a friend's shared Daily for nobody.
+-keep class com.android.installreferrer.** { *; }
+-keep class com.google.android.finsky.externalreferrer.** { *; }
+-dontwarn com.android.installreferrer.**
+
 # flutter_local_notifications + Gson
 #
 # The plugin serialises scheduled notifications to SharedPreferences with Gson

@@ -490,5 +490,8 @@
   "petEffectOwn": "Trae su propio efecto de fila",
   "petEffectYours": "Vuela con tu efecto de fila",
   "petGrows": "Crece con cada fila que limpias con él.",
-  "allClearBanner": "¡Tablero limpio!"
+  "allClearBanner": "¡Tablero limpio!",
+  "gameBeatLabel": "A SUPERAR",
+  "dailyBeatWon": "¡Superaste {score} puntos!",
+  "dailyBeatMissed": "Había que superar {score} puntos."
 }

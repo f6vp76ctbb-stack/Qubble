@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gridpop/game/board.dart';
+import 'package:gridpop/game/daily_invite.dart';
 import 'package:gridpop/game/daily_share.dart';
 import 'package:gridpop/game/piece.dart';
 import 'package:gridpop/l10n/app_localizations.dart';
@@ -113,15 +114,23 @@ void main() {
     expect(captured, contains('Place 4 of 23 today'));
     expect(captured, contains(DailyShare.filledCell));
     // The link leads to an install (owner, 30.09.2026: the web version has
-    // no priority): the Play listing of this app, tagged as a share.
-    expect(captured, contains(kQubblePlayShareUrl));
-    final link = Uri.parse(kQubblePlayShareUrl);
+    // no priority): the Play listing of this app, tagged as a share, and
+    // since 1.9.0 with the day and the score for whoever installs from it
+    // (owner, 04.12.2026).
+    final url = dailyShareUrl(date: DateTime(2026, 9, 2), score: 4213);
+    expect(captured, contains(url));
+    final link = Uri.parse(url);
     expect(link.host, 'play.google.com');
     expect(link.queryParameters['id'], 'com.thinkube.qubble');
-    expect(
-      Uri.splitQueryString(link.queryParameters['referrer']!),
-      {'utm_source': 'qubble', 'utm_medium': 'daily_share'},
-    );
+    final referrer = link.queryParameters['referrer']!;
+    expect(Uri.splitQueryString(referrer), {
+      'utm_source': 'qubble',
+      'utm_medium': 'daily_share',
+      'qubble_day': '2026-09-02',
+      'qubble_beat': '4213',
+    });
+    final invite = DailyInvite.parse(referrer);
+    expect((invite?.day, invite?.score), ('2026-09-02', 4213));
     expect(captured, isNot(contains(kQubbleWebUrl)));
     // The id in the link is the app's own (a typo would send every share to
     // a "not found" page).
@@ -164,7 +173,10 @@ void main() {
     expect(caption, contains('2026-09-02'));
     expect(caption, contains('4,213'));
     expect(caption, contains('★★☆'));
-    expect(caption, contains(kQubblePlayShareUrl));
+    expect(
+      caption,
+      contains(dailyShareUrl(date: DateTime(2026, 9, 2), score: 4213)),
+    );
     expect(text(withGrid: true), contains(DailyShare.filledCell));
   });
 
@@ -236,11 +248,12 @@ void main() {
     expect(sentName, 'qubble-daily-2026-09-02.png');
     // The caption leaves the board to the picture; the clipboard, where no
     // picture can go, gets the whole result.
-    expect(sentCaption, contains(kQubblePlayShareUrl));
+    final url = dailyShareUrl(date: DateTime(2026, 9, 2), score: 4213);
+    expect(sentCaption, contains(url));
     expect(sentCaption, contains('Place 4 of 23 today'));
     expect(sentCaption, isNot(contains(DailyShare.filledCell)));
     expect(sentFallback, contains(DailyShare.filledCell));
-    expect(sentFallback, contains(kQubblePlayShareUrl));
+    expect(sentFallback, contains(url));
   });
 
   testWidgets('no share sheet for a picture: the whole result is copied', (

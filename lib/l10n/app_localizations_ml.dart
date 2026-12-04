@@ -1734,4 +1734,17 @@ class L10nMl extends L10n {
 
   @override
   String get allClearBanner => 'All clear!';
+
+  @override
+  String get gameBeatLabel => 'TO BEAT';
+
+  @override
+  String dailyBeatWon(String score) {
+    return 'You beat $score points!';
+  }
+
+  @override
+  String dailyBeatMissed(String score) {
+    return 'The score to beat was $score points.';
+  }
 }

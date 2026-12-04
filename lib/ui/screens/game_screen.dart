@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../game/achievements.dart';
 import '../../game/board.dart';
 import '../../game/daily.dart';
+import '../../game/daily_invite.dart';
 import '../../game/daily_rewards.dart';
 import '../../game/daily_share.dart';
 import '../../game/first_session.dart';
@@ -28,6 +29,7 @@ import '../l10n_maps.dart';
 import '../rewarded_action.dart';
 import '../share_card.dart';
 import '../state/cosmetic_controller.dart';
+import '../state/daily_invite_provider.dart';
 import '../state/game_controller.dart';
 import '../state/notifications_controller.dart';
 import '../state/pet_controller.dart';
@@ -364,6 +366,11 @@ class _GameScreenState extends ConsumerState<GameScreen> {
                         lastPlacementAt: snap.lastPlacementAt,
                         fever: snap.feverLevel,
                         isDaily: snap.isDaily,
+                        // A friend's Daily: their score in place of the
+                        // best (lib/game/daily_invite.dart).
+                        toBeat: snap.isDaily
+                            ? scoreToBeatToday(ref.watch(dailyInviteProvider))
+                            : null,
                         feverColor: theme.fever,
                         reducedEffects: ref.watch(reducedEffectsProvider),
                       ),
@@ -1068,6 +1075,7 @@ class _Header extends StatelessWidget {
     required this.lastPlacementAt,
     required this.fever,
     required this.isDaily,
+    this.toBeat,
     required this.feverColor,
     required this.reducedEffects,
   });
@@ -1080,6 +1088,10 @@ class _Header extends StatelessWidget {
   final DateTime? lastPlacementAt;
   final double fever;
   final bool isDaily;
+
+  /// The score of the friend whose shared Daily this is, shown where the
+  /// best score is otherwise; null on any other run.
+  final int? toBeat;
   final Color feverColor;
   final bool reducedEffects;
 
@@ -1185,11 +1197,18 @@ class _Header extends StatelessWidget {
                   ),
                   ConstrainedBox(
                     constraints: BoxConstraints(maxWidth: side),
-                    child: _stat(
-                      L10n.of(context).commonBest,
-                      L10n.of(context).count(highscore),
-                      alignEnd: true,
-                    ),
+                    child: switch (toBeat) {
+                      final toBeat? => _stat(
+                        L10n.of(context).gameBeatLabel,
+                        L10n.of(context).count(toBeat),
+                        alignEnd: true,
+                      ),
+                      null => _stat(
+                        L10n.of(context).commonBest,
+                        L10n.of(context).count(highscore),
+                        alignEnd: true,
+                      ),
+                    },
                   ),
                 ],
               );
@@ -1573,6 +1592,13 @@ class _GameOverOverlay extends ConsumerWidget {
                                   ),
                                   const SizedBox(height: 2),
                                   DailyStars(stars: stars, size: 30),
+                                  if (ref.watch(dailyInviteProvider)
+                                      case final invite?
+                                      when invite.isFor(DateTime.now()))
+                                    DailyInviteResult(
+                                      invite: invite,
+                                      score: snap.score,
+                                    ),
                                   // Asked again once a name is chosen: that sends the
                                   // entry. Hidden while the Daily ranking is.
                                   if (kShownLeaderboards.contains(
@@ -2411,7 +2437,7 @@ String buildDailyShareText({
     ].join(' · '),
     '',
     if (withGrid) ...[DailyShare.grid(board), ''],
-    l10n.dailySharePlay(kQubblePlayShareUrl),
+    l10n.dailySharePlay(dailyShareUrl(date: date, score: score)),
   ].join('\n');
 }
 
@@ -2485,6 +2511,38 @@ String buildBestShareText({required L10n l10n, required int score}) {
     '',
     l10n.dailySharePlay(kQubbleBestShareUrl),
   ].join('\n');
+}
+
+/// Game over of a friend's shared Daily (lib/game/daily_invite.dart): did
+/// this run beat their score? Under the day's stars.
+class DailyInviteResult extends StatelessWidget {
+  const DailyInviteResult({
+    super.key,
+    required this.invite,
+    required this.score,
+  });
+
+  final DailyInvite invite;
+  final int score;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final won = invite.beatenBy(score);
+    final toBeat = l10n.count(invite.score);
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Text(
+        won ? l10n.dailyBeatWon(toBeat) : l10n.dailyBeatMissed(toBeat),
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          color: won ? GridColors.fever : GridColors.textPrimary,
+          fontSize: 16,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
 }
 
 /// Where today's Daily stands in the day's ranking, under the stars. Taps
@@ -2572,17 +2630,24 @@ const String kQubbleWebUrl = 'https://f6vp76ctbb-stack.github.io/Qubble/';
 /// 1.5.0. Older shared links keep working.
 const String kQubbleDailyUrl = '$kQubbleWebUrl?$kDailyLinkFlag';
 
-/// What the share text links to (owner, 30.09.2026): the Play listing, so a
-/// shared result can turn into an install. The `referrer` carries UTM tags
-/// through the install (Play's install referrer), so shares can be told apart
-/// from other installs where the reports show campaign sources.
-const String kQubblePlayShareUrl =
-    'https://play.google.com/store/apps/details?id=com.thinkube.qubble'
-    '&referrer=utm_source%3Dqubble%26utm_medium%3Ddaily_share';
+/// What shared results link to (owner, 30.09.2026): the Play listing, so a
+/// shared result can turn into an install.
+const String kQubblePlayListingUrl =
+    'https://play.google.com/store/apps/details?id=com.thinkube.qubble';
+
+/// The link under a shared Daily: the Play listing with a `referrer`, which
+/// Play hands to the app after the install. It carries UTM tags, so shares
+/// can be told apart from other installs where the reports show campaign
+/// sources, and since 1.9.0 the day and the score (lib/game/daily_invite.dart):
+/// a new player who installs from it starts on the same board, with the
+/// score to beat.
+String dailyShareUrl({required DateTime date, required int score}) =>
+    '$kQubblePlayListingUrl&referrer='
+    '${Uri.encodeComponent(DailyInvite.referrer(date: date, score: score))}';
 
 /// The same listing for a shared new best, told apart by its medium.
 const String kQubbleBestShareUrl =
-    'https://play.google.com/store/apps/details?id=com.thinkube.qubble'
+    '$kQubblePlayListingUrl'
     '&referrer=utm_source%3Dqubble%26utm_medium%3Dbest_share';
 
 /// Game over: the winter calendar door this run opened, and what was in it

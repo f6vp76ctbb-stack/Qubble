@@ -16,7 +16,7 @@ in der es sich lohnt. Unten steht kurz, was schon erledigt ist.
 
 | # | Was | Warum jetzt | Wer |
 |---|---|---|---|
-| 15 | [Dezember: Spieler holen, Weihnachts-Event](#15--dezember-spieler-holen-weihnachts-event) | 04.12.: Event-Karte veröffentlicht, nur Englisch — bleibt so (Punkt 5). Winter-Bilder für Handy und Tablet (Punkt 9) und die Vorschauvideos (Schritt 3) sind in allen Einträgen | du |
+| 15 | [Dezember: Spieler holen, Weihnachts-Event](#15--dezember-spieler-holen-weihnachts-event) | 04.12.: Event-Karte veröffentlicht, nur Englisch — bleibt so (Punkt 5); seit 05.12. online. Winter-Bilder für Handy und Tablet (Punkt 9) und die Vorschauvideos (Schritt 3) sind in allen Einträgen | du |
 | 1 | [1.8.1 veröffentlichen: Weihnachts-Event ab sofort](#1--181-veröffentlichen-weihnachts-event-ab-sofort) | 03.12.: 1.8.1 für alle ausgerollt (ab Googles Freigabe); es startet das Event sofort statt am 18.12. und ersetzt 1.8.0. Für dich nichts zu tun | ich |
 | 14 | [Mehr Nutzer: Kategorie, Tags, KI-Label, Event, Play Shorts, Zahlen](#14--mehr-nutzer-kategorie-tags-ki-label-event-play-shorts-zahlen) | 20.11.: Play zeigt „10+ Downloads"; seit 09.10. hat sich kein neuer Spieler einen Namen gegeben. Qubble steht in „Casual" ohne Tags, jedes Store-Bild trägt das Label „AI" | du (15 Min.) → ich |
 | 13 | [Social: Link in Bio, YouTube neu verbinden](#13--social-link-in-bio-youtube-neu-verbinden) | 18.11.: ~14.000 Aufrufe, 0 Store-Besuche. Ohne klickbaren Link führt kein Reel in den Store | du |
@@ -59,7 +59,9 @@ In dieser Reihenfolge:
    Event-Karte startet so früh, wie Google es zulässt. Featuring entfällt
    damit (Punkt 5).
 5. **Event-Karte — veröffentlicht (du, 04.12.: „Event ist schon
-   veröffentlicht"), nur auf Englisch.** Ich kann Event-Karten nicht
+   veröffentlicht"), nur auf Englisch; seit 05.12. online (du: „Event ist
+   online").** Die Werte zum Einreichen (`TEXTE.md`): Vorschau bis zum Start,
+   Start 07.12., Ende 03.01.2027. Ich kann Event-Karten nicht
    hochladen: Die Play-API hat dafür keine Schnittstelle. Google prüft bis
    zu 4 Tage; ein „Major update" läuft höchstens 28 Tage; kein Featuring
    (dafür 14 Tage Vorlauf und die Kriterien für „Premium growth tools").

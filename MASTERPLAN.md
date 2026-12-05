@@ -1110,7 +1110,7 @@ es zulässt, dafür ohne Featuring.
 - [x] 1.8.1 (Code 22): Event ab sofort (01.12.–14.01.); 03.12. gebaut (Lauf
       #45), hochgeladen und gleich 100 % (ich, per API; `ANLEITUNG.md` 1)
 - [x] Event-Karte einreichen (Nutzer): Start = Einreichtag + 4 Tage, höchstens
-      28 Tage, ohne Featuring. 04.12. veröffentlicht, nur auf Englisch —
+      28 Tage, ohne Featuring. 04.12. veröffentlicht, 05.12. online (Nutzer), nur auf Englisch —
       bleibt so: nicht mehr änderbar, und ein zweites, gleiches Event in
       de/es/pt darf nicht parallel laufen (`ANLEITUNG.md` 15.5). Nächstes
       Event: alle vier Sprachen vor dem Einreichen

@@ -229,7 +229,7 @@ Store-Besuche (§1a).
 |---|---|---|---|---|---|
 | 1 | **Store-Grundlagen** | Kategorie „Puzzle", fünf Tags, „AI"-Label weg (`ANLEITUNG.md` 14.1–14.2) | du, 15 Min. | 0 | sofort |
 | 2 | **Upload-Schlüssel** | `ANLEITUNG.md` 9; danach lade ich Versionen und Eintrag selbst hoch, auch das Weihnachts-Update | du, einmal | 0 | diese Woche |
-| 3 | **Weihnachts-Event** | Update „Winter mit den Qubbies" (Winter-Look, Mütze für alle Qubbies, Geschenk-Kalender, alles gratis), im Spiel 01.12.–14.01. (ab 1.8.1), Event-Karte vier Wochen ab Einreichtag + 4 Tage (03.12.: so früh wie möglich, damit ohne Featuring), Weihnachts-Screenshots, Vorschauvideo in allen vier Einträgen (de/es/pt fehlten bis 04.12.), Reels/Shorts/TikToks | ich baue, du reichst ein | 0 | Karte 04.12. veröffentlicht (nur Englisch, `ANLEITUNG.md` 15.5) |
+| 3 | **Weihnachts-Event** | Update „Winter mit den Qubbies" (Winter-Look, Mütze für alle Qubbies, Geschenk-Kalender, alles gratis), im Spiel 01.12.–14.01. (ab 1.8.1), Event-Karte vier Wochen ab Einreichtag + 4 Tage (03.12.: so früh wie möglich, damit ohne Featuring), Weihnachts-Screenshots, Vorschauvideo in allen vier Einträgen (de/es/pt fehlten bis 04.12.), Reels/Shorts/TikToks | ich baue, du reichst ein | 0 | Karte 04.12. veröffentlicht, seit 05.12. online (nur Englisch, `ANLEITUNG.md` 15.5) |
 | 4 | **Teilen in der App** | Daily-Ergebnis als Bild mit Mini-Brett (Wordle-Prinzip) und „Schlag meinen Score"-Link auf dasselbe Brett (nur neue Spieler, Entscheidung 04.12.) | ich | 0 | gebaut 04.12., kommt mit 1.9.0 |
 | 5 | **Freunde einladen** | Knopf im Hauptmenü teilt den Play-Link; **ohne Belohnung** (Entscheidung 04.12.: Google verbietet jede Manipulation der Installationszahlen; Belohnungen fürs Einladen nennt die Richtlinie nicht, also kein Risiko, `MASTERPLAN.md` Phase 10) | ich | 0 | gebaut 04.12., kommt mit 1.9.0 |
 | 6 | **Erste Bewertungen** | Leute, die wirklich spielen, um eine ehrliche Bewertung bitten — nichts dafür geben, keine Tauschringe (Richtlinie) | du | 0 | sofort |
@@ -264,8 +264,10 @@ Das Konto war einmal gesperrt; ein zweiter Vorfall beendet beide Apps.
 Wöchentlich: `tool/play_listing_check.py` (Downloads-Stufe, Kategorie,
 Ränge), `tool/player_activity.py` (Namen, Bestenlisten), Buffer-Kennzahlen;
 dazu von dir ein Screenshot der Akquisitionen nach Quelle aus der Console
-(`ANLEITUNG.md` 14.6). Ziele bis Mitte Januar: Kategorie, Tags und Label
-korrigiert; Event live mit Featuring-Antrag; erste zehn echte Bewertungen;
+(`ANLEITUNG.md` 14.6) — die Event-Karte ist seit 05.12. online, also die
+Wochen davor und danach vergleichen. Ziele bis Mitte Januar: Kategorie, Tags und Label
+korrigiert; Event live (seit 05.12., ohne Featuring — Entscheidung 03.12.);
+erste zehn echte Bewertungen;
 Downloads-Stufe „100+" — mit bezahltem Test „500+". Das sind Ziele, keine
 Vorhersagen.
 

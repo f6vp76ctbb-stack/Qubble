@@ -1187,7 +1187,8 @@ es zulässt, dafür ohne Featuring.
       `ANLEITUNG.md` 15.6)
 - [ ] Solo-Dev-Videos (Nutzer 11.12.: „Werbevideos über Solo-Dev … virale
       Videos abgucken, alles mögliche probieren"): Formate und Testplan in
-      `store-assets/social/README.md` „Solo-Dev-Videos"
+      `store-assets/social/README.md` „Solo-Dev-Videos"; mit KI-Stimme
+      (Nutzer 11.12.), Folgen 1 und 3 als Queue-Aufgabe Q3
 - [ ] Ist/Soll-Auswertung aller Zahlen (Nutzer 11.12.): Exporte des Nutzers
       (`ANLEITUNG.md` 16), dann Ist-Stand, Soll-Stand, Weg dorthin
 - [x] Pressemappe DE/EN, Mail an Tech-Blogs, Reddit-Entwürfe (04.12.):

@@ -662,22 +662,25 @@ alles so früh wie möglich" — Event ab sofort, Karte ohne Featuring.
   nur an der längeren Seite; Test `tray_scale_test.dart`.
 - **Facebook statt TikTok** (Nutzer: TikTok bringt keine Klicks): `facebook`
   in `plan.json` 12.–24.12., Test, `ANLEITUNG.md` 15.6 (Seite verbinden, X
-  abwählen). Den Prompt der Buffer-Nachtaufgabe darf nur die Session
-  `session_01VevLrA981fLSeizkNUK6j5` ändern: Sie hat eine Nachricht mit dem
-  Vorschlag bekommen (Facebook-ID per `list_channels`). Bis das drin ist,
-  legt die Nachtaufgabe keine Facebook-Posts an.
+  abwählen; X bringt 0–4 Impressionen je Post). Den Prompt der
+  Buffer-Nachtaufgabe darf nur die Session `session_01VevLrA981fLSeizkNUK6j5`
+  („App Store-Eintrag optimieren“) ändern. Sie hat den Vorschlag bekommen
+  (Facebook-ID per `list_channels`) und wartet auf das Ja des Nutzers. Bis
+  dahin legt die Nachtaufgabe keine Facebook-Posts an.
 - **Ist/Soll-Auswertung:** Exportliste `ANLEITUNG.md` 16; Auswertung nur
   privat (Einnahmen), nicht in diesem öffentlichen Repo.
 - **Solo-Dev-Videos, Sprachkanäle:** `store-assets/social/README.md`.
+  Videos mit KI-Stimme (Kokoro, gekennzeichnet), kein Gesicht; Folgen 1 und
+  3 baut die Queue (Q3).
 - **Claude-Queue:** eigene Session `session_01VevLr9v8Qcqx6c4hDnMzqD`
   (Chat für Aufgaben) mit geplanter Aufgabe `trig_019EFe7jo8LoddvrZmF5jHKW`
   (täglich 00:13 und 06:13 Berlin). Sie startet je Aufgabe eine eigene
-  Session im Ziel-Repo. Ablage soll ein privates Repo `claude-queue` sein;
-  Claude kann keine Repos anlegen (GitHub: „Resource not accessible by
-  integration"), das macht der Nutzer.
-- **Neue App „Spiel-Timer"** (Takt-Timer für Kartenspiele, Idee des Nutzers):
-  0.1.0 gebaut, wartet auf ein privates Repo des Nutzers; Aufgabe Q1 der
-  Queue.
+  Session im Ziel-Repo. Ablage: privates Repo `f6vp76ctbb-stack/claude-queue`
+  (`QUEUE.md`, Regeln in `CLAUDE.md`). Claude kann keine Repos anlegen
+  (GitHub: „Resource not accessible by integration“), das macht der Nutzer.
+- **Neue App „Spiel-Timer“** (Takt-Timer für Kartenspiele, Idee des Nutzers):
+  privates Repo `f6vp76ctbb-stack/spiel-timer`, Stand in dessen `README.md`.
+  Store-Vorbereitung ist Queue-Aufgabe Q4.
 
 ---
 

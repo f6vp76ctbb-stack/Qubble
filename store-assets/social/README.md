@@ -393,9 +393,20 @@ Uhrzeit wie die laufende Serie. Gemessen werden Aufrufe (Buffer),
 Profil-Link-Klicks (Instagram) und Store-Besuche nach `utm_source`. Was nach
 zwei Wochen nicht über dem Schnitt der Spielszenen liegt, fliegt raus.
 
-**Offen, deine Entscheidung:** Gesicht oder Stimme zeigen? Ohne geht alles
-oben (Bildschirm, Text, Spielszenen). Solo-Dev-Formate leben nach meiner
-Einschätzung von der Person; belegt ist das in den Quellen oben nicht.
+**Entschieden (Nutzer 11.12.):** „Stimme in den Videos, ne gute KI-Stimme“,
+kein Gesicht.
+
+- Stimme: Kokoro über `kokoro-onnx` (Lizenz MIT, Modell Apache 2.0). Sprache
+  Englisch, Stimme `af_heart`, außer der Nutzer wählt eine andere. Die
+  Modelldateien kommen von den GitHub-Releases von `kokoro-onnx`, weil Hugging
+  Face in der Cloud-Umgebung gesperrt ist. Am 11.12. getestet: 6,5 s Sprache
+  in 1,6 s erzeugt.
+- Kennzeichnung: `isAiGenerated: true` in `metadata.instagram` und
+  `metadata.youtube`; die Nachtaufgabe übernimmt `metadata` unverändert aus
+  dem Plan. Für Facebook hat Buffer kein solches Feld, deshalb steht dort
+  „AI voice“ im Text.
+- Untertitel immer im Bild, weil viele ohne Ton schauen.
+- Umsetzung: Queue-Aufgabe Q3 (Repo `claude-queue`).
 
 ## Mehr Kanäle je Sprache? (Recherche 11.12.)
 

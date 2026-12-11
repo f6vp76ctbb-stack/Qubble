@@ -60,3 +60,9 @@ gezeichnete Pixel in den PNGs unter `store-assets/`:
 | Noto Sans Arabic (Regular, Bold) | Arabisch — Nunito hat keine arabischen Zeichen; auf dem Handy zeichnet die Systemschrift | Debian/Ubuntu-Paket `fonts-noto-core` | SIL OFL 1.1 (laut `/usr/share/doc/fonts-noto-core/copyright`) |
 | Noto Sans Devanagari (Regular, Bold) | Hindi — Nunito hat keine Devanagari-Zeichen; auf dem Handy zeichnet die Systemschrift | Debian/Ubuntu-Paket `fonts-noto-core` | SIL OFL 1.1 (laut `/usr/share/doc/fonts-noto-core/copyright`) |
 | Noto Color Emoji | Emojis in den Screenshots | Debian/Ubuntu-Paket `fonts-noto-color-emoji` | Schriftdatei SIL OFL 1.1 (laut Paket-`copyright`) |
+
+### Nur für Social-Videos (nicht in der App)
+
+| Was | Wofür | Quelle | Lizenz |
+|---|---|---|---|
+| KI-Stimme Kokoro v1.0, Stimme `af_heart` (`tool/solo_dev_voice.py`) | Sprecherstimme der Solo-Dev-Clips (`store-assets/video/qubble-solodev-*.mp4`), als KI gekennzeichnet | Bibliothek `kokoro-onnx` (PyPI); Modelldateien `kokoro-v1.0.onnx`, `voices-v1.0.bin` aus den GitHub-Releases von `thewh1teagle/kokoro-onnx` (`model-files-v1.0`) | Bibliothek MIT, Modell Apache 2.0 |

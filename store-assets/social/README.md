@@ -408,7 +408,29 @@ kein Gesicht.
   dem Plan. Für Facebook hat Buffer kein solches Feld, deshalb steht dort
   „AI voice“ im Text.
 - Untertitel immer im Bild, weil viele ohne Ton schauen.
-- Umsetzung: Queue-Aufgabe Q3 (Repo `claude-queue`).
+- Umsetzung: Queue-Aufgabe Q3 (Repo `claude-queue`), 11.12.: Folge 1 und 3
+  gebaut und eingeplant (25.12. Bug → Fix, 26.12. „Keine Zwangswerbung“;
+  Instagram 18:00, Facebook 18:03, YouTube 17:57).
+
+**Folgen bauen** (Folge 1 braucht den alten Tray: Szene einmal auf einem
+Checkout von `main` vor dem Fix `05be533` rendern, mit der
+`tool/generate_reels.dart` dieses Stands hineinkopiert):
+
+```bash
+QUBBLE_REEL=trayturn flutter test tool/generate_reels.dart   # neu
+# im Checkout vor dem Fix dasselbe, dann dessen
+#   build/video/reel-trayturn/scene-01 -> build/video/reel-trayturn-old/scene-01
+QUBBLE_REEL=chase flutter test tool/generate_reels.dart      # Folge 3: Spielszene
+QUBBLE_REEL=dontdo flutter test tool/generate_reels.dart     # Folge 3: Game-over
+KOKORO_DIR=… /tmp/tts/bin/python tool/solo_dev_voice.py       # Stimme + lines.json
+python3 tool/social_formats.py bugfix noads
+# -> store-assets/video/qubble-solodev-bugfix.mp4, qubble-solodev-noads.mp4
+```
+
+Was die Stimme sagt, steht in `tool/solo_dev_voice.py`, mit der Code-Stelle,
+die jede Aussage belegt. Die Größen in Folge 1 (96 → 119 px je Block im
+1080er-Bild, +24 %; mit Fix immer 96) misst die Szene selbst
+(`layout.json`).
 
 ## Mehr Kanäle je Sprache? (Recherche 11.12.)
 

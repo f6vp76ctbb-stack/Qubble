@@ -4969,6 +4969,136 @@
           "isAiGenerated": false
         }
       }
+    },
+    {
+      "id": "2026-12-25-solodev-bugfix-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-25T18:00:00+01:00",
+      "text": "Solo dev bug report 🐛 → fix\n\nIn my block puzzle, a piece in the tray grew by 24 % when you turned it on its side. The tray fitted width and height separately. Now only the longer side counts, so a turn never changes the size.\n\nAI voice.\n▶ Qubble, FREE on Google Play (Android), link in bio\nDid you ever notice it? 👇\n\n#qubble #solodev #indiedev #gamedev #blockpuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-solodev-bugfix.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": true
+        }
+      }
+    },
+    {
+      "id": "2026-12-25-solodev-bugfix-facebook",
+      "channel": "facebook",
+      "dueAt": "2026-12-25T18:03:00+01:00",
+      "text": "Solo dev bug report 🐛 → fix\n\nIn my block puzzle, a piece in the tray grew by 24 % when you turned it on its side. The tray fitted width and height separately. Now only the longer side counts, so a turn never changes the size.\n\nAI voice.\n▶ Qubble, FREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dsolodev_bugfix\nDid you ever notice it? 👇\n\n#qubble #solodev #indiedev #gamedev #blockpuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-solodev-bugfix.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "facebook": {
+          "type": "post"
+        }
+      }
+    },
+    {
+      "id": "2026-12-25-solodev-bugfix-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-25T17:57:00+01:00",
+      "text": "Solo dev bug report 🐛 → fix\nIn my block puzzle, a piece in the tray grew by 24 % when you turned it on its side. The tray fitted width and height separately. Now only the longer side counts, so a turn never changes the size.\nVoice: AI (Kokoro).\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dsolodev_bugfix\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #solodev #indiedev #gamedev #bugfix #blockpuzzle #puzzlegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-solodev-bugfix.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Solo dev bug: this piece grew when you turned it 🐛 Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": true
+        }
+      }
+    },
+    {
+      "id": "2026-12-26-solodev-noads-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-26T18:00:00+01:00",
+      "text": "Why my game has no forced ads\n\nNo banners. No ads between rounds. Play again is free, no video. Keep playing costs coins, never an ad. The only ads are videos you choose for a bonus, like double coins.\n\nAI voice.\n▶ Qubble, FREE on Google Play (Android), link in bio\nWhat's the worst ad you ever sat through in a game? 👇\n\n#qubble #solodev #indiedev #puzzlegame #mobilegames",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-solodev-noads.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": true
+        }
+      }
+    },
+    {
+      "id": "2026-12-26-solodev-noads-facebook",
+      "channel": "facebook",
+      "dueAt": "2026-12-26T18:03:00+01:00",
+      "text": "Why my game has no forced ads\n\nNo banners. No ads between rounds. Play again is free, no video. Keep playing costs coins, never an ad. The only ads are videos you choose for a bonus, like double coins.\n\nAI voice.\n▶ Qubble, FREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dsolodev_noads\nWhat's the worst ad you ever sat through in a game? 👇\n\n#qubble #solodev #indiedev #puzzlegame #mobilegames",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-solodev-noads.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "facebook": {
+          "type": "post"
+        }
+      }
+    },
+    {
+      "id": "2026-12-26-solodev-noads-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-26T17:57:00+01:00",
+      "text": "Why my game has no forced ads\nNo banners. No ads between rounds. Play again is free, no video. Keep playing costs coins, never an ad. The only ads are videos you choose for a bonus, like double coins.\nVoice: AI (Kokoro).\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dsolodev_noads\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #solodev #indiedev #gamedev #mobilegames #blockpuzzle #puzzlegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-solodev-noads.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Why my game has no forced ads 🚫📺 solo dev, Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": true
+        }
+      }
     }
   ]
 }

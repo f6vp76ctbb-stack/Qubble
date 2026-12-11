@@ -19,6 +19,11 @@ store-assets/social/README.md "Neue Formate 29.11.–03.12."):
 * worst3   — a ranked countdown, #3 to #1: three moves that end a run on the
              spot.
 
+* bugfix   — solo-dev clip 1 (11.12.2026): the tray piece that grew when it
+             turned, before and after `trayCellSize`, with an AI voice.
+* noads    — solo-dev clip 3: why the game has no forced ads, on the real
+             game-over screen, with an AI voice (tool/solo_dev_voice.py).
+
 Every frame of the game is the app (tool/generate_reels.dart); every number
 on screen is read from the scene's story.json or layout.json.
 
@@ -196,12 +201,12 @@ def make_beeps():
 
 
 def encode(name: str, out_dir: str, frames: int, sounds: list[tuple],
-           out: str | None = None):
+           out: str | None = None, music_volume: float = MUSIC_VOLUME):
     """sounds: (path, frame, pitch, pan -1..1, volume)."""
     duration = frames / FPS
     inputs = ["-framerate", str(FPS), "-i", os.path.join(out_dir, "frame_%05d.png"),
               "-stream_loop", "-1", "-i", MUSIC]
-    filters = [f"[1:a]aresample=44100,volume={MUSIC_VOLUME},atrim=0:{duration:.3f},"
+    filters = [f"[1:a]aresample=44100,volume={music_volume},atrim=0:{duration:.3f},"
                f"aformat=channel_layouts=stereo[m]"]
     labels = ["[m]"]
     for k, (path, at, pitch, pan, vol) in enumerate(sounds):
@@ -579,8 +584,249 @@ def worst3():
     return encode("worst3", d, len(plan), sounds)
 
 
+# --- Solo-dev clips (11.12.2026) -------------------------------------------
+# store-assets/social/README.md "Solo-Dev-Videos": the developer behind the
+# game, no face, an AI voice (tool/solo_dev_voice.py) with the subtitles in
+# the picture. What the voice says is checked against the code there; what
+# the picture shows is the app (tool/generate_reels.dart).
+
+VOICE_GAP = 8          # frames between two lines of the voice
+AI_TAG = "AI voice"
+
+
+def voice(name: str) -> list[dict]:
+    """The lines of [name]'s voice, each with its first and last frame."""
+    meta = json.load(open(f"build/video/voice-{name}/lines.json"))
+    at, out = 4, []
+    for line in meta["lines"]:
+        n = math.ceil(line["seconds"] * FPS)
+        out.append({**line, "start": at, "end": at + n})
+        at += n + VOICE_GAP
+    return out
+
+
+def line_at(lines: list[dict], i: int) -> int:
+    """Index of the line being spoken (or last spoken) at frame [i]."""
+    k = 0
+    for n, line in enumerate(lines):
+        if i >= line["start"]:
+            k = n
+    return k
+
+
+def subtitle(canvas: Image.Image, line: dict, i: int, y: int) -> int:
+    """The part of [line] being spoken at frame [i]: the line in chunks of a
+    few words, each shown for its share of the line by length."""
+    words = line["text"].split()
+    chunks, cur = [], []
+    for w in words:
+        cur.append(w)
+        if len(" ".join(cur)) >= 18 or w.endswith((".", ",", "?", ":")):
+            chunks.append(" ".join(cur))
+            cur = []
+    if cur:
+        chunks.append(" ".join(cur))
+    # A word on its own flashes by: it joins the chunk before it.
+    merged = []
+    for c in chunks:
+        if merged and len(c) < 8:
+            merged[-1] += " " + c
+        else:
+            merged.append(c)
+    chunks = merged
+    total = sum(len(c) for c in chunks)
+    t = (min(max(i, line["start"]), line["end"] - 1) - line["start"]) / max(
+        1, line["end"] - line["start"])
+    acc, pick = 0, chunks[-1]
+    for c in chunks:
+        acc += len(c)
+        if t < acc / total:
+            pick = c
+            break
+    return boxes(canvas, [pick.upper()], y, size=64)
+
+
+def ai_tag(canvas: Image.Image):
+    draw = ImageDraw.Draw(canvas)
+    draw.text((W - 40, 58), AI_TAG, font=font(28, 800), fill=(200, 200, 215),
+              anchor="rm")
+
+
+def voice_sounds(lines: list[dict]) -> list[tuple]:
+    return [(line["wav"], line["start"], 1.0, 0.0, 1.6) for line in lines]
+
+
+def end_frame(card: Image.Image, lines: list[dict], i: int) -> Image.Image:
+    canvas = card.copy()
+    subtitle(canvas, lines[-1], i, 1460)
+    return canvas
+
+
+# --- bugfix: solo-dev clip 1 ------------------------------------------------
+
+
+def bugfix():
+    """Bug and fix: the tray piece that grew when it turned (owner,
+    11.12.2026), on the old tray (`main` before the fix) and with
+    `trayCellSize`. The sizes on screen are measured in the scene."""
+    from encode_video import end_card
+
+    old = load("trayturn-old", 1)
+    new = load("trayturn", 1)
+    lines = voice("bugfix")
+    sizes_old = [s["cellPx"] for s in old["layout"]["facts"]["sizes"]]
+    sizes_new = [s["cellPx"] for s in new["layout"]["facts"]["sizes"]]
+    assert max(sizes_new) == min(sizes_new), "the fix must keep the size"
+    small, big = min(sizes_old), max(sizes_old)
+    grow = round((big / small - 1) * 100)
+    crop_top, gy = 1000, 430
+    turns = len(sizes_old) - 1
+
+    def turned(j: int) -> int:
+        # The turns land on frames 30, 60, … of a scene (events.json).
+        return 0 if j < 30 else min(turns, (j - 30) // 30 + 1)
+
+    def looped(scene: dict, i: int) -> int:
+        # The scene is periodic after its first turn: two turns, 60 frames.
+        n = scene["frames"]
+        return i if i < n else 120 + (i - 120) % 120
+
+    old_end = lines[1]["end"] + 12
+    new_end = lines[2]["end"] + 14
+    # The last line goes on the end card.
+    shift = new_end + 6 - lines[3]["start"]
+    lines[3] = {**lines[3], "start": lines[3]["start"] + shift,
+                "end": lines[3]["end"] + shift}
+    card_end = lines[3]["end"] + 36
+    card = end_card()
+    d = out_dir_for("bugfix")
+    sounds = voice_sounds(lines)
+    for i in range(card_end):
+        if i >= new_end:
+            if i == new_end:
+                last = canvas
+            t = min(1.0, (i - new_end + 1) / 8)
+            canvas = Image.blend(last, end_frame(card, lines, i), t) if t < 1 else \
+                end_frame(card, lines, i)
+            ai_tag(canvas)
+            save(canvas, d, i)
+            continue
+        before = i < old_end
+        sc = old if before else new
+        j = looped(sc, i if before else i - old_end)
+        if (j - 30) % 30 == 0 and j >= 30:
+            sounds.append((SFX["place"], i, 1.3, 0.0, 0.9))
+        f = frame(sc, j)
+        canvas = Image.new("RGB", (W, H), bg_of(f))
+        canvas.paste(f.crop((0, crop_top, W, H)), (0, gy))
+        sizes = sizes_old if before else sizes_new
+        k = turned(j)
+        cell = sizes[k]
+        rect = sc["layout"]["facts"]["sizes"][k]["rect"]
+        color = RED if before else GREEN
+        draw = ImageDraw.Draw(canvas)
+        x, y, w, h = rect
+        border(draw, x, y - crop_top + gy, w, h, color, width=7, radius=18)
+        pill(draw, 50, 330, "BEFORE" if before else "AFTER", color,
+             "x" if before else "check", size=40)
+        # The size as drawn, measured in the scene.
+        label = f"1 block = {round(cell)} px"
+        if before and cell > small:
+            label += f"  (+{grow}%)"
+        outlined(draw, (W / 2, gy + (H - crop_top) + 70), label, 60,
+                 fill=YELLOW if before and cell > small else WHITE, stroke=8)
+        line = lines[line_at(lines[:3], i)]
+        subtitle(canvas, line, i, 110)
+        ai_tag(canvas)
+        save(canvas, d, i)
+    print(f"  bugfix: old {small:.0f} -> {big:.0f} px (+{grow}%), "
+          f"new {sizes_new[0]:.0f} px; {card_end / FPS:.1f} s")
+    return encode("bugfix", d, card_end, sounds,
+                  out="store-assets/video/qubble-solodev-bugfix.mp4",
+                  music_volume=0.12)
+
+
+# --- noads: solo-dev clip 3 -------------------------------------------------
+
+# The game-over screen of the dontdo scene (1080×1920 frame pixels), as
+# rendered: the optional video, play again, keep playing for coins.
+GAME_OVER_BUTTONS = {
+    "double": (287, 750, 795, 905),
+    "again": (104, 1280, 978, 1470),
+    "keep": (104, 1490, 978, 1636),
+}
+
+
+def noads():
+    """Why the game has no forced ads (CLAUDE.md, Monetarisierungs-Regeln):
+    a run, then the real game-over screen, button by button."""
+    from encode_video import end_card
+
+    play = load("chase", 1)
+    over = load("dontdo", 1)
+    lines = voice("noads")
+    crop = (0, 120, 1080, 1905)
+    scale = 0.62
+    gw, gh = round(1080 * scale), round(1785 * scale)
+    gx, gy = (W - gw) // 2, 430
+    over_at = event_frame(over, "gameOver") or 26
+    seg_over = lines[2]["start"] - 6
+    seg_card = lines[5]["start"] - 6
+    frames = lines[5]["end"] + 36
+    card = end_card()
+    d = out_dir_for("noads")
+    sounds = voice_sounds(lines) + game_sounds(play, end=seg_over, vol=0.7)
+    focus = {2: ("again", "NO VIDEO", GREEN, "check"),
+             3: ("keep", "COINS, NEVER AN AD", GREEN, "check"),
+             4: ("double", "ONLY IF YOU WANT", YELLOW, "check")}
+    last = None
+    for i in range(frames):
+        if i >= seg_card:
+            t = min(1.0, (i - seg_card + 1) / 8)
+            canvas = end_frame(card, lines, i)
+            if t < 1:
+                canvas = Image.blend(last, canvas, t)
+            ai_tag(canvas)
+            save(canvas, d, i)
+            continue
+        if i < seg_over:
+            f = frame(play, i)
+        else:
+            f = frame(over, over_at + 40 + (i - seg_over))
+        canvas = Image.new("RGB", (W, H), (20, 18, 34))
+        place(canvas, f, crop, (gw, gh), (gx, gy))
+        draw = ImageDraw.Draw(canvas)
+        k = line_at(lines[:5], i)
+        if i < seg_over and k == 1:
+            # "No banners. No ads between rounds."
+            mid = (lines[1]["start"] + lines[1]["end"]) // 2
+            stamp(canvas, "NO BANNERS", (W / 2, gy + gh * 0.30), 80, RED,
+                  alpha=min(1.0, (i - lines[1]["start"] + 1) / 4))
+            if i >= mid:
+                stamp(canvas, "NO ADS BETWEEN ROUNDS", (W / 2, gy + gh * 0.55), 62,
+                      RED, angle=6, alpha=min(1.0, (i - mid + 1) / 4))
+        if k in focus and i >= seg_over:
+            key, text, color, icon = focus[k]
+            x0, y0, x1, y1 = GAME_OVER_BUTTONS[key]
+            bx = gx + (x0 - crop[0]) * scale
+            by = gy + (y0 - crop[1]) * scale
+            border(draw, bx, by, (x1 - x0) * scale, (y1 - y0) * scale, color,
+                   width=8, radius=30)
+            f2 = font(40)
+            pw = draw.textlength(text, font=f2) + 66 + 44
+            pill(draw, int((W - pw) / 2), 330, text, color, icon, size=40)
+        subtitle(canvas, lines[k], i, 110)
+        ai_tag(canvas)
+        last = canvas
+        save(canvas, d, i)
+    print(f"  noads: {frames / FPS:.1f} s")
+    return encode("noads", d, frames, sounds,
+                  out="store-assets/video/qubble-solodev-noads.mp4",
+                  music_volume=0.12)
+
+
 FORMATS = {"quiz": quiz, "dontdo": dontdo, "catvsdog": catvsdog, "dotpov": dotpov,
-           "worst3": worst3}
+           "worst3": worst3, "bugfix": bugfix, "noads": noads}
 # The YouTube quiz series in the winter look (December 2026): one quiz per
 # Qubbie, then a second round from 18.12.
 _WINTER_QUIZZES = [f"winterquiz-{p}" for p in (

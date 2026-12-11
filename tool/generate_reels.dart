@@ -157,6 +157,12 @@ enum _Kind {
   /// A saved run in which the 1×1 closes a row and a column at once and
   /// empties the board.
   dotCross,
+
+  /// No move: the tray piece in slot 0 is turned by a tap, seven times. The
+  /// bug-and-fix clip of 11.12.2026 renders it once on `main` (where the
+  /// tray fitted width and height separately and a turned piece grew) and
+  /// once with `trayCellSize`.
+  trayTurn,
 }
 
 /// [seed] is where the search for the scene's game starts: scenes that share
@@ -417,6 +423,15 @@ final Map<String, List<_Scene>> _reels = {
         accessory: 'snowCap',
       ),
       seed: 160001,
+    ),
+  ],
+  // Solo-dev clip 1, bug and fix (store-assets/social/README.md
+  // "Solo-Dev-Videos"): the same scene on the old and the new tray.
+  'trayturn': [
+    (
+      kind: _Kind.trayTurn,
+      look: _look('classic', 'glossy', 'stars', 'kiki'),
+      seed: 0,
     ),
   ],
   'soundon': [
@@ -1418,6 +1433,54 @@ Map<String, Object?> _dotCheckpoint() {
   };
 }
 
+/// A run in progress with a long piece in slot 0 for the tray-turn scene.
+/// The board only sets the scene; nothing is placed.
+Map<String, Object?> _trayTurnCheckpoint() {
+  const board = [
+    '........',
+    '........',
+    '........',
+    '......##',
+    '##....##',
+    '###..###',
+    '####.###',
+    '###.####',
+  ];
+  const colors = [
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 1, 1],
+    [2, 2, 0, 0, 0, 0, 1, 0],
+    [2, 0, 1, 0, 0, 2, 0, 0],
+    [0, 0, 1, 1, 0, 2, 2, 1],
+    [1, 1, 0, 0, 2, 2, 0, 0],
+  ];
+  return {
+    'version': 1,
+    'seed': 616161,
+    'earlyPhaseMoves': 0,
+    'freeRotation': false,
+    'board': board,
+    'boardColors': colors,
+    'tray': [
+      _pieceJson(_trayTurnPiece),
+      _pieceJson('dot'),
+      _pieceJson('square2'),
+    ],
+    'placements': 18,
+    'generatedTrays': 6,
+    'rotationCharges': 3,
+    'rotationPaid': [false, false, false],
+    'linesCleared': 7,
+    'maxCombo': 2,
+    'score': {'total': 1240, 'combo': 0, 'fever': 0.2, 'movesSinceClear': 1},
+  };
+}
+
+final String _trayTurnPiece =
+    Platform.environment['QUBBLE_TRAYTURN_PIECE'] ?? 'line3_v';
+
 /// The 1×1 at row six, column two — worked out on the board itself.
 List<_Step> _dotMoves(GameController c) {
   final tray = c.state.tray;
@@ -1507,6 +1570,9 @@ List<_Step> _allClearMoves(GameController c) {
   ];
 }
 
+/// Frames between two turns of the tray-turn scene.
+const int _turnHold = 30;
+
 /// A Wednesday in March: no weekend banner, nothing seasonal.
 final _renderDay = DateTime(2026, 3, 11);
 
@@ -1549,6 +1615,7 @@ void main() {
         checkpoint: switch (scene.kind) {
           _Kind.allClear => _allClearCheckpoint(),
           _Kind.dotCross => _dotCheckpoint(),
+          _Kind.trayTurn => _trayTurnCheckpoint(),
           _ => null,
         },
       );
@@ -1573,6 +1640,7 @@ void main() {
         _Kind.battleSmart => _armBattle(controller, scene.seed, smart: true),
         _Kind.battleGreedy => _armBattle(controller, scene.seed, smart: false),
         _Kind.dotCross => _dotMoves(controller),
+        _Kind.trayTurn => <_Step>[],
         _Kind.chain => _armChain(controller, scene.seed),
         _Kind.allClear => _allClearMoves(controller),
         _Kind.clutch => _armClutch(controller, scene.seed),
@@ -1835,6 +1903,49 @@ void main() {
           await tick(36);
           await drop(moves.single, steps: 16);
           await tick(60);
+        case _Kind.trayTurn:
+          // The piece in slot 0 as drawn, before and after every turn: the
+          // composer states its size from these, not from a guess.
+          final sizes = <Map<String, Object>>[];
+          void measure() {
+            final view = find.descendant(
+              of: find.byWidgetPredicate(
+                (w) => w is Draggable<int> && w.data == 0,
+              ),
+              matching: find.byType(PieceView),
+            );
+            final r = tester.getRect(view.first);
+            final piece = controller.state.tray[0]!;
+            sizes.add({
+              'frame': _currentFrame,
+              'piece': piece.id,
+              'rect': [
+                for (final v in [r.left, r.top, r.width, r.height])
+                  v * _pixelRatio,
+              ],
+              'cellPx': r.width / piece.width * _pixelRatio,
+            });
+          }
+
+          note(0, 0);
+          await snap();
+          await tick(_turnHold - 1);
+          measure();
+          for (var turn = 0; turn < 7; turn++) {
+            await tester.tap(
+              find
+                  .descendant(
+                    of: find.byWidgetPredicate(
+                      (w) => w is Draggable<int> && w.data == 0,
+                    ),
+                    matching: find.byType(PieceView),
+                  )
+                  .first,
+            );
+            await tick(_turnHold);
+            measure();
+          }
+          _sceneFacts = {'sizes': sizes};
       }
       expect(
         controller.state.gameOver,

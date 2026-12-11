@@ -3,11 +3,18 @@
 ## `plan.json` — was wann wo erscheint
 
 Jeder Eintrag ist ein Post für **einen** Kanal (`youtube`, `instagram`,
-`twitter` = X) mit Zeit (`dueAt`, Europe/Berlin), Text, Medien und den
-Plattform-Feldern, genau in der Form, die Buffers `create_post` erwartet.
-TikTok hat der Nutzer am 17.11. endgültig aus Buffer entfernt (alte
-`tiktok`-Einträge bleiben als Verlauf stehen), dafür X verbunden. Facebook:
-Konto vom Anbieter gesperrt, kein Kanal.
+`twitter` = X, `facebook`) mit Zeit (`dueAt`, Europe/Berlin), Text, Medien
+und den Plattform-Feldern, genau in der Form, die Buffers `create_post`
+erwartet. TikTok hat der Nutzer am 17.11. endgültig aus Buffer entfernt (alte
+`tiktok`-Einträge bleiben als Verlauf stehen), dafür X verbunden.
+
+**Seit 11.12.: Facebook statt TikTok** (Nutzer: „TikTok durch Facebook
+ersetzen, weil TikToks keine Klicks generieren"). Der freie Buffer-Plan hat
+drei Kanäle; Facebook nimmt den Platz von X (0 Impressionen je Post).
+`facebook`-Einträge sind die Instagram-Reels als normaler Post (`type`
+`post`) mit Play-Link im Text (`utm_source=facebook`), drei Minuten nach
+Instagram. Bis eine Facebook-Seite in Buffer verbunden ist
+(`ANLEITUNG.md` 15.6), überspringt die Nachtaufgabe sie.
 
 X-Posts sind die Instagram-Reels mit kürzerem Text: Play-Link statt „link in
 bio", zwei Hashtags, sechs Minuten nach Instagram. X zählt jeden Link als 23
@@ -353,3 +360,63 @@ Ab 25.12. ist noch nichts eingeplant. Spiele-Installationen liegen erst ab
 dem 25.12. über dem Tagesschnitt (Neujahr +18 %, `docs/WACHSTUM.md` §1b):
 die Serie bis zum Event-Ende fortsetzen, vorher die ersten Winter-Zahlen
 ansehen.
+
+## Solo-Dev-Videos (Ideen 11.12.)
+
+Auftrag Nutzer (11.12.): „Werbevideos über Solo-Dev und irgendwie sowas.
+Virale Videos abgucken. Da alles mögliche probieren." Bisher zeigen alle Clips
+nur das Spiel. Diese Formate zeigen den Entwickler dahinter. Jede Zahl darin
+kommt aus dem Code, einem Log oder echten Statistiken, wie bisher.
+
+Was die Quellen sagen (Spiele, nicht Apps; Marketing-Blogs, also mit
+Vorsicht): Regelmäßige, rohe Devlog-Clips bringen mehr als einzelne Treffer;
+Zuschauer sehen lieber einem Entwickler beim Kämpfen mit einem Fehler zu als
+einen polierten Trailer; ein Clip zeigt eine Sache, unter 60 s
+([gtstu 2026](https://gtstu.com/indie-game-devlog-audience-growth-youtube-tiktok/)).
+Slideshows bringen bei Apps viele Aufrufe, aber belegt nur Aufrufe, keine
+Installationen ([Indie Hackers](https://www.indiehackers.com/post/i-had-no-idea-tiktok-slideshows-could-get-apps-to-1000s-in-mrr-05ed74d49e)).
+Den größten Schub bekam ein Indie-Spiel über andere Creator, die das
+Material weiterverwendet haben ([Game Developer](https://www.gamedeveloper.com/game-platforms/from-400-to-20-000-wishlists-with-1-video-how-tiktok-can-make-your-game-go-viral)).
+
+| # | Format | Erste Folge | Material |
+|---|---|---|---|
+| 1 | **Bug → Fix**, vorher/nachher | 11.12.: Ein Block wurde im Tray beim Drehen größer, jetzt nicht mehr (`trayCellSize`) | zwei Bildschirmaufnahmen, alter und neuer Stand |
+| 2 | **Ehrliche Zahlen**, Serie „Solo-Dev, Woche N" | Downloads, Aufrufe, Klicks der Woche, was ich als Nächstes ändere | Zahlen aus Schritt 16 der `ANLEITUNG.md`; nur mit deinem OK, sie zu zeigen |
+| 3 | **Haltung**: „Warum mein Spiel keine Zwangswerbung hat" | Die Monetarisierungs-Regeln aus `CLAUDE.md` in drei Sätzen | Spielszenen, Text |
+| 4 | **So entsteht ein Feature** | Ein Qubbie von der Skizze ins Spiel | `docs/haustiere/*.png`, Spielszene |
+| 5 | **Format abgucken** | Du schickst 2–3 Videos pro Woche, die gut laufen; ich baue Schnitt, Hook, Länge und Text mit Qubble-Szenen nach | Nur das Format, nie fremdes Material oder fremde Musik. TikTok und Instagram kann ich von hier nicht öffnen: Links oder Bildschirmaufnahmen von dir |
+| 6 | **Slideshow** („Ein Qubbie in 6 Bildern") | Karussell für Instagram/Facebook | `tool/social_slides.py` |
+| 7 | **Zweite App**: „POV: Du rechnest jeden Morgen aus, wann Feierabend ist" | Feierabend Rechner, vom Solo-Dev für sich selbst gebaut | Bildschirmaufnahme der App |
+
+**Testplan:** pro Woche ein neues Format, zwei bis drei Posts zur selben
+Uhrzeit wie die laufende Serie. Gemessen werden Aufrufe (Buffer),
+Profil-Link-Klicks (Instagram) und Store-Besuche nach `utm_source`. Was nach
+zwei Wochen nicht über dem Schnitt der Spielszenen liegt, fliegt raus.
+
+**Offen, deine Entscheidung:** Gesicht oder Stimme zeigen? Ohne geht alles
+oben (Bildschirm, Text, Spielszenen). Solo-Dev-Formate leben nach meiner
+Einschätzung von der Person; belegt ist das in den Quellen oben nicht.
+
+## Mehr Kanäle je Sprache? (Recherche 11.12.)
+
+Frage Nutzer (11.12.): eigene Kanäle je Sprache, dafür ein Werkzeug wie
+Buffer, das nicht pro Kanal kostet.
+
+**Empfehlung: jetzt nicht.** Die Posts bringen Aufrufe, aber kaum Klicks und
+Follower (≈40.000 Aufrufe im ersten Monat, `HANDOVER.md` 20.11.). Vier
+Sprachkanäle teilen dieses kleine Publikum auf vier Konten und vervierfachen
+die Arbeit. Sinnvoll wird es, wenn die Auswertung (`ANLEITUNG.md` 16) zeigt,
+dass eine Sprache (de, es oder pt) deutlich mehr Installationen bringt; dann
+zuerst ein Kanal für diese eine.
+
+| Werkzeug | Kosten | Kanäle | Haken |
+|---|---|---|---|
+| Buffer (jetzt) | frei | 3, je 10 geplante Posts | mehr kostet je Kanal ($6/Kanal/Monat bei Monatszahlung laut [Preisseite](https://buffer.com/pricing); vor einer Entscheidung live prüfen) |
+| [Postiz](https://github.com/gitroomhq/postiz-app), selbst betrieben | Software frei (AGPL) | unbegrenzt, 34 Plattformen laut [Doku](https://docs.postiz.com/general/platforms/overview) (Instagram, Facebook, YouTube, X …) | Braucht einen eigenen Server (Docker, laut Doku mindestens 4 GB RAM und 2 Kerne) und für jede Plattform eine eigene Entwickler-App mit Freigabe. Hat eine API, die Nachtaufgabe ließe sich umstellen |
+| Meta Business Suite | frei | nur Facebook und Instagram, jede Seite einzeln | keine Schnittstelle für mich: nur von Hand ([Buffer-Artikel](https://buffer.com/resources/how-to-use-meta-business-suite/)) |
+| Mixpost Lite, selbst betrieben | frei | Facebook-Seiten, X, Mastodon | kein Instagram, kein YouTube in der freien Version (laut [Vergleich](https://postiz.com/compare/postiz/mixpost), Quelle ist Postiz selbst) |
+
+Das einzige wirklich kostenlose Werkzeug ohne Kanal-Grenze ist ein selbst
+betriebenes Postiz. „Kostenlos" heißt dann aber: Server-Miete und die
+Einrichtung der Plattform-Zugänge. Bei Buffer nachfragen lohnt nur mit einer
+konkreten Kanalzahl; die Preise stehen auf der Preisseite.

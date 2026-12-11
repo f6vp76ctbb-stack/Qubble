@@ -16,6 +16,7 @@ in der es sich lohnt. Unten steht kurz, was schon erledigt ist.
 
 | # | Was | Warum jetzt | Wer |
 |---|---|---|---|
+| 16 | [Zahlen exportieren für die Ist/Soll-Auswertung](#16--zahlen-exportieren-für-die-istsoll-auswertung) | 11.12.: dein Wunsch nach Ist-Stand, Soll-Stand und Weg dorthin. AdMob hält Nutzer-Daten nur 90 Tage | du (30 Min.) → ich |
 | 15 | [Dezember: Spieler holen, Weihnachts-Event](#15--dezember-spieler-holen-weihnachts-event) | 04.12.: Event-Karte veröffentlicht, nur Englisch — bleibt so (Punkt 5); seit 05.12. online. Winter-Bilder für Handy und Tablet (Punkt 9) und die Vorschauvideos (Schritt 3) sind in allen Einträgen | du |
 | 1 | [1.8.1 veröffentlichen: Weihnachts-Event ab sofort](#1--181-veröffentlichen-weihnachts-event-ab-sofort) | 03.12.: 1.8.1 für alle ausgerollt (ab Googles Freigabe); es startet das Event sofort statt am 18.12. und ersetzt 1.8.0. Für dich nichts zu tun | ich |
 | 14 | [Mehr Nutzer: Kategorie, Tags, KI-Label, Event, Play Shorts, Zahlen](#14--mehr-nutzer-kategorie-tags-ki-label-event-play-shorts-zahlen) | 20.11.: Play zeigt „10+ Downloads"; seit 09.10. hat sich kein neuer Spieler einen Namen gegeben. Qubble steht in „Casual" ohne Tags, jedes Store-Bild trägt das Label „AI" | du (15 Min.) → ich |
@@ -34,6 +35,45 @@ in der es sich lohnt. Unten steht kurz, was schon erledigt ist.
 
 Die Nummern sind feste Namen der Schritte (andere Dateien verweisen darauf),
 nicht die Reihenfolge. Die Reihenfolge ist die der Tabelle.
+
+---
+
+## 16 · Zahlen exportieren für die Ist/Soll-Auswertung
+
+Stand 11.12.2026. Dein Auftrag: „KI soll mir sagen, von welchen Seiten ich
+welche Daten exportieren soll … daraufhin auswerten, Ist-Stand, Soll-Stand
+und wie wir diesen erreichen."
+
+**Die Dateien nicht ins Repo legen.** Qubble und Feierabend-Rechner sind
+öffentlich; Einnahmen gehören da nicht hin. Schick sie hier im Chat (oder im
+Queue-Chat, sobald es ihn gibt).
+
+**Zeitraum:** jeweils seit Veröffentlichung, nach **Tag** aufgeschlüsselt,
+**beide Apps** (Qubble und Feierabend Rechner). Format CSV, wo es geht.
+
+| # | Woher | Was | Googles/Metas Hilfe |
+|---|---|---|---|
+| 1 | Play Console | Die monatlichen Berichte zum Herunterladen: **alle Statistik-Dateien** (Installationen, Bewertungen, Abstürze, Store-Leistung) mit allen angebotenen Aufschlüsselungen (Land, Sprache, Quelle …) und die **Verkaufsberichte**. Google legt sie in einem Cloud-Storage-Bucket ab (Name beginnt mit `pubsite_prod_rev`). | [6135870](https://support.google.com/googleplay/android-developer/answer/6135870), [2482017](https://support.google.com/googleplay/android-developer/answer/2482017) |
+| 2 | AdMob | Bericht **Tag × App × Anzeigenblock**: Anfragen, Match-Rate, Impressionen, Klicks, eCPM, geschätzte Einnahmen. AdMob bewahrt „User Activity"-Daten nur 90 Tage auf (Hilfe 16585829) — deshalb bald. | [7663001](https://support.google.com/admob/answer/7663001) |
+| 3 | Google Analytics (Firebase, beide Apps) | Je ein CSV der Berichte **Nutzer** (neue/aktive je Tag), **Bindung/Retention**, **Ereignisse** (alle Ereignisse mit Anzahl) und **Monetarisierung**. Ein Export geht nicht, solange ein Bericht im Anpassen-Modus ist; höchstens 100.000 Zeilen. | [9317657](https://support.google.com/analytics/answer/9317657) |
+| 4 | YouTube Studio (Kanal Qubble) | Analytics im **erweiterten Modus**, nach Video: Aufrufe, Wiedergabezeit, durchschnittliche Wiedergabedauer, Abonnenten, Impressionen, Klickrate, Zugriffsquellen; „Aktuelle Ansicht exportieren" (höchstens 500 Zeilen). | [9717005](https://support.google.com/youtube/answer/9717005) |
+| 5 | Instagram (thinkubequbble) | **Screenshots** der Insights für 90 Tage: erreichte Konten, Interaktionen, Follower, Profilaufrufe und **Klicks auf den Link im Profil**. Einen kostenlosen Export habe ich nicht belegt gefunden; Meta nennt einen Tabellen-Export nur mit „Meta One". | [Meta](https://www.meta.com/help/subscriptions/882345181477896/) |
+
+**Was ich selbst hole (für dich nichts zu tun):** Aufrufe je Post aus Buffer,
+die öffentliche Play-Seite (Download-Stufe, Bewertung, Kategorie), die
+Bestenlisten-Aktivität (`tool/player_activity.py`) und Store-Texte und
+-Bilder aus dem Repo.
+
+**Danach (ich):** je Bereich (Store, Installationen, Bindung, Werbung und
+Käufe, Social) der **Ist-Stand** mit Zahlen; der **Soll-Stand** aus den
+KPI-Zielen in `MASTERPLAN.md` und dem, was die Zahlen hergeben; der **Weg**
+als Maßnahmen in Reihenfolge, mit Woche und Messgröße. Das Ergebnis enthält
+Einnahmen und kommt deshalb nicht ins öffentliche Repo.
+
+**Später ohne dich:** Die Play-Berichte liegen in dem Bucket aus Zeile 1;
+Google beschreibt den Zugriff per Dienstkonto in 6135870. Wenn Schritt 9
+erledigt ist, kann ein Workflow sie selbst holen — ob das vorhandene
+Dienstkonto dafür reicht, prüfe ich dann.
 
 ---
 
@@ -88,9 +128,15 @@ In dieser Reihenfolge:
 
    **Beim nächsten Event:** alle vier Sprachen vor dem Einreichen eintragen
    (Muster: `store-assets/event-winter/import-de-es-pt.txt`).
-6. **TikTok in Buffer wieder verbinden** und X dafür abwählen. Buffer erlaubt
-   drei Kanäle; X hatte bei jedem Post 0 Impressionen, TikTok ist die
-   Plattform der Block-Puzzles.
+6. **Facebook-Seite in Buffer verbinden** und X dafür abwählen (dein
+   Wunsch vom 11.12.: Facebook statt TikTok, TikTok bringt keine Klicks).
+   Buffer erlaubt im freien Plan drei Kanäle; X hatte bei jedem Post 0
+   Impressionen. Buffer verbindet eine **Facebook-Seite**, kein
+   Privatprofil. Am 17.11. war dein Facebook-Konto vom Anbieter gesperrt —
+   ist es das noch, geht dieser Schritt nicht; sag mir dann Bescheid.
+   Danach tue ich nichts weiter: Die Nachtaufgabe findet den Kanal selbst,
+   der Redaktionsplan hat Facebook-Posts ab 12.12. (jeweils 18:03, Reel als
+   Post mit anklickbarem Play-Link).
 7. **Bewertungen:** Leute, die Qubble oder den Feierabend Rechner wirklich
    nutzen, um eine ehrliche Bewertung bitten. Nichts dafür anbieten:
    belohnte Bewertungen verstoßen gegen die Richtlinien, und das Konto war

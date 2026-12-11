@@ -43,7 +43,7 @@ void main() {
     expect(ids.toSet().length, ids.length);
     for (final post in posts) {
       expect(
-        ['youtube', 'instagram', 'tiktok', 'twitter'],
+        ['youtube', 'instagram', 'tiktok', 'twitter', 'facebook'],
         contains(post['channel']),
         reason: '${post['id']}',
       );
@@ -130,6 +130,16 @@ void main() {
           } else {
             expect(assets.length, lessThanOrEqualTo(4), reason: '$id');
           }
+        case 'facebook':
+          // Replaces TikTok (owner, 11.12.2026: TikTok brings no clicks).
+          // A plain post, not a reel: the point is the link in the text.
+          final fb = meta['facebook'] as Map<String, dynamic>;
+          expect(['post', 'reel', 'story'], contains(fb['type']));
+          expect(text, contains(_play), reason: '$id: the link is the point');
+          expect(text, contains('utm_source%3Dfacebook'), reason: '$id');
+          expect(_hashtags(text), lessThanOrEqualTo(5), reason: '$id');
+          expect(assets, hasLength(1), reason: '$id');
+          expect(text.length, lessThanOrEqualTo(5000));
         case 'tiktok':
           expect(meta.containsKey('tiktok'), isTrue, reason: '$id');
           expect(assets.length, lessThanOrEqualTo(10), reason: '$id');

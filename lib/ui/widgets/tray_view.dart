@@ -7,6 +7,8 @@
 /// room it took, and the turn is where the player's hands already are.
 library;
 
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -48,12 +50,12 @@ class TrayView extends ConsumerWidget {
     final slotColors = ref.watch(activeThemeProvider).traySlots;
     final skin = ref.watch(activeSkinProvider);
     final animate = skin.isAnimated && !ref.watch(reducedEffectsProvider);
-    // Pieces are laid out at BOARD scale and only scaled down by the
-    // FittedBox when they genuinely do not fit. Sizing every piece by the
-    // tallest possible one (5 cells) is what made them tiny: a 5-cell column
-    // at board scale is taller than any sane tray, so one rare shape was
-    // shrinking the common ones by the same factor. A dot now renders at 1:1
-    // with the board, and only tall shapes give ground.
+    // Pieces are drawn at BOARD scale and only shrink when they genuinely do
+    // not fit (`trayCellSize`). Sizing every piece by the tallest possible
+    // one (5 cells) is what made them tiny: a 5-cell column at board scale
+    // is taller than any sane tray, so one rare shape was shrinking the
+    // common ones by the same factor. A dot renders at 1:1 with the board,
+    // and only long shapes give ground.
     final pieceBoxHeight = (height - 8).clamp(24.0, double.infinity).toDouble();
 
     return SizedBox(
@@ -65,17 +67,20 @@ class TrayView extends ConsumerWidget {
           children: [
             for (var slot = 0; slot < tray.length; slot++)
               Expanded(
-                child: Center(
-                  child: _slot(
-                    context,
-                    ref,
-                    tray[slot],
-                    slot,
-                    pieceBoxHeight,
-                    slotColors,
-                    skin,
-                    clock,
-                    activeDrag,
+                child: LayoutBuilder(
+                  builder: (context, box) => Center(
+                    child: _slot(
+                      context,
+                      ref,
+                      tray[slot],
+                      slot,
+                      pieceBoxHeight,
+                      box.maxWidth,
+                      slotColors,
+                      skin,
+                      clock,
+                      activeDrag,
+                    ),
                   ),
                 ),
               ),
@@ -91,6 +96,7 @@ class TrayView extends ConsumerWidget {
     Piece? piece,
     int slot,
     double pieceBoxHeight,
+    double slotWidth,
     List<Color> colors,
     BlockSkinStyle skin,
     ValueListenable<double>? clock,
@@ -101,6 +107,13 @@ class TrayView extends ConsumerWidget {
     // "3 pieces, then a refill" readable.
     if (piece == null) return _EmptySlot(cell: boardCell);
     final color = colors[slot % colors.length];
+
+    final cell = trayCellSize(
+      piece,
+      boardCell: boardCell,
+      slotWidth: slotWidth,
+      boxHeight: pieceBoxHeight,
+    );
 
     final feedbackW = piece.width * boardCell;
     final feedbackH = piece.height * boardCell;
@@ -150,11 +163,10 @@ class TrayView extends ConsumerWidget {
         opacity: 0.25,
         child: SizedBox(
           height: pieceBoxHeight,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
+          child: Center(
             child: PieceView(
               piece: piece,
-              cellSize: boardCell,
+              cellSize: cell,
               color: color,
               skin: skin,
               clock: clock,
@@ -176,16 +188,13 @@ class TrayView extends ConsumerWidget {
           child: SizedBox(
             height: pieceBoxHeight,
             child: Center(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: PieceView(
-                  piece: piece,
-                  cellSize: boardCell,
-                  color: color,
-                  skin: skin,
-                  clock: clock,
-                  accessory: accessory,
-                ),
+              child: PieceView(
+                piece: piece,
+                cellSize: cell,
+                color: color,
+                skin: skin,
+                clock: clock,
+                accessory: accessory,
               ),
             ),
           ),
@@ -193,6 +202,25 @@ class TrayView extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// The cell size a tray piece is drawn at: board scale, unless the piece's
+/// longer side does not fit the square of `min(slotWidth, boxHeight)`.
+///
+/// Only the longer side counts, so a turn never changes the size. A
+/// FittedBox used to fit width and height separately: a vertical line
+/// filled the tray's height, turned on its side it had the slot's wider
+/// room and grew (owner, 11.12.2026: "vergrößert sich der Bereich. Sieht
+/// nicht gut aus").
+double trayCellSize(
+  Piece piece, {
+  required double boardCell,
+  required double slotWidth,
+  required double boxHeight,
+}) {
+  final side = math.min(slotWidth, boxHeight);
+  final longest = math.max(piece.width, piece.height);
+  return math.min(boardCell, side / longest);
 }
 
 /// Turns the tray piece in [slot], or says why it cannot turn. [held] when

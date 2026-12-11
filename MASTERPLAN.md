@@ -1179,7 +1179,17 @@ es zulässt, dafür ohne Featuring.
       (`store-assets/social/README.md` „Winter-Serie 11.–24.12.")
 - [ ] Social 25.12. bis Event-Ende (14.01.): nach den ersten Winter-Zahlen
 - [ ] Social nach Zahlen: Instagram Qubbie-Spielszenen 18:00, YouTube
-      Quiz-Serie, Entwickler-Tagebuch; X raus, sobald TikTok verbunden ist
+      Quiz-Serie, Entwickler-Tagebuch; X raus, sobald Facebook verbunden ist
+- [x] Facebook statt TikTok (Nutzer 11.12.: „TikToks generieren keine
+      Klicks"): `facebook` im Redaktionsplan (Instagram-Reels als Post mit
+      Play-Link, 12.–24.12.), Test und Nachtaufgabe kennen den Kanal
+- [ ] Facebook-Seite in Buffer verbinden, X abwählen (Nutzer,
+      `ANLEITUNG.md` 15.6)
+- [ ] Solo-Dev-Videos (Nutzer 11.12.: „Werbevideos über Solo-Dev … virale
+      Videos abgucken, alles mögliche probieren"): Formate und Testplan in
+      `store-assets/social/README.md` „Solo-Dev-Videos"
+- [ ] Ist/Soll-Auswertung aller Zahlen (Nutzer 11.12.): Exporte des Nutzers
+      (`ANLEITUNG.md` 16), dann Ist-Stand, Soll-Stand, Weg dorthin
 - [x] Pressemappe DE/EN, Mail an Tech-Blogs, Reddit-Entwürfe (04.12.):
       Pressemappe als Seiten der Website (`web/presse.html`, `web/press.html`,
       Bilder aus `store-assets/`), Texte mit UTM-Links je Kanal in

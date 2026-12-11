@@ -10,7 +10,9 @@ erwartet. TikTok hat der Nutzer am 17.11. endgültig aus Buffer entfernt (alte
 
 **Seit 11.12.: Facebook statt TikTok** (Nutzer: „TikTok durch Facebook
 ersetzen, weil TikToks keine Klicks generieren"). Der freie Buffer-Plan hat
-drei Kanäle; Facebook nimmt den Platz von X (0 Impressionen je Post).
+drei Kanäle, belegt von X, Instagram und YouTube. Vorschlag (Claude, noch
+nicht vom Nutzer bestätigt): Facebook nimmt den Platz von X (0–4 Impressionen
+je Post, siehe Zahlen unten).
 `facebook`-Einträge sind die Instagram-Reels als normaler Post (`type`
 `post`) mit Play-Link im Text (`utm_source=facebook`), drei Minuten nach
 Instagram. Bis eine Facebook-Seite in Buffer verbunden ist

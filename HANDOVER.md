@@ -661,8 +661,9 @@ alles so früh wie möglich" — Event ab sofort, Karte ohne Featuring.
   Höhe getrennt an). `trayCellSize` (`lib/ui/widgets/tray_view.dart`) hängt
   nur an der längeren Seite; Test `tray_scale_test.dart`.
 - **Facebook statt TikTok** (Nutzer: TikTok bringt keine Klicks): `facebook`
-  in `plan.json` 12.–24.12., Test, `ANLEITUNG.md` 15.6 (Seite verbinden, X
-  abwählen; X bringt 0–4 Impressionen je Post). Den Prompt der
+  in `plan.json` 12.–24.12., Test, `ANLEITUNG.md` 15.6 (Seite verbinden).
+  Buffer gratis hat drei Kanäle; dass X dafür weicht (0–4 Impressionen je
+  Post), ist nur Claudes Vorschlag, der Nutzer entscheidet. Den Prompt der
   Buffer-Nachtaufgabe darf nur die Session `session_01VevLrA981fLSeizkNUK6j5`
   („App Store-Eintrag optimieren“) ändern. Sie hat den Vorschlag bekommen
   (Facebook-ID per `list_channels`) und wartet auf das Ja des Nutzers. Bis

@@ -128,15 +128,20 @@ In dieser Reihenfolge:
 
    **Beim nächsten Event:** alle vier Sprachen vor dem Einreichen eintragen
    (Muster: `store-assets/event-winter/import-de-es-pt.txt`).
-6. **Facebook-Seite in Buffer verbinden** und X dafür abwählen (dein
-   Wunsch vom 11.12.: Facebook statt TikTok, TikTok bringt keine Klicks).
-   Buffer erlaubt im freien Plan drei Kanäle; X hatte bei jedem Post 0
-   Impressionen. Buffer verbindet eine **Facebook-Seite**, kein
+6. **Facebook-Seite in Buffer verbinden** (dein Wunsch vom 11.12.:
+   Facebook statt TikTok, TikTok bringt keine Klicks). Buffer erlaubt im
+   freien Plan drei Kanäle, belegt sind X, Instagram und YouTube; einer muss
+   weichen. Mein Vorschlag ist X, weil es 0–4 Impressionen je Post hatte. Du
+   entscheidest. Buffer verbindet eine **Facebook-Seite**, kein
    Privatprofil. Am 17.11. war dein Facebook-Konto vom Anbieter gesperrt —
    ist es das noch, geht dieser Schritt nicht; sag mir dann Bescheid.
-   Danach tue ich nichts weiter: Die Nachtaufgabe findet den Kanal selbst,
-   der Redaktionsplan hat Facebook-Posts ab 12.12. (jeweils 18:03, Reel als
-   Post mit anklickbarem Play-Link).
+   Damit Facebook-Posts geplant werden, braucht es außerdem:
+   - dein Ja im Chat „App Store-Eintrag optimieren“. Dort fragt Claude, ob die
+     Nachtaufgabe Facebook-Posts anlegen soll;
+   - den Merge des Branches `claude/process-notes-to-prompts-hkhbmq` auf
+     `main`. Erst dann stehen die Facebook-Einträge im Plan, den die
+     Nachtaufgabe liest (ab 12.12. jeweils 18:03, Reel als Post mit
+     anklickbarem Play-Link).
 7. **Bewertungen:** Leute, die Qubble oder den Feierabend Rechner wirklich
    nutzen, um eine ehrliche Bewertung bitten. Nichts dafür anbieten:
    belohnte Bewertungen verstoßen gegen die Richtlinien, und das Konto war

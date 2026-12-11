@@ -654,6 +654,31 @@ alles so früh wie möglich" — Event ab sofort, Karte ohne Featuring.
   Sprachen (`ANLEITUNG.md` 15.5). Vorschauvideos: seit 04.12. in allen fünf
   Einträgen (`tool/play_publish.py videos`).
 
+**Stand 11.12.2026 (Branch `claude/process-notes-to-prompts-hkhbmq`, Session
+„Notizen zu Prompts verarbeiten"): Notizen des Nutzers abgearbeitet.**
+
+- **Tray:** Ein Teil wurde beim Drehen größer (FittedBox passte Breite und
+  Höhe getrennt an). `trayCellSize` (`lib/ui/widgets/tray_view.dart`) hängt
+  nur an der längeren Seite; Test `tray_scale_test.dart`.
+- **Facebook statt TikTok** (Nutzer: TikTok bringt keine Klicks): `facebook`
+  in `plan.json` 12.–24.12., Test, `ANLEITUNG.md` 15.6 (Seite verbinden, X
+  abwählen). Den Prompt der Buffer-Nachtaufgabe darf nur die Session
+  `session_01VevLrA981fLSeizkNUK6j5` ändern: Sie hat eine Nachricht mit dem
+  Vorschlag bekommen (Facebook-ID per `list_channels`). Bis das drin ist,
+  legt die Nachtaufgabe keine Facebook-Posts an.
+- **Ist/Soll-Auswertung:** Exportliste `ANLEITUNG.md` 16; Auswertung nur
+  privat (Einnahmen), nicht in diesem öffentlichen Repo.
+- **Solo-Dev-Videos, Sprachkanäle:** `store-assets/social/README.md`.
+- **Claude-Queue:** eigene Session `session_01VevLr9v8Qcqx6c4hDnMzqD`
+  (Chat für Aufgaben) mit geplanter Aufgabe `trig_019EFe7jo8LoddvrZmF5jHKW`
+  (täglich 00:13 und 06:13 Berlin). Sie startet je Aufgabe eine eigene
+  Session im Ziel-Repo. Ablage soll ein privates Repo `claude-queue` sein;
+  Claude kann keine Repos anlegen (GitHub: „Resource not accessible by
+  integration"), das macht der Nutzer.
+- **Neue App „Spiel-Timer"** (Takt-Timer für Kartenspiele, Idee des Nutzers):
+  0.1.0 gebaut, wartet auf ein privates Repo des Nutzers; Aufgabe Q1 der
+  Queue.
+
 ---
 
 ## 1. Was das Projekt ist

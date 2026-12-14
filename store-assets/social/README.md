@@ -428,7 +428,9 @@ python3 tool/social_formats.py bugfix noads
 ```
 
 Was die Stimme sagt, steht in `tool/solo_dev_voice.py`, mit der Code-Stelle,
-die jede Aussage belegt. Die Größen in Folge 1 (96 → 119 px je Block im
+die jede Aussage belegt. Folge 1 läuft am 25.12. wie gebaut, auch wenn der
+Tray-Fix bis dahin noch in keinem Release ist (Nutzer 14.12.: „Mach
+einfach“). Die Größen in Folge 1 (96 → 119 px je Block im
 1080er-Bild, +24 %; mit Fix immer 96) misst die Szene selbst
 (`layout.json`).
 

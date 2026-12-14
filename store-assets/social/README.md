@@ -349,7 +349,86 @@ QUBBLE_REEL=winterquiz-kiki flutter test tool/generate_reels.dart
 python3 tool/social_formats.py winterquiz-kiki          # Quiz
 ```
 
-Ab 25.12. ist noch nichts eingeplant. Spiele-Installationen liegen erst ab
-dem 25.12. über dem Tagesschnitt (Neujahr +18 %, `docs/WACHSTUM.md` §1b):
-die Serie bis zum Event-Ende fortsetzen, vorher die ersten Winter-Zahlen
-ansehen.
+Ab 25.12. geht es mit drei neuen Formaten weiter (unten). Spiele-Installationen
+liegen erst ab dem 25.12. über dem Tagesschnitt (Neujahr +18 %,
+`docs/WACHSTUM.md` §1b).
+
+## Neue Formate 25.12.–14.01.
+
+Auftrag 14.12.: „Die videos kommen gut an sind aber viel zu ähnlich / Wir
+brauchen mal komplett neue ansätze die evt viral gehen“. Der Nutzer hat drei
+Formate gewählt; je ein Muster ging am 14.12. an ihn, danach „du kannst jetzt
+automatisch bei buffer Sachen machen“. Die drei wechseln sich Tag für Tag ab,
+jeder Tag ein Video auf allen Kanälen: YouTube 17:57, Instagram 18:00 (Reel)
++ 18:30 (Story mit Link-Sticker), X 18:06. Gebaut mit
+`tool/generate_reels.dart` (Spielszenen), `tool/generate_oracle.dart`
+(Qubbie-Bilder) und `tool/social_new_formats.py` (Layouts, Ton).
+
+| Tag | Format | Datei | Zahlen | Länge |
+|---|---|---|---|---|
+| Fr 25.12. | Beat the Bot | `qubble-botdaily-1225.mp4` (Frosti, Winter-Look) | 11.509 Punkte, 3 Sterne, 95 Züge, Zeitraffer 3× | 14,3 s |
+| Sa 26.12. | Loop | `qubble-loop-glim.mp4` (Glim, Candy) | 16 Züge, 7 Abräumer, 8 Linien (Seed 700001) | 11,4 s |
+| So 27.12. | Orakel | `qubble-oracle-2027.mp4` | „YOUR QUBBIE FOR 2027“ | 10,0 s |
+| Mo 28.12. | Beat the Bot | `qubble-botdaily-1228.mp4` (Kiki, Winter-Look) | 2.120 Punkte, 1 Stern, 35 Züge, Zeitraffer 2× | 9,3 s |
+| Di 29.12. | Loop | `qubble-loop-optik.mp4` (Optik, Forest) | 17 Züge, 8 Abräumer, 8 Linien (Seed 700123) | 12,1 s |
+| Mi 30.12. | Orakel | `qubble-oracle-resolution.mp4` | „YOUR NEW YEAR'S RESOLUTION“ | 10,0 s |
+| Do 31.12. | Beat the Bot | `qubble-botdaily-1231.mp4` (Pyra, Winter-Look) | 4.978 Punkte, 2 Sterne, 38 Züge, Zeitraffer 2× | 9,8 s |
+| Fr 01.01. | Loop | `qubble-loop-prisma.mp4` (Prisma, Sunset) | 16 Züge, 7 Abräumer, 9 Linien (Seed 700060) | 11,4 s |
+| Sa 02.01. | Orakel | `qubble-oracle-january.mp4` | „YOUR JANUARY MOOD“ | 10,0 s |
+| So 03.01. | Beat the Bot | `qubble-botdaily-0103.mp4` (Zapp, Neon) | 27.659 Punkte, 3 Sterne, 161 Züge, Zeitraffer 6× | 12,9 s |
+| Mo 04.01. | Loop | `qubble-loop-frosti.mp4` (Frosti, Glacier) | 18 Züge, 8 Abräumer, 9 Linien (Seed 700151) | 12,6 s |
+| Di 05.01. | Orakel | `qubble-oracle-superpower.mp4` | „YOUR SECRET SUPERPOWER“ | 10,0 s |
+| Mi 06.01. | Beat the Bot | `qubble-botdaily-0106.mp4` (Glim, Ocean) | 880 Punkte, 0 Sterne, 26 Züge, Zeitraffer 2× | 7,9 s |
+| Do 07.01. | Loop | `qubble-loop-bit.mp4` (Bit, Wood) | 16 Züge, 7 Abräumer, 7 Linien (Seed 700062) | 11,4 s |
+| Fr 08.01. | Orakel | `qubble-oracle-weekend.mp4` | „YOUR WEEKEND PLAN“ | 10,0 s |
+| Sa 09.01. | Beat the Bot | `qubble-botdaily-0109.mp4` (Funki, Volcano) | 14.333 Punkte, 3 Sterne, 97 Züge, Zeitraffer 3× | 14,4 s |
+| So 10.01. | Loop | `qubble-loop-kiki.mp4` (Kiki, Classic) | 17 Züge, 7 Abräumer, 8 Linien (Seed 700175) | 11,8 s |
+| Mo 11.01. | Orakel | `qubble-oracle-monday.mp4` | „YOUR MONDAY MOTTO“ | 10,0 s |
+| Di 12.01. | Beat the Bot | `qubble-botdaily-0112.mp4` (Optik, Winter-Look) | 1.164 Punkte, 0 Sterne, 20 Züge, Zeitraffer 2× | 7,1 s |
+| Mi 13.01. | Loop | `qubble-loop-pyra.mp4` (Pyra, Fade) | 16 Züge, 6 Abräumer, 7 Linien (Seed 700223) | 11,1 s |
+| Do 14.01. | Orakel | `qubble-oracle-whoareyou.mp4` | „WHICH QUBBIE ARE YOU?“ | 10,0 s |
+
+- **Beat the Bot** (`botdaily-MMDD`): das Daily des Tages, von einem
+  einfachen Bot bis zum Game Over gespielt (`_dailyBotMove`: bester Zug für
+  das Brett danach, dreht ein Teil nur, wenn sonst nichts passt), im Video
+  im Zeitraffer unter „BOT vs YOU“. Gepostet wird jedes am Tag seines Daily.
+  - **Es ist das Daily der Live-App:** 1.8.1 ist live, 1.9.0 liegt
+    unveröffentlicht auf `main`. Seit 1.8.1 (`f7f3460`) hat sich unter
+    `lib/game/` nur `daily_invite.dart` geändert und
+    `game_controller.dart` gar nicht; die 1.9.0-Teile im Spielbildschirm
+    (Einladung, „zu schlagen“) zeigen sich nur mit Einladungslink, also nicht
+    im Video.
+  - **Ehrlich:** „DAILY CHALLENGE“ statt „same board“ — nach dem ersten
+    Tablett richten sich die Teile nach dem Brett des Spielers
+    (`generator.dart`), ein anderer Spieler bekommt also andere Teile. Der
+    Bot spielt mit einer Uhr, die je Zug 5 s weiterspringt: kein
+    Tempo-Bonus, die Punkte im Bild sind die der App.
+  - **Bestenliste:** Bot-Punkte kommen nie auf eine echte Liste. Alle
+    Reels laufen mit einem Leaderboard-Client, der jede Anfrage ablehnt
+    (`_noNetwork`); nach einem Daily versucht die App es einmal von selbst,
+    der Render zählt das.
+- **Endlos-Loop** (`loop-<qubbie>`): ein neues Spiel vom leeren Brett zurück
+  zum leeren Brett; das Ende blendet in den Anfang, das Video läuft als
+  Schleife. Gesucht wie das erste Spiel eines neuen Spielers
+  (`_allClearRuns`, Strahlsuche über ganze Tabletts); von 280 Seeds
+  (700001–700280) hatten 32 einen solchen Lauf. Text nur „Empty board → N
+  moves, M clears → empty again“ — keine Aussage, dass das typisch sei.
+- **Qubbie-Orakel** (`oracle-<frage>`): „Pause the video“ — die neun Qubbies
+  mit Wintermütze, fünf je Sekunde, jedes mit zwei Zeilen; jedes Standbild
+  liest sich allein. Sieben Fragen, jede mit eigenem Himmel. Die Zeilen
+  handeln vom Zuschauer, nie vom Spiel (Qubbies sind reine Optik; der Text
+  sagt das: „Just for looks, they never change your score.“).
+- Links mit `utm_campaign=botdaily_MMDD`, `loop_<qubbie>`, `oracle_<frage>`.
+
+Bauen:
+
+```bash
+QUBBLE_REEL=botdaily-1225 flutter test tool/generate_reels.dart
+python3 tool/social_new_formats.py botdaily-1225
+QUBBLE_REEL=loop-glim flutter test tool/generate_reels.dart
+python3 tool/social_new_formats.py loop-glim
+flutter test tool/generate_oracle.dart
+python3 tool/social_new_formats.py oracle-2027
+```
+
+Ab 15.01. ist noch nichts eingeplant (Event-Ende 14.01.).

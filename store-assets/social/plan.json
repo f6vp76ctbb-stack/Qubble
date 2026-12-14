@@ -4735,6 +4735,1791 @@
           "isAiGenerated": false
         }
       }
+    },
+    {
+      "id": "2026-12-25-botdaily-1225-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-25T17:57:00+01:00",
+      "text": "This bot played the Daily of Fri 25 Dec: 11,509 points. Can you beat it? 👇\nQubble's Daily Challenge of Fri 25 Dec: one challenge for every player, a new one every day. This bot played it to the end: 95 moves, 11,509 points, all 3 stars. The clip shows it in fast-forward, with Frosti the penguin in the winter look.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dbotdaily_1225\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-1225.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Can you beat this bot? 11,509 points in the Daily of Fri 25 Dec 🤖 Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-25-botdaily-1225-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-25T18:00:00+01:00",
+      "text": "Merry Christmas 🎄 This bot played today's Daily: 11,509 points 🤖 Can you beat it?\n\nQubble's Daily Challenge of Fri 25 Dec: one challenge for every player, a new one every day. This bot played it to the end: 95 moves, 11,509 points, all 3 stars. The clip shows it in fast-forward, with Frosti the penguin in the winter look.\n\n▶ FREE on Google Play (Android), link in bio\nComment your score 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #beatthebot",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-1225.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-25-botdaily-1225-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-25T18:06:00+01:00",
+      "text": "Merry Christmas 🎄 This bot played today's Daily in Qubble: 11,509 points 🤖 Your turn: can you beat it?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dbotdaily_1225\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-1225.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-25-botdaily-1225-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-25T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-1225.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-26-loop-glim-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-26T17:57:00+01:00",
+      "text": "How many times did you watch this? 🔁\nEmpty board → 16 moves, 7 clears → empty again. Qubble in the Candy look, with Glim the slime.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dloop_glim\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-glim.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Empty → empty in 16 moves 🔁 How many times did you watch? Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-26-loop-glim-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-26T18:00:00+01:00",
+      "text": "How many times did you watch this? 🔁\n\nEmpty board → 16 moves, 7 clears → empty again. Qubble in the Candy look, with Glim the slime.\n\n▶ FREE on Google Play (Android), link in bio\nHow many loops did you count? 👇\n\n#qubble #blockpuzzle #puzzlegame #satisfying #oddlysatisfying",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-glim.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-26-loop-glim-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-26T18:06:00+01:00",
+      "text": "Empty board → 16 moves, 7 clears → empty again. 🔁 How many times did you watch it?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dloop_glim\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-glim.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-26-loop-glim-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-26T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-glim.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-27-oracle-2027-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-27T17:57:00+01:00",
+      "text": "Pause the video: your Qubbie for 2027 ✨ Comment who you got 👇\nNine Qubbies in their winter hats, each with a line for you. Stop the clip and see who you got.\nQubbies are the little companions in Qubble: they sit on your board and fly along every line you clear. Just for looks, they never change your score.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Doracle_2027\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-2027.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Pause the video: your Qubbie for 2027 ✨ Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-27-oracle-2027-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-27T18:00:00+01:00",
+      "text": "Pause the video: your Qubbie for 2027 ✨\n\nNine Qubbies in their winter hats, each with a line for you. Stop the clip and see who you got.\nQubbies are the little companions in Qubble: they sit on your board and fly along every line you clear. Just for looks, they never change your score.\n\n▶ FREE on Google Play (Android), link in bio\nComment who you got 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #pausechallenge",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-2027.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-27-oracle-2027-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-27T18:06:00+01:00",
+      "text": "Pause the video: your Qubbie for 2027 ✨ Who did you get?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Doracle_2027\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-2027.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-27-oracle-2027-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-27T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-2027.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-28-botdaily-1228-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-28T17:57:00+01:00",
+      "text": "This bot played the Daily of Mon 28 Dec: 2,120 points. Can you beat it? 👇\nQubble's Daily Challenge of Mon 28 Dec: one challenge for every player, a new one every day. This bot played it to the end: 35 moves, 2,120 points, 1 of 3 stars. The clip shows it in fast-forward, with Kiki the cat in the winter look.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dbotdaily_1228\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-1228.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Can you beat this bot? 2,120 points in the Daily of Mon 28 Dec 🤖 Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-28-botdaily-1228-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-28T18:00:00+01:00",
+      "text": "This bot played today's Daily: 2,120 points 🤖 Can you beat it?\n\nQubble's Daily Challenge of Mon 28 Dec: one challenge for every player, a new one every day. This bot played it to the end: 35 moves, 2,120 points, 1 of 3 stars. The clip shows it in fast-forward, with Kiki the cat in the winter look.\n\n▶ FREE on Google Play (Android), link in bio\nComment your score 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #beatthebot",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-1228.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-28-botdaily-1228-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-28T18:06:00+01:00",
+      "text": "This bot played today's Daily in Qubble: 2,120 points 🤖 Your turn: can you beat it?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dbotdaily_1228\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-1228.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-28-botdaily-1228-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-28T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-1228.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-29-loop-optik-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-29T17:57:00+01:00",
+      "text": "How many times did you watch this? 🔁\nEmpty board → 17 moves, 8 clears → empty again. Qubble in the Forest look, with Optik the owl.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dloop_optik\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-optik.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Empty → empty in 17 moves 🔁 How many times did you watch? Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-29-loop-optik-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-29T18:00:00+01:00",
+      "text": "How many times did you watch this? 🔁\n\nEmpty board → 17 moves, 8 clears → empty again. Qubble in the Forest look, with Optik the owl.\n\n▶ FREE on Google Play (Android), link in bio\nHow many loops did you count? 👇\n\n#qubble #blockpuzzle #puzzlegame #satisfying #oddlysatisfying",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-optik.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-29-loop-optik-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-29T18:06:00+01:00",
+      "text": "Empty board → 17 moves, 8 clears → empty again. 🔁 How many times did you watch it?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dloop_optik\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-optik.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-29-loop-optik-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-29T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-optik.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-30-oracle-resolution-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-30T17:57:00+01:00",
+      "text": "Pause the video: your New Year's resolution 🎆 Comment who you got 👇\nNine Qubbies in their winter hats, each with a line for you. Stop the clip and see who you got.\nQubbies are the little companions in Qubble: they sit on your board and fly along every line you clear. Just for looks, they never change your score.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Doracle_resolution\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-resolution.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Pause the video: your New Year's resolution 🎆 Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-30-oracle-resolution-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-30T18:00:00+01:00",
+      "text": "Pause the video: your New Year's resolution 🎆\n\nNine Qubbies in their winter hats, each with a line for you. Stop the clip and see who you got.\nQubbies are the little companions in Qubble: they sit on your board and fly along every line you clear. Just for looks, they never change your score.\n\n▶ FREE on Google Play (Android), link in bio\nComment who you got 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #pausechallenge",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-resolution.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-30-oracle-resolution-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-30T18:06:00+01:00",
+      "text": "Pause the video: your New Year's resolution 🎆 Who did you get?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Doracle_resolution\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-resolution.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-30-oracle-resolution-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-30T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-resolution.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2026-12-31-botdaily-1231-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-31T17:57:00+01:00",
+      "text": "This bot played the Daily of Thu 31 Dec: 4,978 points. Can you beat it? 👇\nQubble's Daily Challenge of Thu 31 Dec: one challenge for every player, a new one every day. This bot played it to the end: 38 moves, 4,978 points, 2 of 3 stars. The clip shows it in fast-forward, with Pyra the phoenix in the winter look.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dbotdaily_1231\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-1231.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Can you beat this bot? 4,978 points in the Daily of Thu 31 Dec 🤖 Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-31-botdaily-1231-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-31T18:00:00+01:00",
+      "text": "Last Daily of 2026 🎆 This bot played today's Daily: 4,978 points 🤖 Can you beat it?\n\nQubble's Daily Challenge of Thu 31 Dec: one challenge for every player, a new one every day. This bot played it to the end: 38 moves, 4,978 points, 2 of 3 stars. The clip shows it in fast-forward, with Pyra the phoenix in the winter look.\n\n▶ FREE on Google Play (Android), link in bio\nComment your score 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #beatthebot",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-1231.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-31-botdaily-1231-x",
+      "channel": "twitter",
+      "dueAt": "2026-12-31T18:06:00+01:00",
+      "text": "Last Daily of 2026 🎆 This bot played today's Daily in Qubble: 4,978 points 🤖 Your turn: can you beat it?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dbotdaily_1231\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-1231.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2026-12-31-botdaily-1231-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-31T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-1231.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2027-01-01-loop-prisma-youtube",
+      "channel": "youtube",
+      "dueAt": "2027-01-01T17:57:00+01:00",
+      "text": "How many times did you watch this? 🔁\nEmpty board → 16 moves, 7 clears → empty again. Qubble in the Sunset look, with Prisma the unicorn.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dloop_prisma\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-prisma.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Happy New Year 🎆 Empty → empty in 16 moves 🔁 How many times did you watch? Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-01-loop-prisma-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-01T18:00:00+01:00",
+      "text": "Happy New Year 🎆 How many times did you watch this? 🔁\n\nEmpty board → 16 moves, 7 clears → empty again. Qubble in the Sunset look, with Prisma the unicorn.\n\n▶ FREE on Google Play (Android), link in bio\nHow many loops did you count? 👇\n\n#qubble #blockpuzzle #puzzlegame #satisfying #oddlysatisfying",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-prisma.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-01-loop-prisma-x",
+      "channel": "twitter",
+      "dueAt": "2027-01-01T18:06:00+01:00",
+      "text": "Happy New Year 🎆 Empty board → 16 moves, 7 clears → empty again. 🔁 How many times did you watch it?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dloop_prisma\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-prisma.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-01-loop-prisma-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-01T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-prisma.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2027-01-02-oracle-january-youtube",
+      "channel": "youtube",
+      "dueAt": "2027-01-02T17:57:00+01:00",
+      "text": "Pause the video: your January mood ❄️ Comment who you got 👇\nNine Qubbies in their winter hats, each with a line for you. Stop the clip and see who you got.\nQubbies are the little companions in Qubble: they sit on your board and fly along every line you clear. Just for looks, they never change your score.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Doracle_january\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-january.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Pause the video: your January mood ❄️ Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-02-oracle-january-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-02T18:00:00+01:00",
+      "text": "Pause the video: your January mood ❄️\n\nNine Qubbies in their winter hats, each with a line for you. Stop the clip and see who you got.\nQubbies are the little companions in Qubble: they sit on your board and fly along every line you clear. Just for looks, they never change your score.\n\n▶ FREE on Google Play (Android), link in bio\nComment who you got 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #pausechallenge",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-january.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-02-oracle-january-x",
+      "channel": "twitter",
+      "dueAt": "2027-01-02T18:06:00+01:00",
+      "text": "Pause the video: your January mood ❄️ Who did you get?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Doracle_january\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-january.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-02-oracle-january-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-02T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-january.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2027-01-03-botdaily-0103-youtube",
+      "channel": "youtube",
+      "dueAt": "2027-01-03T17:57:00+01:00",
+      "text": "This bot played the Daily of Sun 3 Jan: 27,659 points. Can you beat it? 👇\nQubble's Daily Challenge of Sun 3 Jan: one challenge for every player, a new one every day. This bot played it to the end: 161 moves, 27,659 points, all 3 stars. The clip shows it in fast-forward, with Zapp the thunderbird in the Neon look.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dbotdaily_0103\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-0103.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Can you beat this bot? 27,659 points in the Daily of Sun 3 Jan 🤖 Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-03-botdaily-0103-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-03T18:00:00+01:00",
+      "text": "This bot played today's Daily: 27,659 points 🤖 Can you beat it?\n\nQubble's Daily Challenge of Sun 3 Jan: one challenge for every player, a new one every day. This bot played it to the end: 161 moves, 27,659 points, all 3 stars. The clip shows it in fast-forward, with Zapp the thunderbird in the Neon look.\n\n▶ FREE on Google Play (Android), link in bio\nComment your score 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #beatthebot",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-0103.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-03-botdaily-0103-x",
+      "channel": "twitter",
+      "dueAt": "2027-01-03T18:06:00+01:00",
+      "text": "This bot played today's Daily in Qubble: 27,659 points 🤖 Your turn: can you beat it?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dbotdaily_0103\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-0103.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-03-botdaily-0103-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-03T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-0103.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2027-01-04-loop-frosti-youtube",
+      "channel": "youtube",
+      "dueAt": "2027-01-04T17:57:00+01:00",
+      "text": "How many times did you watch this? 🔁\nEmpty board → 18 moves, 8 clears → empty again. Qubble in the Glacier look, with Frosti the penguin.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dloop_frosti\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-frosti.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Empty → empty in 18 moves 🔁 How many times did you watch? Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-04-loop-frosti-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-04T18:00:00+01:00",
+      "text": "How many times did you watch this? 🔁\n\nEmpty board → 18 moves, 8 clears → empty again. Qubble in the Glacier look, with Frosti the penguin.\n\n▶ FREE on Google Play (Android), link in bio\nHow many loops did you count? 👇\n\n#qubble #blockpuzzle #puzzlegame #satisfying #oddlysatisfying",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-frosti.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-04-loop-frosti-x",
+      "channel": "twitter",
+      "dueAt": "2027-01-04T18:06:00+01:00",
+      "text": "Empty board → 18 moves, 8 clears → empty again. 🔁 How many times did you watch it?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dloop_frosti\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-frosti.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-04-loop-frosti-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-04T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-frosti.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2027-01-05-oracle-superpower-youtube",
+      "channel": "youtube",
+      "dueAt": "2027-01-05T17:57:00+01:00",
+      "text": "Pause the video: your secret superpower ⚡ Comment who you got 👇\nNine Qubbies in their winter hats, each with a line for you. Stop the clip and see who you got.\nQubbies are the little companions in Qubble: they sit on your board and fly along every line you clear. Just for looks, they never change your score.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Doracle_superpower\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-superpower.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Pause the video: your secret superpower ⚡ Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-05-oracle-superpower-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-05T18:00:00+01:00",
+      "text": "Pause the video: your secret superpower ⚡\n\nNine Qubbies in their winter hats, each with a line for you. Stop the clip and see who you got.\nQubbies are the little companions in Qubble: they sit on your board and fly along every line you clear. Just for looks, they never change your score.\n\n▶ FREE on Google Play (Android), link in bio\nComment who you got 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #pausechallenge",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-superpower.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-05-oracle-superpower-x",
+      "channel": "twitter",
+      "dueAt": "2027-01-05T18:06:00+01:00",
+      "text": "Pause the video: your secret superpower ⚡ Who did you get?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Doracle_superpower\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-superpower.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-05-oracle-superpower-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-05T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-superpower.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2027-01-06-botdaily-0106-youtube",
+      "channel": "youtube",
+      "dueAt": "2027-01-06T17:57:00+01:00",
+      "text": "This bot played the Daily of Wed 6 Jan: 880 points. Can you beat it? 👇\nQubble's Daily Challenge of Wed 6 Jan: one challenge for every player, a new one every day. This bot played it to the end: 26 moves, 880 points, not a single star. The clip shows it in fast-forward, with Glim the slime in the Ocean look.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dbotdaily_0106\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-0106.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Can you beat this bot? 880 points in the Daily of Wed 6 Jan 🤖 Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-06-botdaily-0106-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-06T18:00:00+01:00",
+      "text": "This bot played today's Daily: 880 points 🤖 Can you beat it?\n\nQubble's Daily Challenge of Wed 6 Jan: one challenge for every player, a new one every day. This bot played it to the end: 26 moves, 880 points, not a single star. The clip shows it in fast-forward, with Glim the slime in the Ocean look.\n\n▶ FREE on Google Play (Android), link in bio\nComment your score 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #beatthebot",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-0106.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-06-botdaily-0106-x",
+      "channel": "twitter",
+      "dueAt": "2027-01-06T18:06:00+01:00",
+      "text": "This bot played today's Daily in Qubble: 880 points 🤖 Your turn: can you beat it?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dbotdaily_0106\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-0106.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-06-botdaily-0106-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-06T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-0106.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2027-01-07-loop-bit-youtube",
+      "channel": "youtube",
+      "dueAt": "2027-01-07T17:57:00+01:00",
+      "text": "How many times did you watch this? 🔁\nEmpty board → 16 moves, 7 clears → empty again. Qubble in the Wood look, with Bit the dog.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dloop_bit\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-bit.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Empty → empty in 16 moves 🔁 How many times did you watch? Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-07-loop-bit-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-07T18:00:00+01:00",
+      "text": "How many times did you watch this? 🔁\n\nEmpty board → 16 moves, 7 clears → empty again. Qubble in the Wood look, with Bit the dog.\n\n▶ FREE on Google Play (Android), link in bio\nHow many loops did you count? 👇\n\n#qubble #blockpuzzle #puzzlegame #satisfying #oddlysatisfying",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-bit.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-07-loop-bit-x",
+      "channel": "twitter",
+      "dueAt": "2027-01-07T18:06:00+01:00",
+      "text": "Empty board → 16 moves, 7 clears → empty again. 🔁 How many times did you watch it?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dloop_bit\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-bit.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-07-loop-bit-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-07T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-bit.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2027-01-08-oracle-weekend-youtube",
+      "channel": "youtube",
+      "dueAt": "2027-01-08T17:57:00+01:00",
+      "text": "Pause the video: your weekend plan 🛋️ Comment who you got 👇\nNine Qubbies in their winter hats, each with a line for you. Stop the clip and see who you got.\nQubbies are the little companions in Qubble: they sit on your board and fly along every line you clear. Just for looks, they never change your score.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Doracle_weekend\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-weekend.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Pause the video: your weekend plan 🛋️ Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-08-oracle-weekend-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-08T18:00:00+01:00",
+      "text": "Pause the video: your weekend plan 🛋️\n\nNine Qubbies in their winter hats, each with a line for you. Stop the clip and see who you got.\nQubbies are the little companions in Qubble: they sit on your board and fly along every line you clear. Just for looks, they never change your score.\n\n▶ FREE on Google Play (Android), link in bio\nComment who you got 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #pausechallenge",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-weekend.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-08-oracle-weekend-x",
+      "channel": "twitter",
+      "dueAt": "2027-01-08T18:06:00+01:00",
+      "text": "Pause the video: your weekend plan 🛋️ Who did you get?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Doracle_weekend\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-weekend.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-08-oracle-weekend-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-08T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-weekend.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2027-01-09-botdaily-0109-youtube",
+      "channel": "youtube",
+      "dueAt": "2027-01-09T17:57:00+01:00",
+      "text": "This bot played the Daily of Sat 9 Jan: 14,333 points. Can you beat it? 👇\nQubble's Daily Challenge of Sat 9 Jan: one challenge for every player, a new one every day. This bot played it to the end: 97 moves, 14,333 points, all 3 stars. The clip shows it in fast-forward, with Funki the dragon in the Volcano look.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dbotdaily_0109\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-0109.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Can you beat this bot? 14,333 points in the Daily of Sat 9 Jan 🤖 Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-09-botdaily-0109-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-09T18:00:00+01:00",
+      "text": "This bot played today's Daily: 14,333 points 🤖 Can you beat it?\n\nQubble's Daily Challenge of Sat 9 Jan: one challenge for every player, a new one every day. This bot played it to the end: 97 moves, 14,333 points, all 3 stars. The clip shows it in fast-forward, with Funki the dragon in the Volcano look.\n\n▶ FREE on Google Play (Android), link in bio\nComment your score 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #beatthebot",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-0109.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-09-botdaily-0109-x",
+      "channel": "twitter",
+      "dueAt": "2027-01-09T18:06:00+01:00",
+      "text": "This bot played today's Daily in Qubble: 14,333 points 🤖 Your turn: can you beat it?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dbotdaily_0109\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-0109.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-09-botdaily-0109-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-09T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-0109.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2027-01-10-loop-kiki-youtube",
+      "channel": "youtube",
+      "dueAt": "2027-01-10T17:57:00+01:00",
+      "text": "How many times did you watch this? 🔁\nEmpty board → 17 moves, 7 clears → empty again. Qubble in the Classic look, with Kiki the cat.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dloop_kiki\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-kiki.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Empty → empty in 17 moves 🔁 How many times did you watch? Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-10-loop-kiki-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-10T18:00:00+01:00",
+      "text": "How many times did you watch this? 🔁\n\nEmpty board → 17 moves, 7 clears → empty again. Qubble in the Classic look, with Kiki the cat.\n\n▶ FREE on Google Play (Android), link in bio\nHow many loops did you count? 👇\n\n#qubble #blockpuzzle #puzzlegame #satisfying #oddlysatisfying",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-kiki.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-10-loop-kiki-x",
+      "channel": "twitter",
+      "dueAt": "2027-01-10T18:06:00+01:00",
+      "text": "Empty board → 17 moves, 7 clears → empty again. 🔁 How many times did you watch it?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dloop_kiki\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-kiki.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-10-loop-kiki-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-10T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-kiki.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2027-01-11-oracle-monday-youtube",
+      "channel": "youtube",
+      "dueAt": "2027-01-11T17:57:00+01:00",
+      "text": "Pause the video: your Monday motto ☕ Comment who you got 👇\nNine Qubbies in their winter hats, each with a line for you. Stop the clip and see who you got.\nQubbies are the little companions in Qubble: they sit on your board and fly along every line you clear. Just for looks, they never change your score.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Doracle_monday\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-monday.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Pause the video: your Monday motto ☕ Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-11-oracle-monday-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-11T18:00:00+01:00",
+      "text": "Pause the video: your Monday motto ☕\n\nNine Qubbies in their winter hats, each with a line for you. Stop the clip and see who you got.\nQubbies are the little companions in Qubble: they sit on your board and fly along every line you clear. Just for looks, they never change your score.\n\n▶ FREE on Google Play (Android), link in bio\nComment who you got 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #pausechallenge",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-monday.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-11-oracle-monday-x",
+      "channel": "twitter",
+      "dueAt": "2027-01-11T18:06:00+01:00",
+      "text": "Pause the video: your Monday motto ☕ Who did you get?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Doracle_monday\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-monday.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-11-oracle-monday-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-11T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-monday.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2027-01-12-botdaily-0112-youtube",
+      "channel": "youtube",
+      "dueAt": "2027-01-12T17:57:00+01:00",
+      "text": "This bot played the Daily of Tue 12 Jan: 1,164 points. Can you beat it? 👇\nQubble's Daily Challenge of Tue 12 Jan: one challenge for every player, a new one every day. This bot played it to the end: 20 moves, 1,164 points, not a single star. The clip shows it in fast-forward, with Optik the owl in the winter look.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dbotdaily_0112\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-0112.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Can you beat this bot? 1,164 points in the Daily of Tue 12 Jan 🤖 Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-12-botdaily-0112-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-12T18:00:00+01:00",
+      "text": "This bot played today's Daily: 1,164 points 🤖 Can you beat it?\n\nQubble's Daily Challenge of Tue 12 Jan: one challenge for every player, a new one every day. This bot played it to the end: 20 moves, 1,164 points, not a single star. The clip shows it in fast-forward, with Optik the owl in the winter look.\n\n▶ FREE on Google Play (Android), link in bio\nComment your score 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #beatthebot",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-0112.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-12-botdaily-0112-x",
+      "channel": "twitter",
+      "dueAt": "2027-01-12T18:06:00+01:00",
+      "text": "This bot played today's Daily in Qubble: 1,164 points 🤖 Your turn: can you beat it?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dbotdaily_0112\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-0112.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-12-botdaily-0112-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-12T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-botdaily-0112.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2027-01-13-loop-pyra-youtube",
+      "channel": "youtube",
+      "dueAt": "2027-01-13T17:57:00+01:00",
+      "text": "How many times did you watch this? 🔁\nEmpty board → 16 moves, 6 clears → empty again. Qubble in the Fade look, with Pyra the phoenix.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dloop_pyra\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-pyra.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Empty → empty in 16 moves 🔁 How many times did you watch? Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-13-loop-pyra-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-13T18:00:00+01:00",
+      "text": "How many times did you watch this? 🔁\n\nEmpty board → 16 moves, 6 clears → empty again. Qubble in the Fade look, with Pyra the phoenix.\n\n▶ FREE on Google Play (Android), link in bio\nHow many loops did you count? 👇\n\n#qubble #blockpuzzle #puzzlegame #satisfying #oddlysatisfying",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-pyra.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-13-loop-pyra-x",
+      "channel": "twitter",
+      "dueAt": "2027-01-13T18:06:00+01:00",
+      "text": "Empty board → 16 moves, 6 clears → empty again. 🔁 How many times did you watch it?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dloop_pyra\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-pyra.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-13-loop-pyra-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-13T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-loop-pyra.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
+    },
+    {
+      "id": "2027-01-14-oracle-whoareyou-youtube",
+      "channel": "youtube",
+      "dueAt": "2027-01-14T17:57:00+01:00",
+      "text": "Pause the video: which Qubbie are you? 🐾 Comment who you got 👇\nNine Qubbies in their winter hats, each with a line for you. Stop the clip and see who you got.\nQubbies are the little companions in Qubble: they sit on your board and fly along every line you clear. Just for looks, they never change your score.\nToday is the last day of Qubble's winter event.\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Doracle_whoareyou\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #puzzlegame #blockpuzzle #mobilegame #androidgames #indiegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-whoareyou.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Pause the video: which Qubbie are you? 🐾 Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-14-oracle-whoareyou-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-14T18:00:00+01:00",
+      "text": "Pause the video: which Qubbie are you? 🐾\n\nNine Qubbies in their winter hats, each with a line for you. Stop the clip and see who you got.\nQubbies are the little companions in Qubble: they sit on your board and fly along every line you clear. Just for looks, they never change your score.\nToday is the last day of Qubble's winter event.\n\n▶ FREE on Google Play (Android), link in bio\nComment who you got 👇\n\n#qubble #blockpuzzle #puzzlegame #androidgames #pausechallenge",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-whoareyou.mp4",
+            "metadata": {
+              "thumbnailOffset": 1000
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-14-oracle-whoareyou-x",
+      "channel": "twitter",
+      "dueAt": "2027-01-14T18:06:00+01:00",
+      "text": "Pause the video: which Qubbie are you? 🐾 Who did you get?\n\nFREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Doracle_whoareyou\n\n#Qubble #BlockPuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-whoareyou.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "twitter": {
+          "isAiGenerated": false
+        }
+      }
+    },
+    {
+      "id": "2027-01-14-oracle-whoareyou-story-instagram",
+      "channel": "instagram",
+      "dueAt": "2027-01-14T18:30:00+01:00",
+      "text": "Qubble on Google Play",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-oracle-whoareyou.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "story",
+          "shouldShareToFeed": false,
+          "link": "https://play.google.com/store/apps/details?id=com.thinkube.qubble"
+        }
+      }
     }
   ]
 }

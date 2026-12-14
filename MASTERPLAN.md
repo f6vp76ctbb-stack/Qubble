@@ -1177,7 +1177,13 @@ es zulässt, dafür ohne Featuring.
       Winter-Look, YouTube 14 Winter-Quiz (Antworten A/B/C gemischt);
       Mütze im Quiz-Ausschnitt repariert, auch für 09./10.12.
       (`store-assets/social/README.md` „Winter-Serie 11.–24.12.")
-- [ ] Social 25.12. bis Event-Ende (14.01.): nach den ersten Winter-Zahlen
+- [x] Social 25.12. bis Event-Ende (14.01.): drei neue Formate im Wechsel
+      (Auftrag 14.12.: „viel zu ähnlich“, Formate vom Nutzer gewählt) —
+      Beat the Bot (das Daily des Tages, vom Bot bis zum Game Over
+      gespielt), Endlos-Loop (leeres Brett → leeres Brett), Qubbie-Orakel
+      („Pause the video“, sieben Fragen); täglich ein Video auf YouTube,
+      Instagram (Reel + Story) und X (`store-assets/social/README.md`
+      „Neue Formate 25.12.–14.01.“)
 - [ ] Social nach Zahlen: Instagram Qubbie-Spielszenen 18:00, YouTube
       Quiz-Serie, Entwickler-Tagebuch; X raus, sobald TikTok verbunden ist
 - [x] Pressemappe DE/EN, Mail an Tech-Blogs, Reddit-Entwürfe (04.12.):

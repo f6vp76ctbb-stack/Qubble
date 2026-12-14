@@ -27,6 +27,14 @@
 /// * `rescue` — a board built up to over 70 % full, then cleared down by the
 ///   same player.
 /// * `allclear2` — the all-clear position again, in wood with Bit.
+/// * `botdaily-MMDD` — the Daily Challenge of that day, played to the end by
+///   a plain bot (owner, 14.12.2026: "komplett neue ansätze die evt viral
+///   gehen"; tool/social_new_formats.py): the challenge for the viewer is to
+///   beat it on the same board. The bot's score is the game's own, never
+///   sent anywhere (no leaderboard, see [_noNetwork]).
+/// * `loop-<pet>` — a new run from the empty board that ends empty again
+///   with an All Clear: the composer joins the end to the start, so the clip
+///   plays as an endless loop.
 /// * `quiz`, `dontdo`, `catvsdog`, `dotpov`, `worst3` — the scenes of the
 ///   formats of 28.11. evening (tool/social_formats.py): a quiz board with
 ///   three candidate spots, a run-ending move and the right one from the
@@ -74,12 +82,18 @@ import 'package:gridpop/game/board.dart';
 import 'package:gridpop/game/burst_style.dart';
 import 'package:gridpop/game/clear_effect.dart';
 import 'package:gridpop/game/coach_hints.dart';
+import 'package:gridpop/game/daily.dart';
+import 'package:gridpop/game/daily_rewards.dart';
+import 'package:gridpop/game/daily_share.dart';
+import 'package:gridpop/game/game_session.dart';
+import 'package:gridpop/game/generator.dart';
 import 'package:gridpop/game/pet.dart';
 import 'package:gridpop/game/piece.dart';
 import 'package:gridpop/game/scoring.dart';
 import 'package:gridpop/game/seasonal.dart';
 import 'package:gridpop/l10n/app_localizations.dart';
 import 'package:gridpop/services/audio.dart';
+import 'package:gridpop/services/leaderboard.dart';
 import 'package:gridpop/services/storage.dart';
 import 'package:gridpop/ui/screens/game_screen.dart';
 import 'package:gridpop/ui/state/game_controller.dart';
@@ -87,6 +101,8 @@ import 'package:gridpop/ui/theme.dart';
 import 'package:gridpop/ui/widgets/board_view.dart';
 import 'package:gridpop/ui/widgets/piece_view.dart';
 import 'package:gridpop/ui/widgets/qubbie_wardrobe.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final String _reel = Platform.environment['QUBBLE_REEL'] ?? 'turbo';
@@ -157,6 +173,14 @@ enum _Kind {
   /// A saved run in which the 1×1 closes a row and a column at once and
   /// empties the board.
   dotCross,
+
+  /// The Daily Challenge of the scene's day (its seed is the day as
+  /// yyyymmdd), played from the first move to the game over by
+  /// [_dailyBotMove], and the app's game-over card.
+  daily,
+
+  /// A new game from the empty board to an All Clear, see [_armLoop].
+  loop,
 }
 
 /// [seed] is where the search for the scene's game starts: scenes that share
@@ -527,6 +551,50 @@ final Map<String, List<_Scene>> _reels = {
         seed: 600001 + i * 10000,
       ),
     ],
+  // 25.12.–12.01., every third day: that day's Daily, played by the bot.
+  // The winter look over the holidays and on 12.01., year-round looks
+  // between.
+  for (final (day, look) in [
+    (20261225, _look(kWinterThemeId, kDefaultSkinId, 'stars', 'frosti')),
+    (20261228, _look(kWinterThemeId, kDefaultSkinId, 'stars', 'kiki')),
+    (20261231, _look(kWinterThemeId, kDefaultSkinId, 'stars', 'pyra')),
+    (20270103, _look('neon', 'glow', 'stars', 'zapp')),
+    (20270106, _look('ocean', 'wave', 'bubbles', 'glim', clearEffect: 'frost')),
+    (20270109, _look('volcano', 'ember', 'fire', 'funki')),
+    (20270112, _look(kWinterThemeId, kDefaultSkinId, 'stars', 'optik')),
+  ])
+    'botdaily-${(day % 10000).toString().padLeft(4, '0')}': [
+      (kind: _Kind.daily, look: look, seed: day),
+    ],
+  // The loops (26.12.–13.01., every third day): year-round looks, one per
+  // clip. Each seed is one [_armLoop] finds a run in at once.
+  for (final (seed, look) in [
+    (700001, _look('candy', 'jelly', 'confetti', 'glim')),
+    (700123, _look('forest', 'pixel', 'stars', 'optik')),
+    (
+      700060,
+      _look('sunset', 'prism', 'confetti', 'prisma', accessory: 'crown'),
+    ),
+    (
+      700151,
+      _look('glacier', 'marble', 'bubbles', 'frosti', accessory: 'snowCap'),
+    ),
+    (
+      700062,
+      _look(
+        'wood',
+        'bevel',
+        'pixels',
+        'bit',
+        clearEffect: 'laser',
+        accessory: 'dewdrop',
+        stage: 2,
+      ),
+    ),
+    (700175, _look('classic', 'fizz', 'stars', 'kiki', accessory: 'flower')),
+    (700223, _look('fade', 'stardust', 'fire', 'pyra')),
+  ])
+    'loop-${look.pet}': [(kind: _Kind.loop, look: look, seed: seed)],
   'looks': _sameBoard(7001, [
     _look('classic', 'glossy', 'fire', 'funki', accessory: 'sparkle'),
     _look('neon', 'glow', 'stars', 'zapp'),
@@ -1083,6 +1151,255 @@ List<_Step>? _armRescue(GameController c, int firstSeed) {
   return [for (var i = 0; i <= best.end; i++) best.run[i].step];
 }
 
+// --- The Daily bot -------------------------------------------------------------
+
+/// The Beat-the-Bot player: the placement that leaves the best board by
+/// [_boardValue], looking no further than this one piece. It turns a piece
+/// (a tap, as a player turns it) only when none fits as it lies, which
+/// spends a charge outside the free beginner levels. On the Dailys of
+/// 25.12.2026–14.01.2027 it scores 463 to 27,659, median 4,752 (measured
+/// 14.12.): a player who plans ahead beats it. Ties go to the first slot,
+/// then the top-left cell, then the fewest turns. [turns] is the number of
+/// taps before the drag.
+({_Step step, int turns})? _dailyBotMove(GameSession session) {
+  ({_Step step, int turns})? best;
+  var bestValue = -1 << 40;
+  void consider(int slot, Piece piece, int turns) {
+    final board = session.board;
+    for (var row = 0; row <= Board.size - piece.height; row++) {
+      for (var col = 0; col <= Board.size - piece.width; col++) {
+        final cell = Cell(row, col);
+        if (!board.canPlace(piece, cell)) continue;
+        final result = board.place(piece, cell);
+        final value = _boardValue(result.board);
+        if (value > bestValue) {
+          bestValue = value;
+          best = (
+            step: (slot: slot, cell: cell, lines: result.clearedLines),
+            turns: turns,
+          );
+        }
+      }
+    }
+  }
+
+  for (var slot = 0; slot < 3; slot++) {
+    final piece = session.tray[slot];
+    if (piece != null) consider(slot, piece, 0);
+  }
+  if (best != null) return best;
+  for (var slot = 0; slot < 3; slot++) {
+    var piece = session.tray[slot];
+    if (piece == null || !session.canRotate(slot)) continue;
+    for (var turns = 1; turns <= 3; turns++) {
+      piece = piece!.rotatedCw();
+      consider(slot, piece, turns);
+    }
+  }
+  return best;
+}
+
+/// Taps on the tray before each move of the Daily scene, see [_armDaily].
+List<int> _dailyTurns = [];
+
+/// The day of a [_Kind.daily] scene: its seed is the day as yyyymmdd.
+DateTime _dayOf(int seed) =>
+    DateTime(seed ~/ 10000, seed ~/ 100 % 100, seed % 100);
+
+/// Five seconds per read of the game clock, as in the tests
+/// (test/support/play_to_game_over.dart): every move is slower than the
+/// speed bonus, so the bot's score does not depend on how fast the machine
+/// renders.
+class _SteppingClock {
+  DateTime _t = DateTime.utc(2026);
+
+  DateTime call() => _t = _t.add(const Duration(seconds: 5));
+}
+
+/// Plays [day]'s Daily to the end with [_dailyBotMove] off camera, in a
+/// session built as [GameController.startDaily] builds it, then starts the
+/// same Daily in [c] and returns the moves.
+List<_Step>? _armDaily(GameController c, DateTime day) {
+  final session = GameSession.newGame(
+    seed: DailyChallenge.seedForDate(day),
+    clock: _SteppingClock().call,
+  );
+  final moves = <_Step>[];
+  _dailyTurns = [];
+  while (!session.isGameOver) {
+    final move = _dailyBotMove(session);
+    if (move == null) return null;
+    for (var i = 0; i < move.turns; i++) {
+      session.rotate(move.step.slot);
+    }
+    session.place(move.step.slot, move.step.cell);
+    moves.add(move.step);
+    _dailyTurns.add(move.turns);
+  }
+  c.startDaily(now: day);
+  _sceneFacts = {
+    'day': DailyChallenge.dateKey(day),
+    'score': session.score,
+    'stars': DailyGoal.starsFor(session.score),
+    'starScores': DailyGoal.starScores,
+    'moves': moves.length,
+    'lines': session.linesCleared,
+    'maxCombo': session.maxCombo,
+    'turns': _dailyTurns.fold<int>(0, (a, b) => a + b),
+    'grid': DailyShare.grid(session.board),
+  };
+  // ignore: avoid_print
+  print(
+    '  daily ${_sceneFacts['day']}: ${session.score} points in '
+    '${moves.length} moves, ${_sceneFacts['stars']} stars',
+  );
+  return moves;
+}
+
+// --- The loop ------------------------------------------------------------------
+
+/// Filled cells of [board] as bits, to drop duplicate boards from a beam.
+int _boardBits(Board board) {
+  var bits = 0;
+  for (var r = 0; r < Board.size; r++) {
+    for (var c = 0; c < Board.size; c++) {
+      if (board.filledAt(r, c)) bits |= 1 << (r * Board.size + c);
+    }
+  }
+  return bits;
+}
+
+/// Runs of one new game (seed [seed], built as the controller builds the
+/// first run of a new player: [GameController.firstRunEarlyPhaseMoves] and
+/// the welcome assist, which the demo profile gets) that start on the empty
+/// board and end empty after [minMoves] to [maxMoves] moves. A beam search
+/// over whole trays: the next tray is only known once the game has drawn it,
+/// so every candidate is replayed from the start.
+List<List<_Step>> _allClearRuns(
+  int seed, {
+  int minMoves = 8,
+  int maxMoves = 18,
+  int width = 24,
+  int keep = 6,
+}) {
+  GameSession fresh() => GameSession.newGame(
+    seed: seed,
+    clock: _SteppingClock().call,
+    earlyPhaseMoves: GameController.firstRunEarlyPhaseMoves,
+    assist: SpawnAssist.forEndlessRun(0),
+  );
+  int value(Board b) => _boardValue(b) - b.filledCount * 15;
+
+  final found = <List<_Step>>[];
+  var beam = <List<_Step>>[const []];
+  for (var depth = 0; depth * 3 < maxMoves; depth++) {
+    final next = <({List<_Step> moves, int value, int bits})>[];
+    for (final prefix in beam) {
+      final session = fresh();
+      for (final m in prefix) {
+        session.place(m.slot, m.cell);
+      }
+      if (session.isGameOver) continue;
+      void search(Board b, List<Piece?> t, List<_Step> path) {
+        final open = [
+          for (var i = 0; i < 3; i++)
+            if (t[i] != null) i,
+        ];
+        if (open.isEmpty) {
+          next.add((
+            moves: [...prefix, ...path],
+            value: value(b),
+            bits: _boardBits(b),
+          ));
+          return;
+        }
+        for (final slot in open) {
+          final piece = t[slot]!;
+          final options = <({Cell cell, PlacementResult result, int quick})>[];
+          for (var row = 0; row <= Board.size - piece.height; row++) {
+            for (var col = 0; col <= Board.size - piece.width; col++) {
+              final cell = Cell(row, col);
+              if (!b.canPlace(piece, cell)) continue;
+              final result = b.place(piece, cell);
+              options.add((
+                cell: cell,
+                result: result,
+                quick: result.clearedLines * 1000 + value(result.board),
+              ));
+            }
+          }
+          options.sort((a, z) => z.quick.compareTo(a.quick));
+          for (final o in options.take(keep)) {
+            final steps = [
+              ...path,
+              (slot: slot, cell: o.cell, lines: o.result.clearedLines),
+            ];
+            if (o.result.board.isEmpty &&
+                prefix.length + steps.length >= minMoves) {
+              found.add([...prefix, ...steps]);
+              continue;
+            }
+            search(o.result.board, List.of(t)..[slot] = null, steps);
+          }
+        }
+      }
+
+      search(session.board, session.tray, const []);
+    }
+    next.sort((a, z) => z.value.compareTo(a.value));
+    final seen = <int>{};
+    beam = [];
+    for (final n in next) {
+      if (seen.add(n.bits)) beam.add(n.moves);
+      if (beam.length >= width) break;
+    }
+  }
+  return found;
+}
+
+/// The loop reel's run: from the seeds from [firstSeed] on, the first that
+/// has [_allClearRuns], and of its runs the one with the most clears, then
+/// closest to 12 moves. Checked move by move in [c], then [c] starts the
+/// same game for the camera.
+List<_Step>? _armLoop(GameController c, int firstSeed) {
+  for (var seed = firstSeed; seed < firstSeed + 80; seed++) {
+    final runs = _allClearRuns(seed);
+    if (runs.isEmpty) continue;
+    int rank(List<_Step> run) =>
+        run.where((m) => m.lines > 0).length * 10 - (run.length - 12).abs();
+    runs.sort((a, z) => rank(z).compareTo(rank(a)));
+    final run = runs.first;
+    c.newGame(seed: seed);
+    for (final m in run) {
+      expect(c.canPlace(m.slot, m.cell), isTrue, reason: 'loop seed $seed');
+      c.place(m.slot, m.cell);
+    }
+    expect(c.state.board.isEmpty, isTrue, reason: 'loop seed $seed');
+    c.newGame(seed: seed);
+    _sceneFacts = {
+      'seed': seed,
+      'moves': run.length,
+      'clears': run.where((m) => m.lines > 0).length,
+      'lines': run.fold<int>(0, (a, m) => a + m.lines),
+    };
+    // ignore: avoid_print
+    print('  loop: seed $seed, $_sceneFacts');
+    return run;
+  }
+  return null;
+}
+
+/// The reels never reach the leaderboards: every request the game makes is
+/// refused here, so a bot's or a staged run's score cannot land on a real
+/// list (Bestenlisten-Fairness). After a Daily the game sends its entry on
+/// its own (GameController.autoUploadBestScore); [_requests] counts the
+/// refused attempts.
+int _requests = 0;
+final _noNetwork = MockClient((request) async {
+  _requests++;
+  return http.Response('', 403);
+});
+
 /// Frames after a clear before the next piece is picked up in a run reel.
 /// The cat reel waits out the Qubbie's whole 600 ms flight.
 int get _afterClear => _reel == 'catmeme' ? 20 : 8;
@@ -1554,13 +1871,24 @@ void main() {
       );
       final audio = _RecordingAudio();
       final winter = look.theme == kWinterThemeId;
+      final daily = scene.kind == _Kind.daily;
+      // A Daily plays on its own day, so the game shows what a player saw
+      // that day.
+      final day = daily
+          ? _dayOf(scene.seed)
+          : (winter ? _winterRenderDay : _renderDay);
       final container = ProviderContainer(
         overrides: [
           storageProvider.overrideWithValue(storage),
           audioProvider.overrideWithValue(audio),
-          gameCalendarProvider.overrideWithValue(
-            () => winter ? _winterRenderDay : _renderDay,
+          gameCalendarProvider.overrideWithValue(() => day),
+          leaderboardServiceProvider.overrideWithValue(
+            LeaderboardService(client: _noNetwork, storage: storage),
           ),
+          // The loop: the speed bar stays empty, so it looks the same at
+          // the end as at the start.
+          if (daily || scene.kind == _Kind.loop)
+            gameClockProvider.overrideWithValue(_SteppingClock().call),
         ],
       );
       addTearDown(container.dispose);
@@ -1581,6 +1909,8 @@ void main() {
         _Kind.cut => _armLooks(controller, scene.seed),
         _Kind.chase => _armChase(controller, scene.seed),
         _Kind.rescue => _armRescue(controller, scene.seed),
+        _Kind.daily => _armDaily(controller, day),
+        _Kind.loop => _armLoop(controller, scene.seed),
       };
       expect(moves, isNotNull, reason: 'no position for scene $number');
       // ignore: avoid_print
@@ -1835,11 +2165,60 @@ void main() {
           await tick(36);
           await drop(moves.single, steps: 16);
           await tick(60);
+        case _Kind.daily:
+          // The whole run at the pace of the run reels (the composer speeds
+          // it up), then the game over and the app's card with the day's
+          // stars.
+          note(0, 0);
+          await snap();
+          await tick(2);
+          for (final (i, move) in moves.indexed) {
+            // Stuck: the piece turns with a tap, as a player turns it.
+            for (var t = 0; t < _dailyTurns[i]; t++) {
+              await tester.tap(
+                find
+                    .descendant(
+                      of: find.byWidgetPredicate(
+                        (w) => w is Draggable<int> && w.data == move.slot,
+                      ),
+                      matching: find.byType(PieceView),
+                    )
+                    .first,
+              );
+              await tick(6);
+            }
+            await drop(move, steps: 4);
+            await tick(move.lines > 0 ? 6 : 3);
+          }
+          await tick(150);
+          // The game's own score, as the bot's game off camera had it.
+          expect(controller.state.score, _sceneFacts['score']);
+        case _Kind.loop:
+          // Unhurried: a beat on the empty board, every piece at an easy
+          // pace, the clears given their time, and after the All Clear long
+          // enough for the banner and the bursts to be gone — the composer
+          // joins that empty board to the first one.
+          note(0, 0);
+          await snap();
+          await tick(14);
+          for (final move in moves) {
+            await drop(move, steps: 7);
+            await tick(move.lines > 0 ? 14 : 6);
+          }
+          expect(controller.state.board.isEmpty, isTrue);
+          // The banner and the bursts are gone after ~43 frames.
+          await tick(66);
       }
       expect(
         controller.state.gameOver,
-        scene.kind == _Kind.failWrong || scene.kind == _Kind.battleGreedy,
+        scene.kind == _Kind.failWrong ||
+            scene.kind == _Kind.battleGreedy ||
+            scene.kind == _Kind.daily,
       );
+      if (_requests > 0) {
+        // ignore: avoid_print
+        print('  $_requests leaderboard request(s) refused');
+      }
 
       // Where the board and the tray pieces sit in the frame (pixels), for
       // overlays drawn by the composer.

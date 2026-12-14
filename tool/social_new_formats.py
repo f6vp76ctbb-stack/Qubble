@@ -7,14 +7,15 @@ evt viral gehen"). Layouts none of the earlier clips used:
              move to the game over by a plain bot (tool/generate_reels.dart,
              `botdaily-MMDD`), fast-forwarded under a red-vs-blue scoreboard,
              ending on the app's own game-over card. The viewer's challenge:
-             beat it on the same board, the same day.
+             beat it in the same Daily, the same day. One reel per date
+             (`botdaily-MMDD`), posted on that date.
 * loop     — a new game from the empty board to an All Clear (`loop-<pet>`),
              the board big, the end faded into the start: the clip plays as an
              endless loop. One question on top, the same all through.
 * oracle   — "Pause the video": the nine Qubbies in their winter hats, drawn
              by the app (tool/generate_oracle.dart), one after another, each
-             with a line for the viewer's year. Every frame reads on its own
-             when paused. Qubbies are looks only: the lines are about the
+             with a line for the viewer (ORACLES: one question per reel, its
+             own sky). Every frame reads on its own when paused. Qubbies are looks only: the lines are about the
              viewer's life, never about points or help in the game.
 
 Every frame of the game is the app; every number on screen is read from the
@@ -38,6 +39,7 @@ import math
 import os
 import subprocess
 import sys
+import zlib
 
 from PIL import Image, ImageDraw
 
@@ -127,7 +129,9 @@ def botdaily(reel: str):
     scale = (H - GAME_TOP) / H
     gw = round(W * scale)
     gx = (W - gw) // 2
-    date_text = f"DAILY · {day.strftime('%a %d %b').upper()} · SAME BOARD FOR EVERYONE"
+    # The pieces after the first tray follow the player's board, so the clip
+    # names the day's challenge, not "the same board".
+    date_text = f"DAILY CHALLENGE · {day.strftime('%a %d %b').upper()}"
     d_out = out_dir_for(reel)
 
     for i, src in enumerate(timeline):
@@ -314,10 +318,12 @@ QUBBIES = {
     "pyra": ("PYRA", (255, 154, 46)),
 }
 
-# Per oracle reel: the question on top, and one line per Qubbie — about the
-# viewer, never about the game (a Qubbie gives no points and no help).
+# Per oracle reel: the question on top, the sky's colours (top, bottom, glow)
+# and one line per Qubbie — about the viewer, never about the game (a Qubbie
+# gives no points and no help). One reel per date (store-assets/social/README.md
+# "Neue Formate 25.12.–14.01."); the sky changes with it, so no two look alike.
 ORACLES = {
-    "oracle-2027": ("YOUR QUBBIE FOR 2027", {
+    "oracle-2027": ("YOUR QUBBIE FOR 2027", ((20, 16, 48), (52, 28, 92), (255, 214, 102)), {
         "kiki": ["Naps, snacks", "and one big win."],
         "bit": ["A loyal friend", "brings great news."],
         "glim": ["Go with the flow.", "It pays off."],
@@ -327,6 +333,75 @@ ORACLES = {
         "funki": ["Guard your treasure,", "then grow it."],
         "prisma": ["Rare luck", "finds you this year."],
         "pyra": ["You rise from", "every setback."],
+    }),
+    "oracle-resolution": ("YOUR NEW YEAR'S RESOLUTION",
+                          ((10, 22, 56), (14, 74, 100), (110, 220, 255)), {
+        "kiki": ["Nap first.", "Decide later."],
+        "bit": ["Say yes to", "every walk."],
+        "glim": ["Bend a little.", "Never break."],
+        "frosti": ["Keep calm", "and waddle on."],
+        "optik": ["Read the book", "before the movie."],
+        "zapp": ["Finish what", "you start. Fast."],
+        "funki": ["Share your treasure.", "Sometimes."],
+        "prisma": ["Be weird.", "Be proud of it."],
+        "pyra": ["Start over", "as often as it takes."],
+    }),
+    "oracle-january": ("YOUR JANUARY MOOD", ((14, 36, 70), (44, 104, 150), (235, 246, 255)), {
+        "kiki": ["Blanket, tea", "and zero plans."],
+        "bit": ["Wagging into", "the new year."],
+        "glim": ["Soft, squishy", "and very cozy."],
+        "frosti": ["Snow? Finally.", "Best month ever."],
+        "optik": ["Up late,", "thinking big."],
+        "zapp": ["Fully charged.", "Ready for anything."],
+        "funki": ["A little spicy,", "a lot of fun."],
+        "prisma": ["Sparkly, even", "on grey days."],
+        "pyra": ["Warm inside,", "whatever the weather."],
+    }),
+    "oracle-superpower": ("YOUR SECRET SUPERPOWER",
+                          ((44, 8, 28), (98, 16, 66), (255, 196, 80)), {
+        "kiki": ["Landing on your", "feet. Every time."],
+        "bit": ["Cheering anyone up", "in seconds."],
+        "glim": ["Fitting in", "anywhere."],
+        "frosti": ["Staying cool", "under pressure."],
+        "optik": ["Seeing what", "others miss."],
+        "zapp": ["Ideas faster", "than lightning."],
+        "funki": ["Turning chaos", "into a party."],
+        "prisma": ["Making any day", "a bit brighter."],
+        "pyra": ["Coming back", "stronger."],
+    }),
+    "oracle-weekend": ("YOUR WEEKEND PLAN", ((34, 12, 50), (112, 38, 64), (255, 150, 90)), {
+        "kiki": ["Sofa. Snacks.", "Repeat."],
+        "bit": ["A long walk", "with your best friend."],
+        "glim": ["No plans.", "Perfect plans."],
+        "frosti": ["Hot cocoa", "after the cold."],
+        "optik": ["One good book,", "one late night."],
+        "zapp": ["Something new.", "Spontaneously."],
+        "funki": ["Party first,", "nap later."],
+        "prisma": ["Glitter, music", "and good friends."],
+        "pyra": ["Cozy evenings", "by the fire."],
+    }),
+    "oracle-monday": ("YOUR MONDAY MOTTO", ((6, 38, 34), (16, 86, 70), (140, 255, 190)), {
+        "kiki": ["Coffee first.", "Humans later."],
+        "bit": ["Every day is", "the best day!"],
+        "glim": ["Slow is", "still moving."],
+        "frosti": ["Chill.", "You've got this."],
+        "optik": ["Think twice,", "act once."],
+        "zapp": ["Start strong,", "finish faster."],
+        "funki": ["Boring task?", "Add music."],
+        "prisma": ["Shine anyway.", "Especially today."],
+        "pyra": ["New week,", "new fire."],
+    }),
+    "oracle-whoareyou": ("WHICH QUBBIE ARE YOU?",
+                         ((40, 10, 60), (86, 22, 110), (255, 120, 200)), {
+        "kiki": ["Chill, clever,", "always comfy."],
+        "bit": ["Loyal, loud", "and loved."],
+        "glim": ["Easygoing and", "full of surprises."],
+        "frosti": ["Cool head,", "warm heart."],
+        "optik": ["Wise, curious,", "a night owl."],
+        "zapp": ["Fast, bold,", "full of energy."],
+        "funki": ["Wild, warm and", "a bit dramatic."],
+        "prisma": ["Rare, dreamy and", "one of a kind."],
+        "pyra": ["Brave, bright,", "never gives up."],
     }),
 }
 
@@ -350,7 +425,7 @@ def oracle_order(n_cards: int, seed: int) -> list[str]:
 
 
 def oracle(reel: str):
-    question, lines = ORACLES[reel]
+    question, (top, bottom, glow_rgb), lines = ORACLES[reel]
     sized = {}
     for pid in QUBBIES:
         im = Image.open(f"build/video/oracle/pet-{pid}.png").convert("RGBA")
@@ -361,12 +436,11 @@ def oracle(reel: str):
     # words change, a fifth of the screen at most.
     bg = Image.new("RGB", (W, H))
     g = ImageDraw.Draw(bg)
-    top, bottom = (20, 16, 48), (52, 28, 92)
     for y in range(H):
         t = y / (H - 1)
         g.line((0, y, W, y), fill=tuple(round(a + (b - a) * t) for a, b in zip(top, bottom)))
     import random
-    rng = random.Random(2027)
+    rng = random.Random(zlib.crc32(reel.encode()))
     for _ in range(90):
         x, y, r = rng.randrange(W), rng.randrange(H), rng.choice((2, 2, 3, 4))
         if 130 < y < 370 or 1080 < y < 1580:
@@ -376,7 +450,7 @@ def oracle(reel: str):
     gd = ImageDraw.Draw(glow)
     for k in range(40, 0, -1):
         r = 9 * k
-        gd.ellipse((W / 2 - r, 790 - r, W / 2 + r, 790 + r), fill=(255, 214, 102, 4))
+        gd.ellipse((W / 2 - r, 790 - r, W / 2 + r, 790 + r), fill=glow_rgb + (4,))
     bg.paste(glow, (0, 0), glow)
     d = ImageDraw.Draw(bg)
     outlined(d, (W / 2, 205), "PAUSE THE VIDEO", 88, fill=WHITE)
@@ -385,7 +459,7 @@ def oracle(reel: str):
     d.text((W / 2, 1545), BRAND, font=font(32), fill=WHITE, anchor="mm")
 
     n_cards = math.ceil(ORACLE_FRAMES / CARD)
-    order = oracle_order(n_cards, seed=len(reel))
+    order = oracle_order(n_cards, seed=zlib.crc32(reel.encode()))
     d_out = out_dir_for(reel)
     for i in range(ORACLE_FRAMES):
         pid = order[i // CARD]

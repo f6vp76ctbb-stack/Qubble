@@ -551,18 +551,48 @@ final Map<String, List<_Scene>> _reels = {
         seed: 600001 + i * 10000,
       ),
     ],
-  // From 25.12.: the day's Daily, played by the bot, in the winter look.
-  for (final (day, pet) in const [(20261225, 'frosti')])
+  // 25.12.–12.01., every third day: that day's Daily, played by the bot.
+  // The winter look over the holidays and on 12.01., year-round looks
+  // between.
+  for (final (day, look) in [
+    (20261225, _look(kWinterThemeId, kDefaultSkinId, 'stars', 'frosti')),
+    (20261228, _look(kWinterThemeId, kDefaultSkinId, 'stars', 'kiki')),
+    (20261231, _look(kWinterThemeId, kDefaultSkinId, 'stars', 'pyra')),
+    (20270103, _look('neon', 'glow', 'stars', 'zapp')),
+    (20270106, _look('ocean', 'wave', 'bubbles', 'glim', clearEffect: 'frost')),
+    (20270109, _look('volcano', 'ember', 'fire', 'funki')),
+    (20270112, _look(kWinterThemeId, kDefaultSkinId, 'stars', 'optik')),
+  ])
     'botdaily-${(day % 10000).toString().padLeft(4, '0')}': [
-      (
-        kind: _Kind.daily,
-        look: _look(kWinterThemeId, kDefaultSkinId, 'stars', pet),
-        seed: day,
-      ),
+      (kind: _Kind.daily, look: look, seed: day),
     ],
-  // The loops: year-round looks, one per clip.
+  // The loops (26.12.–13.01., every third day): year-round looks, one per
+  // clip. Each seed is one [_armLoop] finds a run in at once.
   for (final (seed, look) in [
     (700001, _look('candy', 'jelly', 'confetti', 'glim')),
+    (700123, _look('forest', 'pixel', 'stars', 'optik')),
+    (
+      700060,
+      _look('sunset', 'prism', 'confetti', 'prisma', accessory: 'crown'),
+    ),
+    (
+      700151,
+      _look('glacier', 'marble', 'bubbles', 'frosti', accessory: 'snowCap'),
+    ),
+    (
+      700062,
+      _look(
+        'wood',
+        'bevel',
+        'pixels',
+        'bit',
+        clearEffect: 'laser',
+        accessory: 'dewdrop',
+        stage: 2,
+      ),
+    ),
+    (700175, _look('classic', 'fizz', 'stars', 'kiki', accessory: 'flower')),
+    (700223, _look('fade', 'stardust', 'fire', 'pyra')),
   ])
     'loop-${look.pet}': [(kind: _Kind.loop, look: look, seed: seed)],
   'looks': _sameBoard(7001, [

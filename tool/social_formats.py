@@ -23,6 +23,9 @@ store-assets/social/README.md "Neue Formate 29.11.–03.12."):
              turned, before and after `trayCellSize`, with an AI voice.
 * noads    — solo-dev clip 3: why the game has no forced ads, on the real
              game-over screen, with an AI voice (tool/solo_dev_voice.py).
+* testers  — "looking for playtesters" (owner's idea, 20.12.2026): a run,
+             the real feedback screen, a second run, with an AI voice. Names no
+             reward: none is decided yet.
 
 Every frame of the game is the app (tool/generate_reels.dart); every number
 on screen is read from the scene's story.json or layout.json.
@@ -825,8 +828,87 @@ def noads():
                   music_volume=0.12)
 
 
+# --- testers: looking for playtesters --------------------------------------
+
+# The feedback screen as tool/review_screens.dart renders it (vet-14-feedback,
+# 1080×2400): the "Send by email" button.
+FEEDBACK_SHOT = "build/review/en/vet-14-feedback.png"
+FEEDBACK_SEND = (60, 2080, 1020, 2232)
+
+
+def testers():
+    """Looking for playtesters (owner, 20.12.2026): a run, then the real
+    feedback screen (Settings -> Send feedback), then a second run.
+    No reward is named until the owner decides one."""
+    from encode_video import end_card
+
+    play = load("chase", 1)
+    shot = Image.open(FEEDBACK_SHOT).convert("RGB")
+    lines = voice("testers")
+    crop = (0, 120, 1080, 1905)
+    scale = 0.62
+    gw, gh = round(1080 * scale), round(1785 * scale)
+    gx, gy = (W - gw) // 2, 430
+    fs = 0.6
+    fw, fh = round(shot.width * fs), round(shot.height * fs)
+    fx, fy = (W - fw) // 2, 440
+    shot_from = lines[2]["start"] - 6
+    shot_to = lines[4]["start"] - 6
+    seg_card = lines[6]["start"] - 6
+    frames = lines[6]["end"] + 36
+    card = end_card()
+    d = out_dir_for("testers")
+    # After the feedback screen a second run: the first one has ended by then.
+    after = load("rescue", 1)
+    sounds = voice_sounds(lines) + game_sounds(play, end=shot_from, vol=0.6)
+    sounds += game_sounds(after, offset=shot_to, end=seg_card - shot_to, vol=0.6)
+    last = None
+    for i in range(frames):
+        if i >= seg_card:
+            t = min(1.0, (i - seg_card + 1) / 8)
+            canvas = end_frame(card, lines, i)
+            if t < 1:
+                canvas = Image.blend(last, canvas, t)
+            ai_tag(canvas)
+            save(canvas, d, i)
+            continue
+        k = line_at(lines[:6], i)
+        if shot_from <= i < shot_to:
+            canvas = Image.new("RGB", (W, H), bg_of(shot))
+            canvas.paste(shot.resize((fw, fh), Image.LANCZOS), (fx, fy))
+            draw = ImageDraw.Draw(canvas)
+            if k == 2:
+                text, color = "SETTINGS · SEND FEEDBACK", GREEN
+            else:
+                text, color = "YOUR OWN MAIL APP", GREEN
+                x0, y0, x1, y1 = FEEDBACK_SEND
+                border(draw, fx + x0 * fs, fy + y0 * fs, (x1 - x0) * fs,
+                       (y1 - y0) * fs, YELLOW, width=8, radius=40)
+            f2 = font(40)
+            pw = draw.textlength(text, font=f2) + 66 + 44
+            pill(draw, int((W - pw) / 2), 330, text, color, "check", size=40)
+        else:
+            f = frame(play, i) if i < shot_from else frame(after, i - shot_to)
+            canvas = Image.new("RGB", (W, H), (20, 18, 34))
+            place(canvas, f, crop, (gw, gh), (gx, gy))
+            if k == 0 and i >= lines[0]["start"] + 20:
+                stamp(canvas, "PLAYTESTERS WANTED", (W / 2, gy + gh * 0.32), 70,
+                      GREEN, alpha=min(1.0, (i - lines[0]["start"] - 19) / 4))
+            if k == 4:
+                stamp(canvas, "OR COMMENT BELOW", (W / 2, gy + gh * 0.32), 70,
+                      YELLOW, angle=6, alpha=min(1.0, (i - lines[4]["start"] + 1) / 4))
+        subtitle(canvas, lines[k], i, 110)
+        ai_tag(canvas)
+        last = canvas
+        save(canvas, d, i)
+    print(f"  testers: {frames / FPS:.1f} s")
+    return encode("testers", d, frames, sounds,
+                  out="store-assets/video/qubble-solodev-testers.mp4",
+                  music_volume=0.12)
+
+
 FORMATS = {"quiz": quiz, "dontdo": dontdo, "catvsdog": catvsdog, "dotpov": dotpov,
-           "worst3": worst3, "bugfix": bugfix, "noads": noads}
+           "worst3": worst3, "bugfix": bugfix, "noads": noads, "testers": testers}
 # The YouTube quiz series in the winter look (December 2026): one quiz per
 # Qubbie, then a second round from 18.12.
 _WINTER_QUIZZES = [f"winterquiz-{p}" for p in (

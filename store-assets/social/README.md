@@ -434,6 +434,33 @@ einfach“). Die Größen in Folge 1 (96 → 119 px je Block im
 1080er-Bild, +24 %; mit Fix immer 96) misst die Szene selbst
 (`layout.json`).
 
+### Testspieler-Video (Idee Nutzer 20.12., Queue-Aufgabe Q7)
+
+„Suche Testspieler": Tester geben Feedback, es fließt ins Spiel ein; soll
+Leute holen, die das Spiel sonst nicht laden würden. Gebaut wie Folge 1/3
+(Hochkant, 22 s, `af_heart`, Untertitel, „AI voice"), Datei
+`store-assets/video/qubble-solodev-testers.mp4`, eingeplant am **27.12.**
+(Instagram 18:00, Facebook 18:03, YouTube 17:57).
+
+- **Feedback-Weg:** gibt es schon. Einstellungen → „Send feedback" öffnet
+  `FeedbackScreen`; „Send by email" öffnet die **eigene** Mail-App des
+  Spielers mit dem Text plus Version und Plattform, die App selbst sendet
+  nichts. Zweiter Weg: Kommentar oder (Instagram) DM. Das Video zeigt den
+  echten Bildschirm (`tool/review_screens.dart`, `vet-14-feedback`).
+- **Belohnung: nicht genannt**, weder im Video noch in den Texten — sie ist
+  nicht entschieden (`ANLEITUNG.md` Schritt 12). Diese Variante verspricht nur,
+  was stimmt. Kommt eine Belohnung, bekommt das Skript in
+  `tool/solo_dev_voice.py` eine Zeile dazu, das Video wird neu gebaut und die
+  drei Texte im Plan werden ergänzt — erst, wenn die App sie auch auszahlt.
+
+```bash
+QUBBLE_REEL=chase flutter test tool/generate_reels.dart    # Lauf 1
+QUBBLE_REEL=rescue flutter test tool/generate_reels.dart   # Lauf 2
+flutter test tool/review_screens.dart --plain-name vet-14  # Feedback-Bildschirm
+KOKORO_DIR=… /tmp/tts/bin/python tool/solo_dev_voice.py testers
+python3 tool/social_formats.py testers
+```
+
 ## Mehr Kanäle je Sprache? (Recherche 11.12.)
 
 Frage Nutzer (11.12.): eigene Kanäle je Sprache, dafür ein Werkzeug wie

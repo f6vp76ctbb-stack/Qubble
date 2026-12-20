@@ -31,6 +31,7 @@ import 'package:gridpop/ui/format.dart';
 import 'package:gridpop/ui/locale.dart';
 import 'package:gridpop/ui/screens/daily_screen.dart';
 import 'package:gridpop/ui/screens/designs_screen.dart';
+import 'package:gridpop/ui/screens/feedback_screen.dart';
 import 'package:gridpop/ui/screens/game_screen.dart';
 import 'package:gridpop/ui/screens/home_screen.dart';
 import 'package:gridpop/ui/screens/how_to_play_screen.dart';
@@ -313,6 +314,7 @@ void main() {
     'vet-09-stats': () => const StatsScreen(),
     'vet-10-settings': () => const SettingsScreen(),
     'vet-11-how-to-play': () => const HowToPlayScreen(),
+    'vet-14-feedback': () => const FeedbackScreen(),
   };
   for (final entry in screens.entries) {
     testWidgets(entry.key, (tester) async {

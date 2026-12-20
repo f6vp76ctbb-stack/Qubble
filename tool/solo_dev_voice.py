@@ -35,6 +35,16 @@ SPEED = 1.05
 #           (keep playing costs coins, never an ad), and the game-over
 #           screen in the clip itself (Play again, Keep playing · coins,
 #           Double coins with the video icon).
+# testers — owner's idea, 20.12.2026 (queue task Q7): looking for playtesters.
+#           The in-game route is Settings -> "Send feedback"
+#           (lib/ui/screens/settings_screen.dart, l10n `settingsFeedback`),
+#           which opens lib/ui/screens/feedback_screen.dart; the clip shows
+#           that screen as rendered (tool/review_screens.dart vet-14-feedback).
+#           Nothing is sent by the app: the player's own mail app opens,
+#           with the version and the device type attached (`_context` there,
+#           l10n `feedbackAttachmentNote`).
+#           No reward is named: it is not decided yet (store-assets/social/
+#           README.md "Testspieler-Video").
 SCRIPTS = {
     "bugfix": [
         "Solo dev bug report. In my block puzzle, this piece grew whenever "
@@ -51,6 +61,16 @@ SCRIPTS = {
         "Lost a round? Play again right away. No video.",
         "Keep playing costs coins, never an ad.",
         "The only ads are videos you choose, for a bonus, like double coins.",
+        "Qubble. Free on Google Play.",
+    ],
+    "testers": [
+        "I make this block puzzle on my own, and I'm looking for playtesters.",
+        "Play a few rounds. Then tell me what annoys you, and what's missing.",
+        "Right in the game: Settings, Send feedback.",
+        "It opens your own mail app. Only the game version and device type "
+        "go with it.",
+        "Or just write it in the comments.",
+        "What you tell me shapes the next updates.",
         "Qubble. Free on Google Play.",
     ],
 }

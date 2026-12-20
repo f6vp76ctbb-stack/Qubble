@@ -5099,6 +5099,71 @@
           "isAiGenerated": true
         }
       }
+    },
+    {
+      "id": "2026-12-27-solodev-testers-instagram",
+      "channel": "instagram",
+      "dueAt": "2026-12-27T18:00:00+01:00",
+      "text": "Looking for playtesters 🧪\n\nI make this block puzzle on my own, and I'm looking for playtesters. Play a few rounds, then tell me what annoys you and what's missing. What you tell me shapes the next updates.\n\nIn the game: Settings → Send feedback. It opens your own mail app; only the game version and device type go with it. Or comment here, or send me a DM.\n\nAI voice.\n▶ Qubble, FREE on Google Play (Android), link in bio\nWhat should I fix first? 👇\n\n#qubble #solodev #indiedev #playtest #blockpuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-solodev-testers.mp4",
+            "metadata": {
+              "thumbnailOffset": 2500
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "instagram": {
+          "type": "reel",
+          "shouldShareToFeed": true,
+          "isAiGenerated": true
+        }
+      }
+    },
+    {
+      "id": "2026-12-27-solodev-testers-facebook",
+      "channel": "facebook",
+      "dueAt": "2026-12-27T18:03:00+01:00",
+      "text": "Looking for playtesters 🧪\n\nI make this block puzzle on my own, and I'm looking for playtesters. Play a few rounds, then tell me what annoys you and what's missing. What you tell me shapes the next updates.\n\nIn the game: Settings → Send feedback. It opens your own mail app; only the game version and device type go with it. Or just comment here.\n\nAI voice.\n▶ Qubble, FREE on Google Play (Android):\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dsolodev_testers\nWhat should I fix first? 👇\n\n#qubble #solodev #indiedev #playtest #blockpuzzle",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-solodev-testers.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "facebook": {
+          "type": "post"
+        }
+      }
+    },
+    {
+      "id": "2026-12-27-solodev-testers-youtube",
+      "channel": "youtube",
+      "dueAt": "2026-12-27T17:57:00+01:00",
+      "text": "Looking for playtesters 🧪\nI make this block puzzle on my own, and I'm looking for playtesters. Play a few rounds, then tell me what annoys you and what's missing. What you tell me shapes the next updates.\n\nIn the game: Settings → Send feedback. It opens your own mail app; only the game version and device type go with it. Or just comment below.\nVoice: AI (Kokoro).\n\n▶ FREE on Google Play (Android): link on the channel page, or search \"Qubble Block Puzzle\" on Google Play.\nhttps://play.google.com/store/apps/details?id=com.thinkube.qubble&referrer=utm_source%3Dyoutube%26utm_medium%3Dsocial%26utm_campaign%3Dsolodev_testers\n\nPlays offline. No forced ads: rewarded ads are optional.\n\n#shorts #solodev #indiedev #gamedev #playtest #blockpuzzle #puzzlegame #qubble",
+      "assets": [
+        {
+          "video": {
+            "url": "https://raw.githubusercontent.com/f6vp76ctbb-stack/Qubble/main/store-assets/video/qubble-solodev-testers.mp4"
+          }
+        }
+      ],
+      "metadata": {
+        "youtube": {
+          "type": "short",
+          "title": "Looking for playtesters 🧪 solo dev, Qubble",
+          "categoryId": "20",
+          "madeForKids": false,
+          "privacy": "public",
+          "notifySubscribers": true,
+          "isAiGenerated": true
+        }
+      }
     }
   ]
 }

@@ -23,6 +23,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gridpop/game/board.dart';
 import 'package:gridpop/game/pet.dart';
+import 'package:gridpop/game/tester_reward.dart';
 import 'package:gridpop/game/piece.dart';
 import 'package:gridpop/game/winter_event.dart';
 import 'package:gridpop/l10n/app_localizations.dart';
@@ -315,6 +316,8 @@ void main() {
     'vet-10-settings': () => const SettingsScreen(),
     'vet-11-how-to-play': () => const HowToPlayScreen(),
     'vet-14-feedback': () => const FeedbackScreen(),
+    'vet-15-feedback-reward': () =>
+        const FeedbackScreen(rewardCoins: TesterReward.coins),
   };
   for (final entry in screens.entries) {
     testWidgets(entry.key, (tester) async {

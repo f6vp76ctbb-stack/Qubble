@@ -1716,4 +1716,14 @@ class L10nUz extends L10n {
 
   @override
   String get inviteCopied => 'Invitation copied to the clipboard';
+
+  @override
+  String feedbackRewardNote(String coins) {
+    return 'Thank-you for your first feedback: $coins coins, once. You get them as soon as your mail app (or GitHub) opens with your message — the game can\'t see whether you send it.';
+  }
+
+  @override
+  String feedbackThanksReward(String coins) {
+    return 'Thanks! $coins coins for you. Just send the message.';
+  }
 }

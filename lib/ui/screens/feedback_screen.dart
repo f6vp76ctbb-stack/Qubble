@@ -16,6 +16,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../app_info.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/feedback.dart';
+import '../format.dart';
 import '../theme.dart';
 import '../widgets/screen_title.dart';
 
@@ -24,6 +25,8 @@ class FeedbackScreen extends StatefulWidget {
     super.key,
     this.launcher,
     this.email = kFeedbackEmail,
+    this.rewardCoins = 0,
+    this.onHandedOn,
   });
 
   /// Injectable URL launcher for tests; defaults to url_launcher.
@@ -32,6 +35,13 @@ class FeedbackScreen extends StatefulWidget {
   /// Destination address. Overridable so both routes stay testable whichever
   /// way [kFeedbackEmail] is currently configured.
   final String email;
+
+  /// The one-time thank-you still on offer ([TesterReward]); 0 shows none.
+  final int rewardCoins;
+
+  /// Called with the message once the mail app or GitHub has opened with it;
+  /// returns the coins it paid (GameController.claimTesterReward).
+  final Future<int> Function(String text)? onHandedOn;
 
   @override
   State<FeedbackScreen> createState() => _FeedbackScreenState();
@@ -68,11 +78,19 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
     setState(() => _sending = true);
     final ok = await _launch(uri);
+    // The app only sees the mail app open, never the send: the reward is for
+    // handing the message on, and the screen says so.
+    final paid = ok ? await widget.onHandedOn?.call(_controller.text) ?? 0 : 0;
     if (!mounted) return;
     setState(() => _sending = false);
 
     if (ok) {
-      _toast(L10n.of(context).feedbackThanksMail);
+      final l10n = L10n.of(context);
+      _toast(
+        paid > 0
+            ? l10n.feedbackThanksReward(formatCount(paid))
+            : l10n.feedbackThanksMail,
+      );
       Navigator.of(context).maybePop();
     } else {
       _toast(failureHint);
@@ -80,7 +98,9 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   }
 
   void _toast(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   Future<void> _submitMail() => _send(
@@ -141,7 +161,9 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                           style: const TextStyle(color: GridColors.textPrimary),
                           decoration: InputDecoration(
                             hintText: l10n.feedbackHint,
-                            hintStyle: const TextStyle(color: GridColors.textMuted),
+                            hintStyle: const TextStyle(
+                              color: GridColors.textMuted,
+                            ),
                             filled: true,
                             fillColor: GridColors.boardBackground,
                             border: OutlineInputBorder(
@@ -160,6 +182,19 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                         fontSize: 12,
                       ),
                     ),
+                    if (widget.rewardCoins > 0) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        l10n.feedbackRewardNote(
+                          formatCount(widget.rewardCoins),
+                        ),
+                        style: const TextStyle(
+                          color: GridColors.textPrimary,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 12),
                     if (mailAvailable)
                       FilledButton.icon(
@@ -168,7 +203,9 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                             ? const SizedBox(
                                 width: 18,
                                 height: 18,
-                                child: CircularProgressIndicator(strokeWidth: 2),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
                               )
                             : const Icon(Icons.mail_outline_rounded),
                         label: Text(l10n.feedbackSendByMail),
@@ -196,7 +233,9 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                                 ? const SizedBox(
                                     width: 18,
                                     height: 18,
-                                    child: CircularProgressIndicator(strokeWidth: 2),
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
                                   )
                                 : const Icon(Icons.send),
                             label: Text(l10n.feedbackSubmit),

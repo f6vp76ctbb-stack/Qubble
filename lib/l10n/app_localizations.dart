@@ -3187,6 +3187,18 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Invitation copied to the clipboard'**
   String get inviteCopied;
+
+  /// Feedback screen, until the one-time feedback reward is paid. The app only sees the mail app open, not the send
+  ///
+  /// In en, this message translates to:
+  /// **'Thank-you for your first feedback: {coins} coins, once. You get them as soon as your mail app (or GitHub) opens with your message — the game can\'t see whether you send it.'**
+  String feedbackRewardNote(String coins);
+
+  /// Snackbar when the mail app opened and the one-time feedback reward was paid
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks! {coins} coins for you. Just send the message.'**
+  String feedbackThanksReward(String coins);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

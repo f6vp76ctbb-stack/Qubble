@@ -1722,4 +1722,14 @@ class L10nDe extends L10n {
 
   @override
   String get inviteCopied => 'Einladung in die Zwischenablage kopiert';
+
+  @override
+  String feedbackRewardNote(String coins) {
+    return 'Dankeschön für dein erstes Feedback: $coins Münzen, einmalig. Du bekommst sie, sobald sich deine Mail-App (oder GitHub) mit deiner Nachricht öffnet – ob du sie abschickst, sieht das Spiel nicht.';
+  }
+
+  @override
+  String feedbackThanksReward(String coins) {
+    return 'Danke! $coins Münzen für dich. Schick die Nachricht ab.';
+  }
 }

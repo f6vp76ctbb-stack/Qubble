@@ -130,7 +130,8 @@ void main() {
     'daily': () => const DailyScreen(),
     'puzzle levels': () => const PuzzleLevelsScreen(),
     'qubbies': () => const QubbiesScreen(),
-    'feedback': () => const FeedbackScreen(email: 'test@example.com'),
+    'feedback': () =>
+        const FeedbackScreen(email: 'test@example.com', rewardCoins: 500),
   };
 
   // A Tuesday inside the winter event.

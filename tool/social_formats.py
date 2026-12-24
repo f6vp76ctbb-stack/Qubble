@@ -25,7 +25,10 @@ store-assets/social/README.md "Neue Formate 29.11.–03.12."):
              game-over screen, with an AI voice (tool/solo_dev_voice.py).
 * testers  — "looking for playtesters" (owner's idea, 20.12.2026): a run,
              the real feedback screen, a second run, with an AI voice. Names no
-             reward: none is decided yet.
+             reward.
+* testers-reward — the same with the one-time thank-you of 500 coins
+             (lib/game/tester_reward.dart). Only for posts after the release
+             that pays it.
 
 Every frame of the game is the app (tool/generate_reels.dart); every number
 on screen is read from the scene's story.json or layout.json.
@@ -834,17 +837,26 @@ def noads():
 # 1080×2400): the "Send by email" button.
 FEEDBACK_SHOT = "build/review/en/vet-14-feedback.png"
 FEEDBACK_SEND = (60, 2080, 1020, 2232)
+# The same screen while the thank-you is on offer (vet-15-feedback-reward):
+# its note above the button.
+FEEDBACK_REWARD_SHOT = "build/review/en/vet-15-feedback-reward.png"
+FEEDBACK_REWARD_NOTE = (44, 1806, 1036, 2044)
 
 
-def testers():
+def testers(name: str = "testers"):
     """Looking for playtesters (owner, 20.12.2026): a run, then the real
     feedback screen (Settings -> Send feedback), then a second run.
-    No reward is named until the owner decides one."""
+    `testers-reward` adds the one-time thank-you (owner, 24.12.2026) on the
+    screen that offers it."""
     from encode_video import end_card
 
     play = load("chase", 1)
-    shot = Image.open(FEEDBACK_SHOT).convert("RGB")
-    lines = voice("testers")
+    reward = name == "testers-reward"
+    shot = Image.open(FEEDBACK_REWARD_SHOT if reward else FEEDBACK_SHOT
+                      ).convert("RGB")
+    lines = voice(name)
+    n = len(lines)
+    comments = n - 3      # the line about the comments
     crop = (0, 120, 1080, 1905)
     scale = 0.62
     gw, gh = round(1080 * scale), round(1785 * scale)
@@ -853,11 +865,11 @@ def testers():
     fw, fh = round(shot.width * fs), round(shot.height * fs)
     fx, fy = (W - fw) // 2, 440
     shot_from = lines[2]["start"] - 6
-    shot_to = lines[4]["start"] - 6
-    seg_card = lines[6]["start"] - 6
-    frames = lines[6]["end"] + 36
+    shot_to = lines[comments]["start"] - 6
+    seg_card = lines[n - 1]["start"] - 6
+    frames = lines[n - 1]["end"] + 36
     card = end_card()
-    d = out_dir_for("testers")
+    d = out_dir_for(name)
     # After the feedback screen a second run: the first one has ended by then.
     after = load("rescue", 1)
     sounds = voice_sounds(lines) + game_sounds(play, end=shot_from, vol=0.6)
@@ -872,13 +884,18 @@ def testers():
             ai_tag(canvas)
             save(canvas, d, i)
             continue
-        k = line_at(lines[:6], i)
+        k = line_at(lines[:n - 1], i)
         if shot_from <= i < shot_to:
             canvas = Image.new("RGB", (W, H), bg_of(shot))
             canvas.paste(shot.resize((fw, fh), Image.LANCZOS), (fx, fy))
             draw = ImageDraw.Draw(canvas)
             if k == 2:
                 text, color = "SETTINGS · SEND FEEDBACK", GREEN
+            elif reward and k == 4:
+                text, color = "500 COINS, ONCE", YELLOW
+                x0, y0, x1, y1 = FEEDBACK_REWARD_NOTE
+                border(draw, fx + x0 * fs, fy + y0 * fs, (x1 - x0) * fs,
+                       (y1 - y0) * fs, YELLOW, width=8, radius=24)
             else:
                 text, color = "YOUR OWN MAIL APP", GREEN
                 x0, y0, x1, y1 = FEEDBACK_SEND
@@ -894,21 +911,22 @@ def testers():
             if k == 0 and i >= lines[0]["start"] + 20:
                 stamp(canvas, "PLAYTESTERS WANTED", (W / 2, gy + gh * 0.32), 70,
                       GREEN, alpha=min(1.0, (i - lines[0]["start"] - 19) / 4))
-            if k == 4:
+            if k == comments:
                 stamp(canvas, "OR COMMENT BELOW", (W / 2, gy + gh * 0.32), 70,
-                      YELLOW, angle=6, alpha=min(1.0, (i - lines[4]["start"] + 1) / 4))
+                      YELLOW, angle=6, alpha=min(1.0, (i - lines[comments]["start"] + 1) / 4))
         subtitle(canvas, lines[k], i, 110)
         ai_tag(canvas)
         last = canvas
         save(canvas, d, i)
-    print(f"  testers: {frames / FPS:.1f} s")
-    return encode("testers", d, frames, sounds,
-                  out="store-assets/video/qubble-solodev-testers.mp4",
+    print(f"  {name}: {frames / FPS:.1f} s")
+    return encode(name, d, frames, sounds,
+                  out=f"store-assets/video/qubble-solodev-{name}.mp4",
                   music_volume=0.12)
 
 
 FORMATS = {"quiz": quiz, "dontdo": dontdo, "catvsdog": catvsdog, "dotpov": dotpov,
-           "worst3": worst3, "bugfix": bugfix, "noads": noads, "testers": testers}
+           "worst3": worst3, "bugfix": bugfix, "noads": noads, "testers": testers,
+           "testers-reward": lambda: testers("testers-reward")}
 # The YouTube quiz series in the winter look (December 2026): one quiz per
 # Qubbie, then a second round from 18.12.
 _WINTER_QUIZZES = [f"winterquiz-{p}" for p in (

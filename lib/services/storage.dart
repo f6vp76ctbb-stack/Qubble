@@ -84,6 +84,7 @@ class Storage {
   static const _kReminderPromptAsked = 'settings.reminderPromptAsked';
   static const _kStarterStart = 'starterOfferStart';
   static const _kStarterPurchased = 'starterPurchased';
+  static const _kTesterRewardClaimed = 'testerRewardClaimed';
   static const _kLastActiveMillis = 'lastActiveMillis';
   static const _kAppOpenCount = 'appOpenCount';
   static const _kPlayerName = 'playerName';
@@ -733,6 +734,12 @@ class Storage {
   int? get starterOfferStart => _prefs.getInt(_kStarterStart);
   Future<void> setStarterOfferStart(int millis) =>
       _prefs.setInt(_kStarterStart, millis);
+
+  /// Whether the one-time feedback thank-you ([TesterReward]) was paid.
+  bool get testerRewardClaimed =>
+      _prefs.getBool(_kTesterRewardClaimed) ?? false;
+  Future<void> setTesterRewardClaimed() =>
+      _prefs.setBool(_kTesterRewardClaimed, true);
 
   bool get starterPurchased => _prefs.getBool(_kStarterPurchased) ?? false;
   Future<void> setStarterPurchased(bool value) =>

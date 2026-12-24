@@ -496,5 +496,7 @@
   "dailyBeatMissed": "Zu schlagen waren {score} Punkte.",
   "homeInviteFriends": "Freunde einladen",
   "inviteShareText": "Spiel Qubble mit mir! Ein Block-Puzzle, jeden Tag mit neuer Challenge.",
-  "inviteCopied": "Einladung in die Zwischenablage kopiert"
+  "inviteCopied": "Einladung in die Zwischenablage kopiert",
+  "feedbackRewardNote": "Dankeschön für dein erstes Feedback: {coins} Münzen, einmalig. Du bekommst sie, sobald sich deine Mail-App (oder GitHub) mit deiner Nachricht öffnet – ob du sie abschickst, sieht das Spiel nicht.",
+  "feedbackThanksReward": "Danke! {coins} Münzen für dich. Schick die Nachricht ab."
 }

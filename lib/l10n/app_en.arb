@@ -978,5 +978,9 @@
   "@inviteShareText": {"description": "First line of the invitation shared from the main menu; the Play link follows on its own line"},
   "inviteShareText": "Play Qubble with me! A block puzzle with a new challenge every day.",
   "@inviteCopied": {"description": "Snackbar when the device has no share menu (a browser) and the invitation went to the clipboard instead"},
-  "inviteCopied": "Invitation copied to the clipboard"
+  "inviteCopied": "Invitation copied to the clipboard",
+  "@feedbackRewardNote": {"description": "Feedback screen, until the one-time feedback reward is paid. The app only sees the mail app open, not the send", "placeholders": {"coins": {"type": "String"}}},
+  "feedbackRewardNote": "Thank-you for your first feedback: {coins} coins, once. You get them as soon as your mail app (or GitHub) opens with your message — the game can't see whether you send it.",
+  "@feedbackThanksReward": {"description": "Snackbar when the mail app opened and the one-time feedback reward was paid", "placeholders": {"coins": {"type": "String"}}},
+  "feedbackThanksReward": "Thanks! {coins} coins for you. Just send the message."
 }

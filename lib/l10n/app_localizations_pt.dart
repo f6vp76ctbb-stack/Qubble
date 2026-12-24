@@ -1755,4 +1755,14 @@ class L10nPt extends L10n {
 
   @override
   String get inviteCopied => 'Convite copiado para a área de transferência';
+
+  @override
+  String feedbackRewardNote(String coins) {
+    return 'Presente pelo seu primeiro feedback: $coins moedas, uma única vez. Você recebe assim que seu app de e-mail (ou o GitHub) abre com a sua mensagem; o jogo não consegue ver se você envia.';
+  }
+
+  @override
+  String feedbackThanksReward(String coins) {
+    return 'Obrigado! $coins moedas para você. É só enviar a mensagem.';
+  }
 }

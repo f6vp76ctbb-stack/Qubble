@@ -1754,4 +1754,14 @@ class L10nEs extends L10n {
 
   @override
   String get inviteCopied => 'Invitación copiada al portapapeles';
+
+  @override
+  String feedbackRewardNote(String coins) {
+    return 'Regalo por tus primeros comentarios: $coins monedas, una sola vez. Las recibes en cuanto tu app de correo (o GitHub) se abre con tu mensaje; el juego no puede ver si lo envías.';
+  }
+
+  @override
+  String feedbackThanksReward(String coins) {
+    return '¡Gracias! $coins monedas para ti. Solo tienes que enviar el mensaje.';
+  }
 }

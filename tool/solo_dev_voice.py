@@ -43,8 +43,10 @@ SPEED = 1.05
 #           Nothing is sent by the app: the player's own mail app opens,
 #           with the version and the device type attached (`_context` there,
 #           l10n `feedbackAttachmentNote`).
-#           No reward is named: it is not decided yet (store-assets/social/
-#           README.md "Testspieler-Video").
+#           No reward is named in `testers`; `testers-reward` names the
+#           one-time thank-you (lib/game/tester_reward.dart, 500 coins, paid
+#           when the mail app opens; owner, 24.12.2026), for once a release
+#           with it is out (store-assets/social/README.md "Testspieler-Video").
 SCRIPTS = {
     "bugfix": [
         "Solo dev bug report. In my block puzzle, this piece grew whenever "
@@ -69,6 +71,17 @@ SCRIPTS = {
         "Right in the game: Settings, Send feedback.",
         "It opens your own mail app. Only the game version and device type "
         "go with it.",
+        "Or just write it in the comments.",
+        "What you tell me shapes the next updates.",
+        "Qubble. Free on Google Play.",
+    ],
+    "testers-reward": [
+        "I make this block puzzle on my own, and I'm looking for playtesters.",
+        "Play a few rounds. Then tell me what annoys you, and what's missing.",
+        "Right in the game: Settings, Send feedback.",
+        "It opens your own mail app. Only the game version and device type "
+        "go with it.",
+        "As a thank-you, your first feedback gets you 500 coins, once.",
         "Or just write it in the comments.",
         "What you tell me shapes the next updates.",
         "Qubble. Free on Google Play.",

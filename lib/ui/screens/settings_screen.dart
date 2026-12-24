@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../app_info.dart';
+import '../../game/tester_reward.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/haptics.dart';
 import '../format.dart';
@@ -396,7 +397,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               color: GridColors.textMuted,
             ),
             onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const FeedbackScreen()),
+              MaterialPageRoute<void>(
+                builder: (_) {
+                  final game = ref.read(gameControllerProvider.notifier);
+                  return FeedbackScreen(
+                    rewardCoins: game.testerRewardAvailable
+                        ? TesterReward.coins
+                        : 0,
+                    onHandedOn: game.claimTesterReward,
+                  );
+                },
+              ),
             ),
           ),
           _SectionLabel(l10n.settingsSectionLegal),

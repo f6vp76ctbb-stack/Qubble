@@ -27,6 +27,7 @@ import '../../game/review_prompt.dart';
 import '../../game/seasonal.dart';
 import '../../game/starter_offer.dart';
 import '../../game/streak.dart';
+import '../../game/tester_reward.dart';
 import '../../game/weekend_event.dart';
 import '../../game/winter_event.dart';
 import '../../monetization/ads.dart';
@@ -1173,6 +1174,28 @@ class GameController extends StateNotifier<GameSnapshot> {
     _lastGained = 0;
     _queueActiveRunCheckpoint();
     _emit();
+  }
+
+  /// Whether the feedback screen still offers [TesterReward]. Never in the
+  /// web build: there, clearing site data would pay it again and again, and
+  /// coins buy revives, which reach the leaderboard.
+  bool get testerRewardAvailable => !kIsWeb && !_storage.testerRewardClaimed;
+
+  /// Pays [TesterReward] once, when the feedback screen has handed a
+  /// non-empty [text] on to the mail app or GitHub. Returns the coins paid
+  /// (0 when already paid, on the web, or for a blank text). The flag is set
+  /// before the coins land, so a second call can never pay again.
+  Future<int> claimTesterReward(String text) async {
+    if (!testerRewardAvailable) return 0;
+    final coins = TesterReward.payout(
+      claimed: _storage.testerRewardClaimed,
+      text: text,
+    );
+    if (coins <= 0) return 0;
+    await _storage.setTesterRewardClaimed();
+    await _storage.addCoins(coins);
+    _emit();
+    return coins;
   }
 
   /// Adds coins (e.g. from a consumable IAP) and refreshes the display.

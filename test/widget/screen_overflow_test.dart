@@ -107,7 +107,8 @@ void main() {
     'puzzle levels': () => const PuzzleLevelsScreen(),
     'qubbies': () => const QubbiesScreen(),
     'puzzle': () => const PuzzleScreen(level: 0),
-    'feedback': () => const FeedbackScreen(email: 'test@example.com'),
+    'feedback': () =>
+        const FeedbackScreen(email: 'test@example.com', rewardCoins: 500),
   };
 
   for (final scale in [1.0, 1.3, 1.5, 2.0]) {

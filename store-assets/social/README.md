@@ -447,18 +447,22 @@ Leute holen, die das Spiel sonst nicht laden würden. Gebaut wie Folge 1/3
   Spielers mit dem Text plus Version und Plattform, die App selbst sendet
   nichts. Zweiter Weg: Kommentar oder (Instagram) DM. Das Video zeigt den
   echten Bildschirm (`tool/review_screens.dart`, `vet-14-feedback`).
-- **Belohnung: nicht genannt**, weder im Video noch in den Texten — sie ist
-  nicht entschieden (`ANLEITUNG.md` Schritt 12). Diese Variante verspricht nur,
-  was stimmt. Kommt eine Belohnung, bekommt das Skript in
-  `tool/solo_dev_voice.py` eine Zeile dazu, das Video wird neu gebaut und die
-  drei Texte im Plan werden ergänzt — erst, wenn die App sie auch auszahlt.
+- **Belohnung** (Nutzer 24.12.: „500 Münzen einbauen"): einmalig 500
+  Münzen pro Installation, sobald sich beim ersten Feedback die Mail-App
+  öffnet (`lib/game/tester_reward.dart`, `GameController.claimTesterReward`);
+  der Bildschirm sagt, dass die App das Absenden nicht prüfen kann. Kommt erst
+  mit dem nächsten Release, 1.9.0 zahlt sie nicht. Deshalb nennt der Post am
+  27.12. (`qubble-solodev-testers.mp4`) sie **nicht**. Die Variante mit
+  Belohnung, `store-assets/video/qubble-solodev-testers-reward.mp4` (26 s,
+  Bildschirm `vet-15-feedback-reward`), wird erst eingeplant, wenn dieses
+  Release bei allen ist.
 
 ```bash
 QUBBLE_REEL=chase flutter test tool/generate_reels.dart    # Lauf 1
 QUBBLE_REEL=rescue flutter test tool/generate_reels.dart   # Lauf 2
-flutter test tool/review_screens.dart --plain-name vet-14  # Feedback-Bildschirm
-KOKORO_DIR=… /tmp/tts/bin/python tool/solo_dev_voice.py testers
-python3 tool/social_formats.py testers
+flutter test tool/review_screens.dart --plain-name vet-1   # Feedback-Bildschirme (vet-14, vet-15)
+KOKORO_DIR=… /tmp/tts/bin/python tool/solo_dev_voice.py testers testers-reward
+python3 tool/social_formats.py testers testers-reward
 ```
 
 ## Mehr Kanäle je Sprache? (Recherche 11.12.)

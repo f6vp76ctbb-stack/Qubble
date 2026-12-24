@@ -496,5 +496,7 @@
   "dailyBeatMissed": "Había que superar {score} puntos.",
   "homeInviteFriends": "Invitar amigos",
   "inviteShareText": "¡Juega Qubble conmigo! Un puzzle de bloques con un desafío nuevo cada día.",
-  "inviteCopied": "Invitación copiada al portapapeles"
+  "inviteCopied": "Invitación copiada al portapapeles",
+  "feedbackRewardNote": "Regalo por tus primeros comentarios: {coins} monedas, una sola vez. Las recibes en cuanto tu app de correo (o GitHub) se abre con tu mensaje; el juego no puede ver si lo envías.",
+  "feedbackThanksReward": "¡Gracias! {coins} monedas para ti. Solo tienes que enviar el mensaje."
 }

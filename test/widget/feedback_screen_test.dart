@@ -156,4 +156,68 @@ void main() {
       expect(find.text('Please type something first.'), findsOneWidget);
     });
   });
+
+  group('the one-time thank-you', () {
+    Future<List<String>> pump(
+      WidgetTester tester, {
+      required bool launchSucceeds,
+      int rewardCoins = 500,
+    }) async {
+      final handedOn = <String>[];
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: L10n.localizationsDelegates,
+          supportedLocales: L10n.supportedLocales,
+          home: FeedbackScreen(
+            email: _address,
+            rewardCoins: rewardCoins,
+            launcher: (_) async => launchSucceeds,
+            onHandedOn: (text) async {
+              handedOn.add(text);
+              return rewardCoins;
+            },
+          ),
+        ),
+      );
+      return handedOn;
+    }
+
+    testWidgets('says what it is for, and that the send is not checked', (
+      tester,
+    ) async {
+      await pump(tester, launchSucceeds: true);
+      expect(find.textContaining('500 coins, once'), findsOneWidget);
+      expect(
+        find.textContaining("can't see whether you send it"),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('is not mentioned once paid', (tester) async {
+      await pump(tester, launchSucceeds: true, rewardCoins: 0);
+      expect(find.textContaining('coins'), findsNothing);
+    });
+
+    testWidgets('pays when the mail app opens with the message', (
+      tester,
+    ) async {
+      final handedOn = await pump(tester, launchSucceeds: true);
+      await tester.enterText(find.byType(TextField), 'Love the cat');
+      await tester.tap(find.text('Send by email'));
+      await tester.pump();
+      expect(handedOn, ['Love the cat']);
+      expect(
+        find.text('Thanks! 500 coins for you. Just send the message.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('pays nothing when no mail app opens', (tester) async {
+      final handedOn = await pump(tester, launchSucceeds: false);
+      await tester.enterText(find.byType(TextField), 'Love the cat');
+      await tester.tap(find.text('Send by email'));
+      await tester.pump();
+      expect(handedOn, isEmpty);
+    });
+  });
 }
